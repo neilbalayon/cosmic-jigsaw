@@ -1,4 +1,4 @@
-/* Theme: Nature of the cosmos (5 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Nature of the cosmos (6 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"JWST disproved the Big Bang",src:[{"t": "Companion page: The Universe in 3D", "u": "index.html"}, {"t": "Wikipedia: Big Bang", "u": "https://en.wikipedia.org/wiki/Big_Bang"}, {"t": "Physics World: the Hubble tension debate", "u": "https://physicsworld.com/a/cosmic-conflict-continues-new-data-fuel-the-hubble-tension-debate/"}],m:[{"t": "img", "s": "https://images-assets.nasa.gov/image/webb_first_deep_field/webb_first_deep_field~medium.jpg", "c": "Webb's First Deep Field (galaxy cluster SMACS 0723), July 2022. Credit: NASA, ESA, CSA, STScI"}],c:4,v:2,w:"Spread widely since 2022",
   claim:"Webb found galaxies too early and too mature, so the Big Bang is wrong and scientists are hiding it.",
@@ -24,4 +24,15 @@ T.push(
   claim:"Our universe is a computer simulation run by a more advanced civilisation.",
   ev:["It began as a philosophical argument from Nick Bostrom, not a claim of hidden evidence.","Proposed tests, such as looking for a grid in space, have not produced a usable result.","Nobody is accused of covering it up, so it is not really a conspiracy theory."],
   test:"Good to think about; impossible, so far, to check."}
+);
+
+/* Added: the multiverse */
+T.push(
+ {n:"The multiverse",c:4,v:1,w:"Physics ideas from 1957; viral claims since 2020",
+  m:[{"t":"svg","k":"multi","c":"Illustration: bubble universes in eternal inflation, each with its own laws, none of which we can visit."}],
+  src:[{"t":"Wikipedia: Multiverse","u":"https://en.wikipedia.org/wiki/Multiverse"},{"t":"Wikipedia: Many-worlds interpretation","u":"https://en.wikipedia.org/wiki/Many-worlds_interpretation"},{"t":"Wikipedia: Eternal inflation","u":"https://en.wikipedia.org/wiki/Eternal_inflation"},{"t":"Wikipedia: Antarctic Impulsive Transient Antenna (ANITA)","u":"https://en.wikipedia.org/wiki/Antarctic_Impulsive_Transient_Antenna"}],
+  claim:"We live in one of countless parallel universes, scientists have already found proof, and people can slip between them, which explains the Mandela effect and 'reality shifting'.",
+  ev:["Several serious physics ideas predict other universes: Hugh Everett's 1957 many-worlds reading of quantum mechanics, eternal inflation, where bubble universes keep forming, and the 'landscape' of string theory.","They are taken seriously but hotly debated. Many physicists argue that universes we can never observe sit at the edge of testable science.","Cosmologists have searched the cosmic microwave background for marks left by collisions with other bubble universes. None has been confirmed.","In 2020, viral headlines said NASA had found a parallel universe where time runs backwards, based on odd signals from the ANITA balloon experiment over Antarctica. The scientists involved made no such claim, and ordinary explanations are being studied.","Nothing in any multiverse theory allows people or memories to move between universes."],
+  test:"When a headline says scientists found a parallel universe, find the original paper or press release and check whether those words appear in it.",
+  note:"The multiverse is one of the most exciting open debates in physics. The debate is about whether other universes exist, not whether we can travel to them."}
 );

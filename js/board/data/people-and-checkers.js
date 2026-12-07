@@ -1,5 +1,8 @@
 /* People who proposed or spread ideas (k:'fig') and sources that checked them (k:'chk') */
 const NODES=[
+{"k": "fig", "n": "Hugh Everett III", "w": "1957", "d": "Physicist whose 'many-worlds' interpretation of quantum mechanics says every possible outcome happens, each in its own branch of reality.", "to": ["The multiverse"]},
+{"k": "fig", "n": "Liu Cixin", "w": "2008", "d": "Chinese science fiction writer whose novel The Dark Forest gave the idea its name and its most famous form.", "to": ["The dark forest theory"]},
+{"k": "chk", "n": "SETI researchers", "w": "1960 to today", "d": "Scientists who search for signals from other civilisations; their surveys so far cover only a tiny fraction of the sky and frequencies.", "to": ["The dark forest theory", "Is anyone out there?", "3I/ATLAS is an alien probe"]},
 {"k": "fig", "n": "Bob Lazar", "w": "1989", "d": "Told Las Vegas TV in 1989 that he worked on alien craft at a site called S-4 near Area 51. Records of his claimed degrees have not been found.", "to": ["Area 51 and Bob Lazar", "Greys from Zeta Reticuli"]},
 {"k": "fig", "n": "David Grusch", "w": "2023", "d": "Former US intelligence officer who told Congress in July 2023 that the government holds 'non-human' craft, based on what others told him.", "to": ["David Grusch's crash-retrieval claims", "The Pentagon UFO files release"]},
 {"k": "fig", "n": "Hal Puthoff", "w": "1970s to 2026", "d": "Physicist who ran early CIA-funded remote viewing research, later worked on Pentagon UFO studies, and in 2026 discussed claims about four alien species.", "to": ["Remote viewing", "The four alien species claim", "Skinwalker Ranch"]},
@@ -67,7 +70,7 @@ const NODES=[
 {k:'fig',n:'Thomas Massie',rel:'Linked the two files by',w:'2025 and 2026',d:'Republican congressman who co-authored the Epstein Files Transparency Act and called the UFO release "the ultimate weapon of mass distraction".',to:['Epstein and the reptilian cult','The Pentagon UFO files release']},
 {k:'fig',n:'Avi Loeb',w:'2017 and 2025',d:'Harvard astronomer who suggested interstellar visitors could be technology. He called a natural origin for 3I/ATLAS the most likely.',to:['3I/ATLAS is an alien probe']},
 {k:'fig',n:'Albert Einstein',w:'1905 and 1915',d:'Special and general relativity joined space and time into one spacetime.',to:['Time travel is space travel']},
-{k:'fig',n:'Stephen Hawking',w:'1992 and 2009',d:'Proposed that physics may forbid travel into the past, and held a party for time travellers that nobody attended.',to:['Time travel is space travel']},
+{k:'fig',n:'Stephen Hawking',w:'1992 and 2009',d:'Proposed that physics may forbid travel into the past, held a party for time travellers that nobody attended, warned in 2010 that contacting aliens could be risky, and worked on eternal inflation and the multiverse.',to:['Time travel is space travel','The dark forest theory','The multiverse']},
 {k:'fig',n:'Nick Bostrom',w:'2003',d:'Philosopher whose simulation argument started the modern debate.',to:['Simulation hypothesis']},
 {k:'fig',n:'Immanuel Velikovsky',w:'1950',d:'"Worlds in Collision" inspired the later Electric Universe movement.',to:['Electric Universe']},
 {k:'chk',n:'NASA missions',w:'1969 to today',d:'Apollo samples and mirrors, the Lunar Reconnaissance Orbiter, Mars orbiters, the space station and Webb.',to:['Moon landing hoax','Space is fake','Face on Mars','Flat Earth','Hollow or artificial Moon','JWST disproved the Big Bang','Is anyone out there?']},
@@ -88,5 +91,5 @@ const NODES=[
 {k:'chk',n:'Observatories worldwide',w:'Ongoing',d:'Telescopes that tracked 3I/ATLAS, study Sirius, Arcturus and the Pleiades, and would have seen any Nibiru.',to:["Secret space program","Baba Vanga's 2026 UFO prophecy",'3I/ATLAS is an alien probe','Nibiru doomsday','Pleiadians','Sirians and the Dogon','Arcturians and Lyrans','Planet Nine']},
 {k:'chk',n:'Atomic clock experiments',w:'1971 to today',d:'Clocks flown on airliners and carried by GPS satellites show time running at different rates, as relativity predicts.',to:['Time travel is space travel','Space is fake']},
 {k:'chk',n:'Neutrino detectors',w:'1960s to today',d:'Confirm nuclear fusion in the Sun\'s core.',to:['Electric Universe']},
-{k:'chk',n:'Cosmology surveys',w:'Ongoing',d:'Planck, DESI and others, which publish their open problems openly.',to:['Dark matter is made up','JWST disproved the Big Bang']}
+{k:'chk',n:'Cosmology surveys',w:'Ongoing',d:'Planck, DESI and others, which publish their open problems openly.',to:['The multiverse','Dark matter is made up','JWST disproved the Big Bang']}
 ];

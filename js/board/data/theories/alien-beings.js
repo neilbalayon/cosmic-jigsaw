@@ -1,4 +1,4 @@
-/* Theme: Alien beings (15 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Alien beings (16 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Interdimensional beings",c:5,v:1,w:"From 1947; popular since the 1970s",
   m:[{"t":"svg","k":"idim","c":"Illustration: the claim of beings stepping in from another dimension, next to how physics uses the word: extra dimensions, if they exist, are tiny and hidden."}],
@@ -75,4 +75,15 @@ T.push(
   ev:["Starseed ideas grew out of New Age channelling in the 1970s and 1980s and spread widely on social media, with online quizzes to find your 'star origin'.","In December 2020, Haim Eshed, a retired head of Israel's space security program, told a newspaper that a Galactic Federation exists and has agreements with the US. He offered no evidence, and Israeli and US officials did not support his claims.","The traits used to identify a starseed, such as feeling different or being sensitive, are common human experiences that apply to almost anyone."],
   test:"Take a starseed quiz twice with honest but different moods. If the 'origin' changes, it is measuring feelings, not a soul's address.",
   note:"Feeling that you do not belong is real and worth talking about. A story that turns it into a star origin can comfort, but it cannot be checked."}
+);
+
+/* Added: the dark forest */
+T.push(
+ {n:"The dark forest theory",c:5,v:1,w:"Named after a 2008 novel",
+  m:[{"t":"svg","k":"forest","c":"Illustration: a dark forest where every hunter stays silent, the image behind the idea."}],
+  src:[{"t":"Wikipedia: The Dark Forest (novel)","u":"https://en.wikipedia.org/wiki/The_Dark_Forest"},{"t":"Wikipedia: Fermi paradox","u":"https://en.wikipedia.org/wiki/Fermi_paradox"},{"t":"Wikipedia: Active SETI (METI)","u":"https://en.wikipedia.org/wiki/Active_SETI"},{"t":"Wikipedia: Arecibo message","u":"https://en.wikipedia.org/wiki/Arecibo_message"}],
+  claim:"The universe looks empty because every civilisation hides: any that reveals itself gets destroyed by others, so aliens exist but stay silent, and broadcasting our location is dangerous.",
+  ev:["The name comes from Liu Cixin's 2008 science fiction novel The Dark Forest, the second book of the Three-Body trilogy, adapted by Netflix in 2024. Similar ideas had been discussed by scientists and writers before.","It is one of many proposed answers to the Fermi paradox, the question of why we see no sign of aliens. Others include: life is rare, civilisations do not last long, or we have not looked enough.","The worry behind it is real. Scientists debate whether to send deliberate messages to the stars, as the 1974 Arecibo message did, and Stephen Hawking warned in 2010 that contact with an advanced civilisation could go badly for us.","SETI searches so far cover only a tiny fraction of the stars and radio frequencies, so silence cannot yet tell 'hiding' apart from 'rare' or 'not looked yet'."],
+  test:"List the main answers to the Fermi paradox and ask which observation would favour each. If none can be told apart yet, the question stays open.",
+  note:"As a thought experiment it is powerful, and it shapes a real policy debate. As a claim about the universe, it is a story without evidence either way."}
 );

@@ -2,6 +2,18 @@
 /* investigation layer: relationships, people, checkers, trails */
 const LT={feeds:{n:'Built on',c:'#ffb36b'},lore:{n:'Shared lore',c:'#a98bff'},confused:{n:'Often confused',c:'#ff4f8b'},same:{n:'Same explanation',c:'#2fd6c3'},real:{n:'Real-science counterpart',c:'#9be15d'}};
 const LINKS=[
+["The multiverse","Simulation hypothesis","same","Both propose realities beyond the one we can observe."],
+["The multiverse","CERN portals and the Mandela effect","confused","Mandela effect fans say we slipped between universes; no multiverse theory allows that."],
+["The multiverse","Interdimensional beings","confused","Physics' other universes and other 'dimensions' full of beings are different ideas that share words."],
+["The multiverse","Time travel is space travel","lore","Many-worlds is often used in fiction to dodge time-travel paradoxes."],
+["The multiverse","Consciousness creates reality","lore","Many-worlds was proposed partly to remove the special role of the observer."],
+["The multiverse","The Philadelphia Experiment and Montauk","lore","Montauk tales mix time travel and parallel realities."],
+["The dark forest theory","Is anyone out there?","real","The real question it tries to answer: why have we found no sign of other civilisations?"],
+["The dark forest theory","3I/ATLAS is an alien probe","lore","A quiet, watching probe fits the dark forest story."],
+["The dark forest theory","Leaders' secret reason for war","lore","Both imagine an alien threat shaping how civilisations behave."],
+["The dark forest theory","Starseeds and the Galactic Federation","confused","Opposite pictures of the same silence: a hidden friendly federation, or hidden hunters."],
+["The dark forest theory","Project Blue Beam","lore","Both expect an alien arrival framed as a threat."],
+["The dark forest theory","The multiverse","lore","Both are big-picture ideas popularised by science fiction and taken seriously by some scientists."],
 ["Area 51 and Bob Lazar","Roswell and reverse-engineered UFOs","feeds","Lazar's story continues Roswell: recovered craft studied in secret."],
 ["Area 51 and Bob Lazar","David Grusch's crash-retrieval claims","same","Both describe a hidden program reverse-engineering alien craft, with no craft shown."],
 ["Area 51 and Bob Lazar","Greys from Zeta Reticuli","lore","Lazar said the craft came from Zeta Reticuli, the same star system as the Hill abduction story."],
