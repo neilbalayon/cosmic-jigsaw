@@ -11,7 +11,7 @@ It works like an investigation board:
 - **People** who proposed or spread each idea float above the map (gold), and the **sources that checked it** sit below (blue).
 - **Investigation trails** walk you through a chain step by step, such as how Zecharia Sitchin's 1976 book fed the Anunnaki, Reptilian and Nibiru theories.
 
-- **Search** any theory, person or checker (press `/`), pick a trail from the menu, filter by theme, and zoom with the on-screen buttons. It works on phones too.
+- **A network-explorer layout**: a sidebar with live counts, search (press `/`), investigation trails, theme and ring filters, graph settings (size nodes by connections, show every label, string brightness) and a legend. Case files open on the right, and **H** hides every panel to show the full 3D board. On phones the sidebar becomes a slide-in drawer.
 
 Click any theory to see the claim, what the evidence shows, real NASA images and video where they help, and a way to check it yourself.
 

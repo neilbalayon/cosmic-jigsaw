@@ -268,6 +268,103 @@ nav.site{background:#04080bcc;border-bottom:1px solid #22d3d01f}
 .logo{flex:none}
 .cue{font:600 11px var(--mono)!important;letter-spacing:.14em;text-transform:uppercase}
 @media(max-width:600px){.brand{gap:8px}.brand .bt{font-size:10px;letter-spacing:.1em}.links{gap:2px}.links a{font-size:10.5px;letter-spacing:.08em;padding:6px 8px;min-height:36px}}
+
+/* panel toggle */
+.paneltoggle{position:absolute;z-index:30;right:calc(min(430px,40vw) + 28px);bottom:170px;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;color:var(--ink);font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.paneltoggle:hover{border-color:var(--teal);color:var(--teal)}
+.paneltoggle svg{width:18px;height:18px}.paneltoggle .slash{display:none}
+.paneltoggle kbd{font:600 10px var(--mono);border:1px solid #22d3d040;border-radius:4px;padding:1px 5px;color:var(--dim)}
+.app .tools,.app .card,.hudbl,.cue{transition:opacity .25s,transform .25s}
+.app.clean .tools{opacity:0;transform:translateY(-12px);pointer-events:none}
+.app.clean .card{opacity:0;transform:translateX(16px);pointer-events:none}
+.app.clean .hudbl,.app.clean .cue{opacity:0;transform:translateY(12px);pointer-events:none}
+.app.clean .paneltoggle .slash{display:block}
+.app.clean .paneltoggle{border-color:#22d3d080}
+@media(max-width:900px){.paneltoggle{top:auto;bottom:12px;left:auto;right:12px;transform:none}.paneltoggle span,.paneltoggle kbd{display:none}.paneltoggle{min-height:44px;width:44px;justify-content:center;padding:0}}
+@media(max-width:600px){.app.clean .card{transform:translateY(16px)}}
+
+@media(min-width:901px){.app .zoom,.paneltoggle{transition:right .3s ease}.app.clean .paneltoggle,.app.clean .zoom{right:16px}}
+
+/* ===== network-explorer layout: left sidebar, right case file ===== */
+.side{position:absolute;z-index:25;top:60px;left:0;bottom:0;width:320px;border-radius:0!important;border-width:0 1px 0 0!important;overflow-y:auto;padding:18px 18px 24px;scrollbar-width:thin;background:#060d10e6!important;transition:transform .3s,opacity .25s}
+.side-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.side .tb-title{font:700 13px var(--mono)!important;letter-spacing:.22em;text-transform:uppercase;margin:0;color:var(--ink)}
+.side-x{display:none;margin-left:auto;width:36px;height:36px;border-radius:8px;border:1px solid #22d3d040;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.side-sub{color:var(--dim);font-size:14px;margin:10px 0 14px}
+.sstats{display:grid;grid-template-columns:1fr auto;gap:0;margin:0 0 6px;border-top:1px solid #22d3d01f;border-bottom:1px solid #22d3d01f;padding:8px 0}
+.sstats div{display:contents}
+.sstats dt{font-size:14px;color:var(--dim);padding:3px 0}
+.sstats dd{margin:0;font:700 15px var(--mono);text-align:right;padding:3px 0}
+.sec{border-bottom:1px solid #22d3d01f;padding:14px 0}
+.sec>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font:700 16px "Inter Tight",Inter,sans-serif;color:var(--ink);min-height:32px}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary::after{content:"▸";color:var(--teal);transition:transform .2s}
+.sec[open]>summary::after{transform:rotate(90deg)}
+.sec>summary+*{margin-top:10px}
+.sl{display:block;font:600 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:12px 0 8px}
+.side .search{min-height:44px}
+.side #trailSel{width:100%;min-height:44px;padding:0 10px}
+.ghost.wide{width:100%;margin-top:8px;min-height:40px}
+.side .ctl{display:flex;flex-wrap:wrap;gap:6px;padding:0!important;border:0!important;margin:0!important;max-width:none!important}
+.side .ctl button{min-height:34px;padding:4px 10px;font-size:10.5px!important}
+.ringf{display:flex;flex-wrap:wrap;gap:6px}
+.ringf button{min-height:34px;padding:4px 10px;border-radius:6px;border:1px solid currentColor;background:transparent;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.ringf button[aria-pressed=false]{opacity:.35}
+.chk{display:flex;gap:10px;align-items:center;min-height:38px;font-size:14px;color:var(--ink);cursor:pointer}
+.chk input{width:17px;height:17px;accent-color:var(--teal)}
+.rng{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink);margin-top:6px}
+.rng input{accent-color:var(--teal)}
+.side .lg2{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:0!important;border:0!important}
+.side-link{display:block;margin-top:16px;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);text-decoration:none}
+.sidebtn{display:none;position:absolute;z-index:26;top:72px;left:12px;align-items:center;gap:8px;min-height:44px;padding:0 14px;color:var(--ink);font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.sidebtn svg{width:18px;height:18px}
+.app .tip{position:absolute!important;z-index:15;left:50%!important;bottom:16px!important;transform:translateX(-50%);background:none!important;border:0!important;box-shadow:none!important;padding:4px 30px 4px 8px!important;font:500 10.5px var(--mono)!important;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);white-space:nowrap;max-width:none!important;backdrop-filter:none!important}
+.app .tip button{position:absolute;right:0;top:-4px}
+.hudbl{left:336px!important}
+.app.clean .side{transform:translateX(-100%);opacity:0;pointer-events:none}
+.app.clean .tip{opacity:0}
+/* welcome */
+.welcome{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#02060899;backdrop-filter:blur(4px);padding:16px}
+.welcome[hidden]{display:none}
+.wbox{max-width:560px;width:100%;padding:28px;border-radius:14px!important;background:#07111ae8!important;max-height:calc(100svh - 32px);overflow:auto}
+.wbox h2{font-size:clamp(24px,3vw,32px);margin:14px 0 12px}
+.wbox p{color:#c9dadd;font-size:15.5px;margin:0 0 12px}
+.how{border:1px solid #22d3d033;border-radius:10px;padding:14px 16px;margin:16px 0 20px;background:#04080b99}
+.how b{font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.how ul{margin:8px 0 0;padding-left:18px;font-size:15px;color:var(--ink)}.how li{margin:5px 0}
+.wbox .cta{min-height:46px;padding:0 22px;cursor:pointer;float:right}
+.wbox::after{content:"";display:block;clear:both}
+@media(max-width:900px){
+ .side{top:56px;width:min(340px,88vw);transform:translateX(-102%);border-width:0 1px 0 0!important;box-shadow:20px 0 60px #000c}
+ .side.open{transform:none}
+ .side-x{display:block}
+ .sidebtn{display:inline-flex}
+ .app.clean .sidebtn{opacity:0;pointer-events:none}
+ .hudbl{display:none}.app .tip{display:none}
+}
+
+.app .tip{bottom:46px!important}
+.side.open+.sidebtn{display:none}
+
+.side .tb-title{display:block!important}
+
+/* ===== representable board ===== */
+.sl3{position:absolute;transform:translate(-50%,-50%);font:700 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;pointer-events:none;white-space:nowrap;text-shadow:0 0 10px #000,0 0 4px #000;opacity:.9}
+.rl{opacity:.75!important;font-size:10px!important;text-shadow:0 0 8px #000}
+.lbl{transition:opacity .15s}
+.lbl.hov{border-color:currentColor!important;box-shadow:0 0 14px #22d3d055;z-index:4;background:#06141add!important}
+.mapkey{display:flex;flex-direction:column;gap:5px;padding:10px 12px;font:500 10.5px var(--mono);letter-spacing:.06em;color:#bcd3d6;max-width:300px}
+.mapkey b{font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-size:10px}
+.mapkey span{display:flex;align-items:center;gap:8px}
+.mapkey i{display:inline-block;flex:none}
+.k-ring{width:14px;height:14px;border-radius:50%;border:2px dashed #ff4f8b;box-shadow:inset 0 0 0 3px #04080b,inset 0 0 0 5px #2fd6c3}
+.k-slice{width:14px;height:14px;background:conic-gradient(#ff8a3d 0 60deg,#bcd4ff 0 120deg,#ff4f8b 0 180deg,#a98bff 0 240deg,#2fd6c3 0 300deg,#9be15d 0);border-radius:50%}
+.k-pin{width:10px;height:10px;border-radius:50%;background:#2fd6c3;box-shadow:0 0 8px #2fd6c3;margin:0 2px}
+.k-fig{width:9px;height:9px;background:#ffd76a;transform:rotate(45deg);margin:0 2px}
+.k-chk{width:9px;height:9px;background:#7fd8ff}
+@media(max-width:900px){.mapkey{display:none}.sl3{font-size:9px;letter-spacing:.1em}}
+
+.side .mapkey{display:flex;background:none;border:0;box-shadow:none;padding:12px 0;max-width:none;border-bottom:1px solid #22d3d01f;backdrop-filter:none}
 </style>
 </head>
 <body>
@@ -280,28 +377,66 @@ nav.site{background:#04080bcc;border-bottom:1px solid #22d3d01f}
 <div class="stage" id="stage"><div class="loading" id="loading">Plotting the claims…</div></div>
 </section>
 
-<div class="tools glass" role="search">
-<div class="tools-in">
-<div class="tb-row"><h1 class="tb-title">Conspiracy board</h1><span class="eyebrow"><i></i><span id="caseCount">38</span>&nbsp;cases open</span></div>
+<aside class="side glass" id="side" aria-label="Board controls">
+<div class="side-head"><h1 class="tb-title">Conspiracy board</h1><span class="eyebrow"><i></i><span id="caseCount">38</span>&nbsp;cases</span>
+<button class="side-x" id="sideX" type="button" aria-label="Close controls">×</button></div>
+<p class="side-sub">How conspiracy theories about the universe connect, who spread them, and who checked them.</p>
+<dl class="sstats">
+<div><dt>Theories</dt><dd id="hsT" style="color:#22d3d0">0</dd></div>
+<div><dt>Connections</dt><dd id="hsL" style="color:#a98bff">0</dd></div>
+<div><dt>People</dt><dd id="hsP" style="color:#ffd76a">0</dd></div>
+<div><dt>Checkers</dt><dd id="hsC" style="color:#7fd8ff">0</dd></div>
+<div><dt>Debunked</dt><dd id="hsD" style="color:#ff4f8b">0</dd></div>
+</dl>
+<div class="mapkey" aria-label="How to read the board"><b>How to read</b>
+<span><i class="k-ring"></i>Closer to the centre = better supported</span>
+<span><i class="k-slice"></i>Coloured slice = theme</span>
+<span><i class="k-pin"></i>Bigger pin = more connections</span>
+<span><i class="k-fig"></i>People above · <i class="k-chk"></i>checkers below</span></div>
+<div class="sec"><label class="sl" for="q">Search</label>
 <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" list="qlist" autocomplete="off" placeholder="Search a theory, person or checker" aria-label="Search theories, people and checkers"><kbd>/</kbd><datalist id="qlist"></datalist></div>
-<div class="row2"><select id="trailSel" aria-label="Follow an investigation trail"><option value="">Follow a trail…</option></select>
-<button id="fbtn" class="ghost" type="button" aria-expanded="false" aria-controls="fpanel">Filters</button>
-<button id="resetBtn" class="ghost" type="button">Reset</button></div>
-<div class="tip" id="tip" role="note">Tap a shape · search · follow a trail<button type="button" aria-label="Dismiss tip">×</button></div>
 </div>
-<div class="fpanel" id="fpanel" hidden>
-<div class="ctl" id="ctl" aria-label="Filter by theme"></div>
-<div class="lg2" id="lg2" aria-label="String legend and layers"></div>
-</div>
-</div>
+<details class="sec" open><summary>Investigation trails</summary>
+<select id="trailSel" aria-label="Follow an investigation trail"><option value="">Follow a trail…</option></select>
+<button id="resetBtn" class="ghost wide" type="button">Reset view</button>
+</details>
+<details class="sec" open><summary>Filters</summary>
+<p class="sl">Themes</p><div class="ctl" id="ctl" aria-label="Filter by theme"></div>
+<p class="sl">Rings</p><div class="ringf" id="ringf" aria-label="Filter by ring"></div>
+</details>
+<details class="sec"><summary>Graph settings</summary>
+<label class="chk"><input type="checkbox" id="spin" checked> Slow orbit</label>
+<label class="chk"><input type="checkbox" id="gSize" checked> Size nodes by connections</label>
+<label class="chk"><input type="checkbox" id="gLabels"> Show every label</label>
+<label class="rng">String brightness <input type="range" id="gBright" min="20" max="200" value="100"></label>
+</details>
+<details class="sec"><summary>Legend and layers</summary><div class="lg2" id="lg2" aria-label="String legend and layers"></div></details>
+<a class="side-link" href="#about">Browse all theories ↓</a>
+</aside>
+<button class="sidebtn glass" id="sideBtn" type="button" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Controls</button>
+<div class="tip" id="tip" role="note">Click nodes to explore · scroll to zoom · drag to orbit<button type="button" aria-label="Dismiss tip">×</button></div>
 
 <div class="zoom" id="zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="home" aria-label="Reset view">⟲</button></div>
 <div class="card glass" id="card" aria-live="polite"></div>
+<button class="paneltoggle glass" id="ptog" type="button" aria-pressed="false" title="Hide or show the panels (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path class="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2"/></svg><span>Hide panels</span><kbd>H</kbd></button>
 <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<div class="hudbl"><div class="hudstats"><div class="st glass"><span>Theories</span><b id="hsT">0</b></div><div class="st glass"><span>Connections</span><b id="hsL">0</b></div><div class="st glass"><span>Debunked</span><b id="hsD">0</b></div></div>
+<div class="hudbl"><div class="hudread" id="hud">AZ <b>000.0°</b> · EL <b>00.0°</b> · RNG <b>00.0</b> · UTC <b>00:00:00</b></div></div>
 <div class="hudread" id="hud">AZ <b>000.0°</b> · EL <b>00.0°</b> · RNG <b>00.0</b> · UTC <b>00:00:00</b></div></div>
-<a class="cue glass" href="#about">Browse all theories ↓</a>
 </div>
+
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wt" hidden>
+<div class="wbox glass">
+<span class="eyebrow"><i></i>Investigation board</span>
+<h2 id="wt">Welcome to the <span class="grad">Conspiracy Board</span></h2>
+<p>This is a 3D network of conspiracy theories about the universe. Each theory sits on a ring set by how well it holds up against the evidence, from open science near the centre to debunked on the outside.</p>
+<p>Strings show how theories feed into each other. Gold diamonds are the people who proposed or spread them, and blue boxes are the sources that checked them. Every case file lists its sources so you can verify it yourself.</p>
+<div class="how"><b>How to use</b><ul>
+<li>Search for a theory, person or checker in the sidebar</li>
+<li>Click any node to open its case file and see its connections</li>
+<li>Follow an investigation trail to walk through a chain step by step</li>
+<li>Filter by theme or ring, and press H to hide the panels</li></ul></div>
+<button class="cta" id="wgo" type="button">Get started →</button>
+</div></div>
 
 <section class="band about" id="about"><div class="wrap">
 <span class="eyebrow"><i></i>About the board</span>
@@ -446,6 +581,13 @@ const T=[
   ev:["The release is real. Since 8 May 2026 the Pentagon has posted declassified files online at war.gov/ufo on a rolling basis, after President Trump ordered it in February. The files come from the Pentagon, FBI, CIA, State Department and White House, some dating to the late 1940s.","The Pentagon itself drew no conclusions. It said many files had only been screened for security and had not yet been analysed to resolve the anomalies, and invited the public to make up their own minds.","Many images in later batches are labelled as renderings: artistic interpretations of reported incidents, not photographs.","The Pentagon's own investigators had already reported, in 2024, that they found no evidence the government recovered alien technology, and the cases they resolved were balloons, drones, birds, satellites and aircraft.","Fake material rode the wave: a viral 'declassified 1966' octopus UFO video was found to be AI-generated and not part of the files."],
   test:"Open the files yourself at war.gov/ufo. For each one, check whether it is a photo or a rendering, whether it says 'unresolved' or 'unidentified', and whether any later analysis exists.",
   note:"Views on the release are split. The administration presents it as maximum transparency; critics, including Republican Rep. Thomas Massie, called it a distraction. Either way, unanalysed is not the same as alien."},
+ {n:"Leaders' secret reason for war",c:3,v:1,w:"Asked after every war",
+  m:[{"t":"svg","k":"wars","c":"Illustration: the claim of a hidden secret behind wars, next to what war research and opened archives actually show."}],
+  src:[{"t":"Wikipedia: Bargaining model of war (Fearon, 'Rationalist Explanations for War', 1995)","u":"https://en.wikipedia.org/wiki/Bargaining_model_of_war"},{"t":"Wikipedia: Pentagon Papers","u":"https://en.wikipedia.org/wiki/Pentagon_Papers"},{"t":"Reagan Library: Address to the 42d Session of the UN General Assembly (1987)","u":"https://www.reaganlibrary.gov/archives/speech/address-42d-session-united-nations-general-assembly-new-york-new-york"},{"t":"Wikipedia: Thucydides Trap","u":"https://en.wikipedia.org/wiki/Thucydides_Trap"}],
+  claim:"World leaders fight pointless wars because they know a secret more important than human life: a hidden alien threat, a deal with a ruling elite, or a cosmic plan the public is not told.",
+  ev:["Leaders do see classified intelligence the public does not, so the feeling that 'they know something' has a real basis.","When war archives open decades later, the hidden reasons turn out to be ordinary ones. The Pentagon Papers, leaked in 1971, showed US leaders had misled the public about Vietnam, largely to avoid a humiliating defeat, not to protect any cosmic secret.","War research has a well-tested explanation for 'senseless' wars: the leaders who decide rarely pay the cost, rivals cannot trust each other's promises, each side bluffs about its strength, and fear of a rising rival pushes states to strike first.","Ronald Reagan told the UN in 1987 that the world's differences would vanish if humanity faced an alien threat. Believers quote it as a hint of hidden knowledge, but his next lines answered it himself: the 'alien force already among us' was war and the threat of war.","No released document, leak or defector has ever shown a secret purpose behind wars that outranks human life."],
+  test:"Pick a war whose records are now open, such as Vietnam, and read what leaders wrote privately at the time. Compare it with what they said in public.",
+  note:"The grim answer is not a secret. It is that the people who choose war are usually shielded from its cost. Elections, a free press, courts and trade ties are what push that cost back onto them."},
  {n:"Epstein and the reptilian cult",c:3,v:3,w:"Online rumours, 2025 to 2026",
   m:[{"t":"svg","k":"epstein","c":"Illustration of an investigation board: two real sets of files, and a rumour that no evidence supports."}],
   src:[{"t": "Wikipedia: Epstein Files Transparency Act", "u": "https://en.wikipedia.org/wiki/Epstein_Files_Transparency_Act"}, {"t": "The Hill via AOL: Massie calls Trump UFO talk 'ultimate weapon of mass distraction' from Epstein files", "u": "https://www.aol.com/articles/massie-trump-ufo-talk-ultimate-151116265.html"}, {"t": "Al Jazeera: UFO release and the Epstein files timing", "u": "https://aljazeera.com/news/2026/5/8/make-up-their-own-minds-pentagon-releases-first-tranche-of-ufo-files"}, {"t": "CBS News: the most viral Jeffrey Epstein conspiracy theories, debunked", "u": "https://www.cbsnews.com/news/jeffrey-epstein-conspiracy-theories"}, {"t": "NPR: why conspiracy theories about Jeffrey Epstein keep flourishing", "u": "https://npr.org/2022/09/08/1121525125/heres-why-conspiracy-theories-about-jeffrey-epstein-keep-flourishing"}, {"t": "NewsX: the 'Baal' claim traced to a bank fax scanning error", "u": "https://www.newsx.com/viral-news/did-jeffrey-epstein-worship-demon-baal-how-a-scan-error-sparked-conspiracy-theories-and-sacrifice-claims-amid-new-epstein-files-release-161810/"}],
@@ -570,6 +712,11 @@ const W=(bg,inner,seed=3)=>`<svg viewBox="0 0 400 225" role="img" xmlns="http://
 const T=(x,y,t,a='middle',c='#d8d6ea',s=11)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${s}" fill="${c}">${t}</text>`;
 const glow=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r*2.2}" fill="${c}" opacity=".12"/><circle cx="${x}" cy="${y}" r="${r*1.5}" fill="${c}" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
 return{
+wars:W('#0a0a14',`<g transform="translate(100,95)"><rect x="-46" y="-30" width="92" height="66" rx="6" fill="#2a2440" stroke="#a98bff" stroke-width="2"/><path d="M-22 -30 v-18 a22 22 0 0 1 44 0 v18" fill="none" stroke="#a98bff" stroke-width="5"/>${T(0,16,'?','middle','#ffcf6b',40)}</g>
+<g transform="translate(300,92)"><path d="M-70 0 H70" stroke="#c8cbe0" stroke-width="3"/><path d="M0 0 V60 M-20 60 h40" stroke="#c8cbe0" stroke-width="3"/><path d="M0 -8 L-6 0 h12z" fill="#c8cbe0"/>
+<g transform="translate(-55,-6) rotate(-8)"><rect x="-22" y="-22" width="44" height="22" rx="3" fill="#ffcf6b"/>${T(0,-7,'leaders','middle','#1a1a2a',9)}</g>
+<g transform="translate(52,20)"><rect x="-40" y="-28" width="80" height="28" rx="3" fill="#ff4f8b"/>${T(0,-16,'soldiers','middle','#1a1a2a',9)}${T(0,-5,'and citizens','middle','#1a1a2a',9)}</g></g>
+${T(100,206,'The claim: a hidden secret')}${T(300,206,'The research: costs fall on others')}`,11),
 hollow:W('#0b0b1a',`<g transform="translate(110,105)"><circle r="76" fill="#5a4128"/><circle r="64" fill="#0b0b1a"/>${glow(0,0,11,'#ffcf6b')}<rect x="-11" y="-80" width="22" height="20" fill="#0b0b1a"/><rect x="-11" y="60" width="22" height="20" fill="#0b0b1a"/></g>
 <g transform="translate(290,105)"><circle r="76" fill="#7a5530"/><circle r="66" fill="#c0612b"/><circle r="48" fill="#e8892f"/><circle r="27" fill="#f2c14e"/><circle r="14" fill="#fff1b8"/></g>
 ${T(110,206,'The claim: hollow')}${T(290,206,'Measured: layered core')}`,5),
@@ -707,6 +854,10 @@ ${[0,1].map(i=>{const x=95+i*70;return`<g><path d="M${x-26} 200 L${x-22} 95 Q${x
 /* investigation layer: relationships, people, checkers, trails */
 const LT={feeds:{n:'Built on',c:'#ffb36b'},lore:{n:'Shared lore',c:'#a98bff'},confused:{n:'Often confused',c:'#ff4f8b'},same:{n:'Same explanation',c:'#2fd6c3'},real:{n:'Real-science counterpart',c:'#9be15d'}};
 const LINKS=[
+["Leaders' secret reason for war","The Pentagon UFO files release","lore","Both rest on the feeling that governments hide what matters most; opened files usually show ordinary politics instead."],
+["Leaders' secret reason for war","Men in Black","lore","The same picture of officials silencing what they know."],
+["Leaders' secret reason for war","Reptilians","feeds","Reptilian lore offers a ready answer: wars are staged by a hidden ruling elite."],
+["Leaders' secret reason for war","Epstein and the reptilian cult","lore","Both take real abuses of power and add a secret, otherworldly motive on top."],
 ["Ancient gods as extraterrestrials","Ancient astronauts","feeds","Same method, applied to gods instead of monuments: an ancient puzzle is answered with 'aliens'."],
 ["Ancient gods as extraterrestrials","Anunnaki","lore","Sitchin's Anunnaki are the best-known case of gods recast as visitors from space."],
 ["Ancient gods as extraterrestrials","Jesus and the spacecraft","lore","The same rereading of sacred texts, applied to Christian scripture."],
@@ -767,6 +918,9 @@ const LINKS=[
 ["JWST disproved the Big Bang","Electric Universe","feeds","Electric Universe promoters cite Webb's early galaxies as support."]
 ];
 const NODES=[
+{k:'fig',n:'Ronald Reagan',rel:'Quoted as a hint by',w:'1987',d:'Told the UN General Assembly that humanity\'s differences would vanish if it faced an alien threat from outside this world. He meant it as a thought experiment about unity; believers quote it as a hint of hidden knowledge.',to:["Leaders' secret reason for war"]},
+{k:'chk',n:'War and peace researchers',w:'1995 to today',d:'Political scientists such as James Fearon explain why costly wars still happen: leaders do not bear the costs, rivals cannot trust promises, and each side bluffs about its strength.',to:["Leaders' secret reason for war"]},
+{k:'chk',n:'Opened war archives',w:'1971 to today',d:'Leaks and declassified records, starting with the Pentagon Papers, showing the real private reasons leaders gave for going to war.',to:["Leaders' secret reason for war","The Pentagon UFO files release"]},
 {k:'fig',n:'Samuel Rowbotham',w:'From 1849',d:'His "Zetetic Astronomy" laid down the arguments modern flat Earth groups still use, including a motionless Earth.',to:['Flat Earth','Geocentrism']},
 {k:'fig',n:'John Cleves Symmes Jr.',w:'1818',d:'Proposed that Earth is hollow, with openings at the poles.',to:['Hollow Earth']},
 {k:'fig',n:'Bill Kaysing',w:'1976',d:'His self-published book launched the claim that the Moon landings were faked.',to:['Moon landing hoax','Space is fake']},
@@ -814,6 +968,7 @@ const NODES=[
 {k:'chk',n:'Cosmology surveys',w:'Ongoing',d:'Planck, DESI and others, which publish their open problems openly.',to:['Dark matter is made up','JWST disproved the Big Bang']}
 ];
 const TRAILS=[
+{n:'Why wars happen',d:'The feeling that leaders hide a bigger secret, and what research and opened archives found instead.',steps:["Leaders' secret reason for war",'Ronald Reagan','Reptilians','The Pentagon UFO files release','Opened war archives','War and peace researchers']},
 {n:'The Sitchin chain',d:'How one 1976 book about Sumerian myth fed three later theories.',steps:['Zecharia Sitchin','Anunnaki','Reptilians','David Icke','Nibiru doomsday','Nancy Lieder','Greys from Zeta Reticuli','Planet Nine','Cuneiform specialists']},
 {n:'Gods reread as aliens',d:'How sacred texts and ancient art from many cultures were recast as alien contact, and who reads them properly.',steps:['Erich von Däniken','Ancient gods as extraterrestrials','Josef Blumrich','Ancient astronauts','Anunnaki','Zecharia Sitchin','Jesus and the spacecraft','Sirians and the Dogon','Historians and archaeologists','Indian Institute of Science']},
 {n:'The Ashtar thread',d:'A 1952 channeling session, a 1977 TV hoax and a family of "star being" messages.',steps:['George Van Tassel','Vrillon broadcast, 1977','Jesus and the spacecraft','Arcturians and Lyrans','Nordics','Pleiadians','George Adamski','Billy Meier']},
@@ -853,8 +1008,8 @@ function showTrail(k){const tr=TRAILS[k];
 
 function thumb(t){if(!t.m)return'';const im=t.m.find(x=>x.t==='img');if(im)return`<img class="th" loading="lazy" src="${im.s}" alt="" onerror="this.remove()">`;const sv=t.m.find(x=>x.t==='svg');return sv?`<div class="th">${ART[sv.k]||''}</div>`:''}
 const ctl=document.getElementById('ctl'),shown=CATS.map(()=>true);
-ctl.innerHTML=CATS.map((c,i)=>`<button data-c="${i}" aria-pressed="true"><i style="background:${c.c}"></i>${c.n}</button>`).join('')+
- `<label><input type="checkbox" id="spin" checked> Slow orbit</label>`;
+ctl.innerHTML=CATS.map((c,i)=>`<button data-c="${i}" aria-pressed="true"><i style="background:${c.c}"></i>${c.n}</button>`).join('');
+const ringOn=V.map(()=>true);document.getElementById('ringf').innerHTML=V.map((v,k)=>`<button data-r="${k}" aria-pressed="true" style="color:${v.c}">${v.n}</button>`).join('');
 document.getElementById('legend').innerHTML=V.map(v=>`<div><b style="color:${v.c}">${v.n}</b>${v.d}</div>`).join('');
 const grid=document.getElementById('grid');
 grid.innerHTML=T.map((t,i)=>`<button class="t" data-i="${i}">${thumb(t)}<span class="cat" style="color:${CATS[t.c].c}">${CATS[t.c].n}</span> <span class="pill" style="color:${V[t.v].c};margin-left:6px">${V[t.v].n}</span><h3>${t.n}</h3><p>${t.claim}</p><span class="cn">${ncount(t.n)} connections</span></button>`).join('');
@@ -885,7 +1040,6 @@ trSel.insertAdjacentHTML('beforeend',TRAILS.map((t,k)=>`<option value="${k}">${t
 let resetFn=()=>intro();
 trSel.addEventListener('change',()=>{if(trSel.value==='')resetFn();else goTrail(+trSel.value)});
 document.getElementById('resetBtn').addEventListener('click',()=>resetFn());
-const fbtn=document.getElementById('fbtn'),fpanel=document.getElementById('fpanel');fbtn.addEventListener('click',()=>{const o=fpanel.hidden;fpanel.hidden=!o;fbtn.setAttribute('aria-expanded',o)});
 /* search */
 const qIn=document.getElementById('q'),qList=document.getElementById('qlist');
 qList.innerHTML=[...T.map(t=>t.n),...NODES.map(x=>x.n)].map(n=>`<option value="${n.replace(/"/g,'&quot;')}">`).join('');
@@ -897,9 +1051,26 @@ qIn.addEventListener('change',runSearch);qIn.addEventListener('keydown',e=>{if(e
 addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();qIn.focus()}});
 /* stats */
 document.getElementById('stats').innerHTML=[[T.length,'theories'],[NODES.filter(x=>x.k==='fig').length,'people'],[NODES.filter(x=>x.k==='chk').length,'checkers'],[LINKS.length,'connections'],[TRAILS.length,'trails']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+/* panel toggle */
+let relayout=()=>{};
+{const app=document.getElementById('app'),pt=document.getElementById('ptog'),lab=pt.querySelector('span');
+ const set=h=>{app.classList.toggle('clean',h);pt.setAttribute('aria-pressed',h);lab.textContent=h?'Show panels':'Hide panels';pt.setAttribute('aria-label',h?'Show panels':'Hide panels');setTimeout(relayout,20);setTimeout(()=>window.__refit&&window.__refit(),30)};
+ pt.addEventListener('click',()=>set(!app.classList.contains('clean')));
+ addEventListener('keydown',e=>{if((e.key==='h'||e.key==='H')&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();set(!app.classList.contains('clean'))}});
+ window.__showPanels=()=>{if(app.classList.contains('clean'))set(false)}}
 /* HUD counters */
 {const cu=(id,n)=>{const el=document.getElementById(id);if(!el)return;let t0=null;const step=ts=>{t0??=ts;const k=Math.min(1,(ts-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
- cu('hsT',T.length);cu('hsL',LINKS.length);cu('hsD',T.filter(t=>t.v===3).length);document.getElementById('caseCount').textContent=T.length}
+ cu('hsT',T.length);cu('hsL',LINKS.length);cu('hsD',T.filter(t=>t.v===3).length);cu('hsP',NODES.filter(x=>x.k==='fig').length);cu('hsC',NODES.filter(x=>x.k==='chk').length);document.getElementById('caseCount').textContent=T.length}
+/* sidebar drawer (mobile) */
+{const side=document.getElementById('side'),sb=document.getElementById('sideBtn'),sx=document.getElementById('sideX');
+ const set=o=>{side.classList.toggle('open',o);sb.setAttribute('aria-expanded',o)};
+ sb.addEventListener('click',()=>set(!side.classList.contains('open')));sx.addEventListener('click',()=>set(false));
+ window.__closeSide=()=>{if(innerWidth<=900)set(false)}}
+/* welcome dialog */
+{const wd=document.getElementById('welcome'),go=document.getElementById('wgo');let seen=false;try{seen=localStorage.getItem('uvc-welcome')==='1'}catch(e){}
+ const close=()=>{wd.hidden=true;try{localStorage.setItem('uvc-welcome','1')}catch(e){}};
+ if(!seen){wd.hidden=false;setTimeout(()=>go.focus(),50)}
+ go.addEventListener('click',close);wd.addEventListener('click',e=>{if(e.target===wd)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!wd.hidden)close()})}
 /* tip */
 const tip=document.getElementById('tip');const hideTip=()=>tip.classList.add('gone');tip.querySelector('button').onclick=hideTip;
 /* list filter */
@@ -934,29 +1105,39 @@ const core=new E.Group();scene.add(core);
 core.add(glow(0xffffff,3.2));core.add(glow(0x2fd6c3,6,.35));
 const coreMesh=new E.Mesh(new E.IcosahedronGeometry(.55,2),new E.MeshBasicMaterial({color:0xeafcff,wireframe:true,transparent:true,opacity:.5}));core.add(coreMesh);
 
-/* rings, and a rotating world that carries theories, people, checkers and strings */
-const ringLbls=[];
-V.forEach(v=>{const pts=[];for(let a=0;a<=160;a++){const t=a/160*Math.PI*2;pts.push(new E.Vector3(Math.cos(t)*v.r,0,Math.sin(t)*v.r))}
- const ln=new E.Line(new E.BufferGeometry().setFromPoints(pts),new E.LineDashedMaterial({color:v.c,dashSize:.35,gapSize:.25,transparent:true,opacity:.4}));
- ln.computeLineDistances();scene.add(ln);
- const el=document.createElement('div');el.className='rl';el.textContent=v.n;el.style.color=v.c;stage.appendChild(el);ringLbls.push({p:new E.Vector3(0,0,v.r+.35),el})});
+/* ---- the floor: evidence rings as bands, themes as slices ---- */
+const ringLbls=[],sliceLbls=[];
 const world=new E.Group();scene.add(world);
-CATS.forEach((c,i)=>{const a=(i/CATS.length)*Math.PI*2;world.add(new E.Line(new E.BufferGeometry().setFromPoints([new E.Vector3(Math.cos(a)*2,0,Math.sin(a)*2),new E.Vector3(Math.cos(a)*12.6,0,Math.sin(a)*12.6)]),new E.LineBasicMaterial({color:0x2a2a40,transparent:true,opacity:.6})))});
+const RB=[1.3,4.7,7.3,10,12.8];
+V.forEach((v,k)=>{const band=new E.Mesh(new E.RingGeometry(RB[k],RB[k+1],120).rotateX(Math.PI/2),new E.MeshBasicMaterial({color:v.c,transparent:true,opacity:.05+k*.012,side:E.DoubleSide,depthWrite:false}));band.position.y=-.02;world.add(band);
+ const pts=[];for(let a=0;a<=160;a++){const t=a/160*Math.PI*2;pts.push(new E.Vector3(Math.cos(t)*RB[k+1],0,Math.sin(t)*RB[k+1]))}
+ const ln=new E.Line(new E.BufferGeometry().setFromPoints(pts),new E.LineDashedMaterial({color:v.c,dashSize:.3,gapSize:.22,transparent:true,opacity:.45}));ln.computeLineDistances();world.add(ln);
+ const el=document.createElement('div');el.className='rl';el.textContent=v.n;el.style.color=v.c;stage.appendChild(el);ringLbls.push({p:new E.Vector3(0,0,(RB[k]+RB[k+1])/2),el})});
+CATS.forEach((c,i)=>{const n=CATS.length,a0=i/n*Math.PI*2,a1=(i+1)/n*Math.PI*2,col=new E.Color(c.c);
+ world.add(new E.Line(new E.BufferGeometry().setFromPoints([new E.Vector3(Math.cos(a0)*RB[0],0,Math.sin(a0)*RB[0]),new E.Vector3(Math.cos(a0)*13.4,0,Math.sin(a0)*13.4)]),new E.LineBasicMaterial({color:0x2c4a55,transparent:true,opacity:.7})));
+ const rim=new E.Mesh(new E.RingGeometry(12.95,13.35,40,1,a0+.03,a1-a0-.06).rotateX(Math.PI/2),new E.MeshBasicMaterial({color:col,transparent:true,opacity:.75,side:E.DoubleSide,depthWrite:false}));world.add(rim);
+ const wedge=new E.Mesh(new E.RingGeometry(RB[0],12.95,40,1,a0,a1-a0).rotateX(Math.PI/2),new E.MeshBasicMaterial({color:col,transparent:true,opacity:.025,side:E.DoubleSide,depthWrite:false}));wedge.position.y=-.03;world.add(wedge);
+ const am=(a0+a1)/2,el=document.createElement('div');el.className='sl3';el.textContent=c.n;el.style.color=c.c;stage.appendChild(el);
+ sliceLbls.push({p:new E.Vector3(Math.cos(am)*14.3,0,Math.sin(am)*14.3),el,c:i})});
 
-/* theories */
-const SHAPES=[()=>new E.IcosahedronGeometry(.42,1),()=>new E.OctahedronGeometry(.5),()=>new E.DodecahedronGeometry(.44),()=>new E.TorusGeometry(.3,.12,10,28),()=>new E.TetrahedronGeometry(.55),()=>new E.TorusKnotGeometry(.24,.08,48,8)];
-const per=CATS.map((_,i)=>T.filter(t=>t.c===i).length),seen=CATS.map(()=>0);
-const objs=T.map((t,i)=>{const col=new E.Color(CATS[t.c].c),j=seen[t.c]++;
- const base=(t.c+(j+.5)/per[t.c])/CATS.length*Math.PI*2;
- const pivot=new E.Group();pivot.rotation.y=-base;world.add(pivot);
- const r=V[t.v].r+(rnd()-.5)*.5,y=(rnd()-.5)*1.4;
- const body=new E.Group();body.position.set(r,y,0);pivot.add(body);
- const m=new E.Mesh(SHAPES[t.c](),new E.MeshBasicMaterial({color:col,wireframe:true,transparent:true}));m.userData.i=i;body.add(m);
- body.add(glow(col,1.5,.55));
- pivot.add(new E.Line(new E.BufferGeometry().setFromPoints([new E.Vector3(.8,0,0),new E.Vector3(r,y,0)]),new E.LineBasicMaterial({color:new E.Color(V[t.v].c),transparent:true,opacity:.12})));
+/* ---- theories: glowing map pins; angle = theme, distance = evidence ---- */
+const groups={};T.forEach((t,i)=>{(groups[t.c+'_'+t.v]??=[]).push(i)});
+const objs=new Array(T.length);
+Object.values(groups).forEach(ids=>ids.forEach((i,j)=>{const t=T[i],n=CATS.length,a0=t.c/n*Math.PI*2,span=Math.PI*2/n;
+ const ang=a0+span*(.12+.76*(ids.length===1?.5:j/(ids.length-1)));
+ const r=V[t.v].r+(ids.length>2?(j%2?.45:-.45):0);
+ const col=new E.Color(CATS[t.c].c);
+ const pivot=new E.Group();pivot.rotation.y=-ang;world.add(pivot);
+ const body=new E.Group();body.position.set(r,.75,0);pivot.add(body);
+ const m=new E.Mesh(new E.SphereGeometry(.24,20,16),new E.MeshBasicMaterial({color:col,transparent:true}));m.userData.i=i;body.add(m);
+ const hit=new E.Mesh(new E.SphereGeometry(.55,8,6),new E.MeshBasicMaterial({visible:false}));hit.userData.i=i;body.add(hit);
+ body.add(glow(col,1.3,.6));
+ const stem=new E.Line(new E.BufferGeometry().setFromPoints([new E.Vector3(r,0,0),new E.Vector3(r,.75,0)]),new E.LineBasicMaterial({color:col,transparent:true,opacity:.55}));pivot.add(stem);
+ const foot=new E.Mesh(new E.RingGeometry(.12,.2,20).rotateX(Math.PI/2),new E.MeshBasicMaterial({color:new E.Color(V[t.v].c),transparent:true,opacity:.9,side:E.DoubleSide}));foot.position.set(r,.01,0);pivot.add(foot);
  const el=document.createElement('div');el.className='lbl';el.textContent=t.n;el.style.color=CATS[t.c].c;
- el.onclick=ev=>{ev.stopPropagation();go(i);toCard()};stage.appendChild(el);
- return{pivot,body,m,el}});
+ el.onclick=ev=>{ev.stopPropagation();go(i);toCard()};
+ el.onmouseenter=()=>setHover(i,-1);el.onmouseleave=()=>setHover(-1,-1);stage.appendChild(el);
+ objs[i]={pivot,body,m,hit,stem,el}}));
 world.updateMatrixWorld(true);
 const P=objs.map(o=>o.body.getWorldPosition(new E.Vector3()));
 
@@ -966,10 +1147,11 @@ const NM=NODES.map((nd,j)=>{const s=new E.Vector3();nd.to.forEach(n=>{if(TI[n]!=
  for(let it=0;it<60;it++)for(let i=0;i<L.length;i++){const p=L[i],q=L[(i+1)%L.length];let d=q.a-p.a;if(i===L.length-1)d+=Math.PI*2;if(d<gap){const f=(gap-d)*.25;p.a-=f;q.a+=f}}});
 NM.forEach(x=>{const col=x.fig?0xffd76a:0x7fd8ff,r=x.fig?8:7,y=x.fig?6.4:-6.2;
  const g=new E.Group();g.position.set(Math.cos(x.a)*r,y,Math.sin(x.a)*r);world.add(g);
- const m=new E.Mesh(x.fig?new E.OctahedronGeometry(.34):new E.BoxGeometry(.46,.46,.46),new E.MeshBasicMaterial({color:col,wireframe:true,transparent:true}));m.userData.node=x.j;g.add(m);
+ const m=new E.Mesh(x.fig?new E.OctahedronGeometry(.3):new E.BoxGeometry(.38,.38,.38),new E.MeshBasicMaterial({color:col,transparent:true}));m.userData.node=x.j;g.add(m);
+ const wf=new E.Mesh(x.fig?new E.OctahedronGeometry(.42):new E.BoxGeometry(.52,.52,.52),new E.MeshBasicMaterial({color:col,wireframe:true,transparent:true,opacity:.5}));g.add(wf);
  g.add(glow(new E.Color(col),1.1,.45));
  const el=document.createElement('div');el.className='lbl nl';el.textContent=x.nd.n;el.style.color=x.fig?'#ffd76a':'#7fd8ff';
- el.onclick=ev=>{ev.stopPropagation();goNode(x.j)};stage.appendChild(el);
+ el.onclick=ev=>{ev.stopPropagation();goNode(x.j)};el.onmouseenter=()=>setHover(-1,x.j);el.onmouseleave=()=>setHover(-1,-1);stage.appendChild(el);
  Object.assign(x,{g,m,el,p:g.position.clone(),vis:true})});
 
 /* strings */
@@ -982,35 +1164,38 @@ LINKS.forEach(l=>{const a=TI[l[0]],b=TI[l[1]];if(a==null||b==null)return;string(
 NM.forEach(x=>x.nd.to.forEach(n=>{const i=TI[n];if(i!=null)string(x.p,P[i],x.fig?'#ffd76a':'#7fd8ff',0,{kind:x.fig?'F':'C',a:i,n:x.j})}));
 
 /* state */
-let th=.6,ph=1.12,dist=34,tgt=new E.Vector3(),want={dist:34},spin=true,sel=-1,selN=-1,focus=null;
-const lay={L:true,F:true,C:true};
-const far=()=>stage.clientWidth<600?46:34;
+let th=.6,ph=.92,dist=34,tgt=new E.Vector3(),want={dist:34},spin=true,sel=-1,selN=-1,focus=null;
+const lay={L:true,F:true,C:true};let bright=1,allLabels=false,hov=-1,hovN=-1;
+function setHover(i,j){if(i===hov&&j===hovN)return;hov=i;hovN=j;stage.style.cursor=(i>=0||j>=0)?'pointer':'';refresh()}
+const far=()=>{const w=stage.clientWidth;if(w<600)return 82;if(w<=900||document.getElementById('app').classList.contains('clean'))return 34;
+ const avail=w-document.getElementById('side').offsetWidth-Math.min(card.offsetWidth+32,w*.45);return 34*Math.min(1.6,Math.max(1,800/Math.max(avail,300)))};
 function place(){cam.position.set(tgt.x+dist*Math.sin(ph)*Math.sin(th),tgt.y+dist*Math.cos(ph),tgt.z+dist*Math.sin(ph)*Math.cos(th));cam.lookAt(tgt)}
-function size(){const w=stage.clientWidth,h=stage.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;if(w>900){const off=Math.min(card.offsetWidth+32,w*.45)/2;cam.setViewOffset(w,h,off,0,w,h)}else cam.clearViewOffset();cam.updateProjectionMatrix();if(sel<0&&selN<0&&!focus)want.dist=far()}
-new ResizeObserver(size).observe(stage);size();
+function size(){const w=stage.clientWidth,h=stage.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;if(w>900&&!document.getElementById('app').classList.contains('clean')){const sw=document.getElementById('side').offsetWidth,cw=Math.min(card.offsetWidth+32,w*.45);cam.setViewOffset(w,h,(cw-sw)/2,0,w,h)}else cam.clearViewOffset();cam.updateProjectionMatrix();if(sel<0&&selN<0&&!focus)want.dist=far()}
+new ResizeObserver(size).observe(stage);size();relayout=size;window.__refit=()=>{if(sel<0&&selN<0&&!focus)want.dist=far()};
 
 const touches=e=>focus.mode==='trail'||(focus.mode==='t'?(e.a===focus.id||(e.kind==='L'&&e.b===focus.id)):(e.kind!=='L'&&e.n===focus.id));
-function refresh(){const tv=i=>shown[T[i].c];
+function refresh(){const tv=i=>shown[T[i].c]&&ringOn[T[i].v];
  objs.forEach((o,i)=>{o.pivot.visible=tv(i)});
  NM.forEach(x=>{x.vis=(x.fig?lay.F:lay.C)&&x.nd.to.some(n=>TI[n]!=null&&tv(TI[n]));x.g.visible=x.vis});
  edges.forEach(e=>{let vis=tv(e.a)&&(e.kind==='L'?lay.L&&tv(e.b):NM[e.n].vis);e.ln.visible=vis;
-  let op=e.kind==='L'?.36:.2;
+  let op=(e.kind==='L'?.3:.16)*bright;
+  if(!focus&&(hov>=0||hovN>=0)){const t=hov>=0?(e.a===hov||(e.kind==='L'&&e.b===hov)):(e.kind!=='L'&&e.n===hovN);op=t?.95:op*.3}
   if(focus){const inA=focus.t.has(e.a),inB=e.kind==='L'?focus.t.has(e.b):focus.n.has(e.n);op=inA&&inB&&touches(e)?.95:.03}
   e.ln.material.opacity=op});
- objs.forEach((o,i)=>{const f=!focus||focus.t.has(i);o.el.classList.toggle('dim',!f);o.m.material.opacity=f?1:.18});
- NM.forEach(x=>{const f=!focus||focus.n.has(x.j);x.m.material.opacity=f?1:.18})}
+ objs.forEach((o,i)=>{const f=!focus||focus.t.has(i);o.el.classList.toggle('dim',!f);o.el.classList.toggle('hov',i===hov);o.m.material.opacity=f?1:.18;o.stem.material.opacity=f?.55:.08;o.body.children[2].material.opacity=f?.6:.08});
+ NM.forEach(x=>{const f=!focus||focus.n.has(x.j);x.m.material.opacity=f?1:.18;x.el.classList.toggle('hov',x.j===hovN)})}
 function fit(){if(!focus)return;const pts=[...focus.t].map(i=>P[i]).concat([...focus.n].map(j=>NM[j].p));const c=new E.Vector3();pts.forEach(q=>c.add(q));c.multiplyScalar(1/pts.length);
  let m=0;pts.forEach(q=>m=Math.max(m,q.distanceTo(c)));focus.c=c;want.dist=Math.min(Math.max(m*2.6+5,11),far())}
-function ensureShown(set){let ch=false;set.forEach(i=>{const c=T[i].c;if(!shown[c]){shown[c]=true;ch=true;ctl.querySelector(`[data-c="${c}"]`).setAttribute('aria-pressed','true')}})}
+function ensureShown(set){let ch=false;set.forEach(i=>{const r=T[i].v;if(!ringOn[r]){ringOn[r]=true;document.querySelector(`#ringf [data-r="${r}"]`).setAttribute('aria-pressed','true')}const c=T[i].c;if(!shown[c]){shown[c]=true;ch=true;ctl.querySelector(`[data-c="${c}"]`).setAttribute('aria-pressed','true')}})}
 const mark=i=>objs.forEach((o,j)=>o.el.classList.toggle('on',j===i));
 
-go=i=>{hideTip();pressTrail(-1);sel=i;selN=-1;show(i);mark(i);
+go=i=>{hideTip();window.__closeSide&&window.__closeSide();window.__showPanels&&window.__showPanels();pressTrail(-1);sel=i;selN=-1;show(i);mark(i);
  const t=new Set([i]),n=new Set();LINKS.forEach(l=>{if(l[0]===T[i].n&&TI[l[1]]!=null)t.add(TI[l[1]]);if(l[1]===T[i].n&&TI[l[0]]!=null)t.add(TI[l[0]])});
  NM.forEach(x=>{if(x.nd.to.includes(T[i].n))n.add(x.j)});focus={mode:'t',id:i,t,n};ensureShown(t);refresh();fit()};
-goNode=j=>{hideTip();pressTrail(-1);sel=-1;selN=j;showNode(j);mark(-1);
+goNode=j=>{hideTip();window.__closeSide&&window.__closeSide();window.__showPanels&&window.__showPanels();pressTrail(-1);sel=-1;selN=j;showNode(j);mark(-1);
  const x=NM[j];if(x.fig&&!lay.F){lay.F=true;document.getElementById('lyF').checked=true}if(!x.fig&&!lay.C){lay.C=true;document.getElementById('lyC').checked=true}
  const t=new Set(x.nd.to.map(n=>TI[n]).filter(v=>v!=null));focus={mode:'n',id:j,t,n:new Set([j])};ensureShown(t);refresh();fit()};
-goTrail=k=>{hideTip();sel=-1;selN=-1;showTrail(k);mark(-1);pressTrail(k);
+goTrail=k=>{hideTip();window.__closeSide&&window.__closeSide();window.__showPanels&&window.__showPanels();sel=-1;selN=-1;showTrail(k);mark(-1);pressTrail(k);
  const t=new Set(),n=new Set();TRAILS[k].steps.forEach(s=>{if(TI[s]!=null)t.add(TI[s]);else if(NI[s]!=null)n.add(NI[s])});
  lay.F=lay.C=lay.L=true;['lyL','lyF','lyC'].forEach(id=>document.getElementById(id).checked=true);
  focus={mode:'trail',t,n};ensureShown(t);refresh();fit()};
@@ -1021,6 +1206,11 @@ ctl.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)retu
 [['lyL','L'],['lyF','F'],['lyC','C']].forEach(([id,k])=>document.getElementById(id).onchange=e=>{lay[k]=e.target.checked;if(selN>=0&&!lay[NM[selN].fig?'F':'C'])reset();else refresh()});
 document.getElementById('zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const z=b.dataset.z;if(z==='home')reset();else want.dist=Math.min(Math.max(want.dist*(z==='in'?.78:1.28),4),70)});
 const narrow=()=>stage.clientWidth<600;const toCard=()=>{};
+document.getElementById('ringf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=+b.dataset.r;ringOn[r]=!ringOn[r];b.setAttribute('aria-pressed',ringOn[r]);if(sel>=0&&T[sel].v===r&&!ringOn[r])reset();else refresh()});
+const deg=T.map(t=>ncount(t.n));const sizeNodes=on=>objs.forEach((o,i)=>o.body.scale.setScalar(on?.7+Math.min(deg[i],10)*.1:1));
+document.getElementById('gSize').onchange=e=>sizeNodes(e.target.checked);sizeNodes(true);
+document.getElementById('gLabels').onchange=e=>{allLabels=e.target.checked};
+document.getElementById('gBright').oninput=e=>{bright=e.target.value/100;refresh()};
 const spinBox=document.getElementById('spin');spinBox.onchange=e=>{spin=e.target.checked};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){spin=false;spinBox.checked=false}
 
@@ -1028,14 +1218,17 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){spin=false;spinBox.ch
 const ptrs=new Map();let pinch0=0,moved=0;const ray=new E.Raycaster(),ndc=new E.Vector2();
 stage.addEventListener('pointerdown',ev=>{if(ev.target.closest('.lbl,.zoom,.tip'))return;hideTip();ptrs.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});moved=0;stage.setPointerCapture(ev.pointerId);
  if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y)}});
-stage.addEventListener('pointermove',ev=>{const o=ptrs.get(ev.pointerId);if(!o)return;const dx=ev.clientX-o.x,dy=ev.clientY-o.y;moved+=Math.abs(dx)+Math.abs(dy);
+let hq=0;stage.addEventListener('pointermove',ev=>{if(!ptrs.size&&ev.pointerType==='mouse'&&!ev.target.closest('.lbl')&&!hq){hq=requestAnimationFrame(()=>{hq=0;const r=stage.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
+  const h=ray.intersectObjects([...objs.filter(o=>o.pivot.visible).map(o=>o.hit),...NM.filter(x=>x.vis).map(x=>x.m)])[0];
+  if(h){h.object.userData.i!=null?setHover(h.object.userData.i,-1):setHover(-1,h.object.userData.node)}else setHover(-1,-1)})}
+ const o=ptrs.get(ev.pointerId);if(!o)return;const dx=ev.clientX-o.x,dy=ev.clientY-o.y;moved+=Math.abs(dx)+Math.abs(dy);
  if(ptrs.size===1){th-=dx*.006;ph=Math.min(Math.max(ph-dy*.006,.15),2.95)}o.x=ev.clientX;o.y=ev.clientY;
  if(ptrs.size===2){const[a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0)want.dist=Math.min(Math.max(want.dist*pinch0/d,4),70);pinch0=d}});
 const up=ev=>{if(ptrs.size===1&&moved<6){const r=stage.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
-  const hit=ray.intersectObjects([...objs.filter(o=>o.pivot.visible).map(o=>o.m),...NM.filter(x=>x.vis).map(x=>x.m)])[0];
+  const hit=ray.intersectObjects([...objs.filter(o=>o.pivot.visible).map(o=>o.hit),...NM.filter(x=>x.vis).map(x=>x.m)])[0];
   if(hit){if(hit.object.userData.i!=null)go(hit.object.userData.i);else goNode(hit.object.userData.node);toCard()}}
  ptrs.delete(ev.pointerId);pinch0=0};
-stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',ev=>{ptrs.delete(ev.pointerId);pinch0=0});
+stage.addEventListener('pointerup',up);stage.addEventListener('pointerleave',()=>setHover(-1,-1));stage.addEventListener('pointercancel',ev=>{ptrs.delete(ev.pointerId);pinch0=0});
 stage.addEventListener('wheel',ev=>{ev.preventDefault();want.dist=Math.min(Math.max(want.dist*(1+ev.deltaY*.001),4),70)},{passive:false});
 addEventListener('keydown',ev=>{if(ev.key==='Escape'&&(sel>=0||selN>=0||focus))reset()});
 
@@ -1046,14 +1239,32 @@ const hud=document.getElementById('hud');let hk=0;
 function frame(){requestAnimationFrame(frame);
  if(hud&&(hk++%6===0)){const az=((th*180/Math.PI)%360+360)%360,el=90-ph*180/Math.PI;hud.innerHTML=`AZ <b>${az.toFixed(1).padStart(5,'0')}°</b> · EL <b>${el.toFixed(1)}°</b> · RNG <b>${dist.toFixed(1)}</b> · UTC <b>${new Date().toISOString().slice(11,19)}</b>`}
  if(spin&&!ptrs.size)world.rotation.y-=.0007;
- objs.forEach(o=>{o.m.rotation.x+=.004;o.m.rotation.y+=.006});NM.forEach(x=>{x.m.rotation.y+=.01});
+ NM.forEach(x=>{x.m.rotation.y+=.01;x.g.children[1].rotation.y-=.006});
  coreMesh.rotation.y+=.003;
  if(spin&&!ptrs.size&&sel<0&&selN<0)th+=.0006;
  const goal=focus&&focus.c?wp.copy(focus.c).applyMatrix4(world.matrixWorld):zero;
  tgt.lerp(goal,.07);dist+=(want.dist-dist)*.06;place();ren.render(scene,cam);
- objs.forEach((o,i)=>{if(!o.pivot.visible||(narrow()&&(focus?!focus.t.has(i):dist>26))){o.el.style.display='none';return}lab(o.el,o.body.getWorldPosition(wp),.75)});
- NM.forEach(x=>{if(!x.vis||(focus?!focus.n.has(x.j):dist>22)){x.el.style.display='none';return}lab(x.el,x.g.getWorldPosition(wp),x.fig?.6:-.6)});
- ringLbls.forEach(r=>lab(r.el,r.p));lab(coreEl,zero,-1.4)}
+ placeLabels()}
+
+const prio=T.map((t,i)=>i).sort((a,b)=>ncount(T[b].n)-ncount(T[a].n));
+const lp=new E.Vector3();
+function scr(p,dy){lp.copy(p);lp.y+=dy;lp.project(cam);if(lp.z>1||Math.abs(lp.x)>1.05||Math.abs(lp.y)>1.05)return null;return[(lp.x*.5+.5)*stage.clientWidth,(-lp.y*.5+.5)*stage.clientHeight]}
+function placeLabels(){const placed=[];const W=stage.clientWidth;
+ const put=(el,xy,force)=>{if(!xy){el.style.display='none';return}
+  if(el._w==null||el._w===0){el.style.display='';el._w=el.offsetWidth;el._h=el.offsetHeight}
+  const w=el._w,h=el._h,x0=xy[0]-w/2-2,y0=xy[1]-h/2-2,x1=x0+w+4,y1=y0+h+4;
+  if(!force&&!allLabels&&placed.some(r=>x0<r[2]&&x1>r[0]&&y0<r[3]&&y1>r[1])){el.style.display='none';return}
+  placed.push([x0,y0,x1,y1]);el.style.display='';el.style.left=xy[0]+'px';el.style.top=xy[1]+'px'};
+ put(coreEl,scr(zero,-1.4),true);
+ const forcedT=i=>i===hov||i===sel||(focus&&focus.mode!=='t'&&focus.t.has(i));
+ const order=[...prio].sort((a,b)=>(forcedT(b)?1:0)-(forcedT(a)?1:0)||(focus?(focus.t.has(b)?1:0)-(focus.t.has(a)?1:0):0));
+ order.forEach(i=>{const o=objs[i];if(!o.pivot.visible){o.el.style.display='none';return}
+  if(focus&&!focus.t.has(i)&&!allLabels){o.el.style.display='none';return}
+  put(o.el,scr(o.body.getWorldPosition(wp),.62),forcedT(i))});
+ NM.forEach(x=>{const show=x.vis&&(allLabels||x.j===hovN||(focus?focus.n.has(x.j):dist<22));if(!show){x.el.style.display='none';return}
+  put(x.el,scr(x.g.getWorldPosition(wp),x.fig?.6:-.6),x.j===hovN||x.j===selN)});
+ sliceLbls.forEach(sl=>{const vis=shown[sl.c];if(!vis){sl.el.style.display='none';return}put(sl.el,scr(world.localToWorld(lp.copy(sl.p)).clone(),0),false)});
+ ringLbls.forEach(r=>put(r.el,scr(world.localToWorld(lp.copy(r.p)).clone(),0),false))}
 const coreEl=document.createElement('div');coreEl.className='core';coreEl.textContent='The evidence';stage.appendChild(coreEl);
 refresh();requestAnimationFrame(frame);
 }
