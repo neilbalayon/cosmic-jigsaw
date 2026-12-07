@@ -1,5 +1,7 @@
 # Universe vs Conspiracies
 
+Interactive 3D visualizations of the universe and the conspiracy theories about it, created by Neil Christian P. Balayon using Claude Cowork.
+
 Two interactive 3D web pages about the universe:
 
 - **[The Universe in 3D](index.html)**: 13.8 billion years of cosmic history as an expanding cone you can fly through, from the Big Bang to today, plus the open questions straining the standard model of cosmology (the Hubble tension, evolving dark energy, and surprisingly early galaxies).
@@ -62,6 +64,7 @@ Then visit http://localhost:8000.
 - [three.js](https://threejs.org/) r128, loaded from cdnjs
 - Google Fonts: Sora and Instrument Sans
 - Plain HTML, CSS and JavaScript
+- Created with Claude Cowork
 - Images and video from the [NASA Image and Video Library](https://images.nasa.gov/), linked directly from NASA's servers. NASA media is generally not copyrighted; co-credits to ESA, CSA and STScI are shown in each caption.
 
 ## Notes
@@ -71,6 +74,8 @@ Both visualizations are schematics, not to scale. Placement of each theory on th
 ## Author
 
 Neil Christian P. Balayon, MSc
+
+Created using [Claude Cowork](https://claude.ai) by Anthropic.
 
 ## License
 
