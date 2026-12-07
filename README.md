@@ -5,6 +5,12 @@ Two interactive 3D web pages about the universe:
 - **[The Universe in 3D](index.html)**: 13.8 billion years of cosmic history as an expanding cone you can fly through, from the Big Bang to today, plus the open questions straining the standard model of cosmology (the Hubble tension, evolving dark energy, and surprisingly early galaxies).
 - **[Conspiracy Theories of the Universe](conspiracies.html)**: an "orrery of claims" with over 30 theories, from flat Earth and the Moon landing hoax to the Anunnaki, Greys, Reptilians and the 1977 Vrillon broadcast. Each theory orbits "the evidence" at a distance set by how well it holds up, on four rings: open science, untestable, misread science and debunked.
 
+It works like an investigation board:
+
+- **Strings** connect theories that are built on each other, share the same lore, get confused with each other, have the same explanation, or have a real-science counterpart.
+- **People** who started or spread each claim float above the map (gold), and the **sources that checked it** sit below (blue).
+- **Investigation trails** walk you through a chain step by step, such as how Zecharia Sitchin's 1976 book fed the Anunnaki, Reptilian and Nibiru theories.
+
 Click any theory to see the claim, what the evidence shows, real NASA images and video where they help, and a way to check it yourself.
 
 ## Run it
