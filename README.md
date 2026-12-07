@@ -8,8 +8,10 @@ Two interactive 3D web pages about the universe:
 It works like an investigation board:
 
 - **Strings** connect theories that are built on each other, share the same lore, get confused with each other, have the same explanation, or have a real-science counterpart.
-- **People** who started or spread each claim float above the map (gold), and the **sources that checked it** sit below (blue).
+- **People** who proposed or spread each idea float above the map (gold), and the **sources that checked it** sit below (blue).
 - **Investigation trails** walk you through a chain step by step, such as how Zecharia Sitchin's 1976 book fed the Anunnaki, Reptilian and Nibiru theories.
+
+- **Search** any theory, person or checker (press `/`), pick a trail from the menu, filter by theme, and zoom with the on-screen buttons. It works on phones too.
 
 Click any theory to see the claim, what the evidence shows, real NASA images and video where they help, and a way to check it yourself.
 
