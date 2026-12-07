@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conspiracy Theories of the Universe in 3D</title>
+<meta name="description" content="An interactive 3D map of over 30 conspiracy theories about the universe, each placed by how far it sits from the evidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: curious and fair, a science communicator who takes the question seriously and then shows the evidence.
+   IDEA: an orrery of claims. "The evidence" sits at the centre; every theory orbits at a distance set by how far it is from that evidence.
+   PICTURE: glowing shapes on four rings (open science, untestable, misread science, debunked), grouped in sectors by theme.
+   COLOUR and TYPE: same family as the companion science page; Sora + Instrument Sans. */
+:root{color-scheme:dark;--bg:#07070d;--panel:#11111c;--line:#262638;--ink:#eceaf5;--dim:#a3a1b8;--ember:#ff8a3d;--star:#bcd4ff;--teal:#2fd6c3;--rose:#ff4f8b;--vio:#a98bff;--gold:#e8d27a;--amber:#ffb36b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--star)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{padding-bottom:18px}
+.top h1{font-size:clamp(30px,4.6vw,50px);font-weight:700}
+.top p{color:var(--dim);max-width:72ch;margin:12px 0 0;font-size:17px}
+.top .pair{display:inline-block;margin-top:12px;font-size:14px}
+
+.stage{position:relative;height:min(76vh,720px);min-height:440px;background:radial-gradient(ellipse at 50% 50%,#16122a 0%,var(--bg) 70%);border-block:1px solid var(--line);touch-action:none;cursor:grab}
+.stage:active{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lbl{position:absolute;transform:translate(-50%,-50%);font:600 12px/1.2 "Instrument Sans",sans-serif;color:var(--ink);background:#07070dcc;border:1px solid var(--line);padding:3px 8px;border-radius:999px;white-space:nowrap;cursor:pointer}
+.lbl.on{border-color:currentColor;background:#141428}
+.rl{position:absolute;transform:translate(-50%,-50%);font:600 11px/1 "Instrument Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;pointer-events:none;opacity:.8;white-space:nowrap}
+.core{position:absolute;transform:translate(-50%,-50%);font:700 13px Sora,sans-serif;color:#fff;pointer-events:none;text-shadow:0 0 12px #000}
+.card{position:absolute;right:16px;top:16px;bottom:16px;width:min(410px,calc(100% - 32px));overflow:auto;background:#0d0d18f0;border:1px solid var(--line);border-radius:14px;padding:18px 20px;backdrop-filter:blur(6px)}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--dim)}
+.card h3{font-size:23px;margin:8px 0 10px}
+.card h4{font:600 12px "Instrument Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:14px 0 4px}
+.card p{margin:0;font-size:15px}
+.card ul{margin:4px 0 0;padding-left:18px;font-size:15px}
+.card li{margin:5px 0}
+.card .try{margin-top:14px;font-size:14px;border-left:2px solid var(--teal);padding-left:10px}
+.card .note{margin-top:10px;font-size:14px;color:var(--dim)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid currentColor}
+.hint{position:absolute;left:14px;top:12px;font-size:13px;color:var(--dim)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:15px}
+@media(max-width:760px){.card{position:static;width:auto;margin:12px 16px 0;max-height:none}.stage{height:60vh}.lbl{font-size:11px}}
+
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.ctl button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px "Instrument Sans",sans-serif;cursor:pointer;display:flex;gap:8px;align-items:center}
+.ctl button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.ctl button[aria-pressed=false]{opacity:.4}
+.ctl label{display:flex;gap:8px;align-items:center;min-height:40px;font-size:14px;color:var(--dim);margin-left:auto;cursor:pointer}
+.ctl input{width:18px;height:18px;accent-color:var(--teal)}
+
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:22px}
+.legend div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--dim)}
+.legend b{display:block;font-size:15px;margin-bottom:2px}
+
+.all h2{font-size:clamp(26px,3.4vw,38px)}
+.all .lead{color:var(--dim);max-width:70ch;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:26px}
+.t{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.t:hover{border-color:#3a3a55}
+.t h3{font-size:17px;margin:8px 0 6px}
+.t p{margin:0;font-size:14px;color:var(--dim)}
+.t .cat{font-size:12px;font-weight:600}
+
+.why{background:#0b0b14}
+.why h2{font-size:clamp(24px,3vw,34px);margin-bottom:14px}
+.why .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.why .cols div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.why h3{font-size:18px;margin-bottom:6px}
+.why p{margin:0;color:var(--dim);font-size:15px}
+.src{font-size:14px;color:var(--dim)}.src ul{padding-left:18px;margin:8px 0 0}.src li{margin:4px 0}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+<h1>Every big conspiracy theory about the universe, placed by how far it sits from the evidence</h1>
+<p>The bright point in the centre is the evidence: observations anyone can repeat. Each shape is a theory, coloured by theme, from flat Earth to Anunnaki, Greys and Reptilians. The closer it orbits, the better it holds up. Drag to orbit, scroll or pinch to zoom, and click any theory to fly to it.</p>
+<a class="pair" href="index.html">Companion page: what science currently says about the universe →</a>
+</div></header>
+
+<section aria-label="3D map of conspiracy theories" style="position:relative">
+<div class="stage" id="stage"><div class="loading" id="loading">Plotting the claims…</div><div class="hint">Drag · Zoom · Click a theory</div></div>
+<div class="card" id="card" aria-live="polite"></div>
+</section>
+
+<div class="ctl" id="ctl" aria-label="Filter by theme"></div>
+
+<section class="band all"><div class="wrap">
+<h2>All the theories at a glance</h2>
+<p class="lead">Four rings, from inside out. A theory's ring reflects the strongest evidence available today, not how many people believe it.</p>
+<div class="legend" id="legend"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band why"><div class="wrap">
+<h2>Why these ideas are so sticky</h2>
+<div class="cols">
+<div><h3>Space is far away</h3><p>Almost nobody can check the Moon or a galaxy in person, so the claim comes down to who you trust. That gap is where most of these theories live.</p></div>
+<div><h3>Real science looks messy</h3><p>Open debates like the Hubble tension or evolving dark energy get reported as "scientists were wrong", which can sound like proof of a cover-up. In fact, arguing in public is how science fixes itself.</p></div>
+<div><h3>The test is checkability</h3><p>A good question to ask any claim: what observation would prove it wrong, and has anyone made it? Every theory on the outer ring has failed a test you can repeat yourself.</p></div>
+</div>
+</div></section>
+
+<footer class="band src"><div class="wrap">
+<strong style="color:var(--ink)">Sources</strong>
+<ul>
+<li><a href="https://www.npr.org/2024/03/08/1237100622/pentagon-ufo-report-no-evidence-alien-technology">NPR: Pentagon's AARO finds no evidence of alien technology (1945 to 2023 review)</a></li>
+<li><a href="https://thedebrief.org/uap/pentagon-uap-report-says-no-evidence-u-s-has-collected-exotic-technology-kept-programs-hidden-from-congress">The Debrief: AARO links Roswell debris to Project Mogul</a></li>
+<li><a href="https://www.skyatnightmagazine.com/news/3i-atlas-not-aliens">BBC Sky at Night: the evidence that 3I/ATLAS is a natural comet</a></li>
+<li><a href="https://www.npr.org/2025/11/17/nx-s1-5607111/comet-3i-atlas-doesnt-need-to-be-alien-to-deserve-a-closer-look-scientists-say">NPR: 3I/ATLAS doesn't need to be alien to deserve a closer look</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Southern_Television_broadcast_interruption">Wikipedia: Southern Television broadcast interruption (1977)</a></li>
+<li><a href="https://newscenter.lbl.gov/2025/03/19/new-desi-results-strengthen-hints-that-dark-energy-may-evolve/">Berkeley Lab: DESI hints dark energy may evolve</a></li>
+<li><a href="https://physicsworld.com/a/cosmic-conflict-continues-new-data-fuel-the-hubble-tension-debate/">Physics World: the Hubble tension debate</a></li>
+</ul>
+<p>The map is a schematic. Ring placement is an editorial judgement based on the published evidence summarised in each card.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const CATS=[
+ {n:"Shape of the world",c:"#ff8a3d"},
+ {n:"Space travel hoaxes",c:"#bcd4ff"},
+ {n:"Hidden objects and doom",c:"#ff4f8b"},
+ {n:"Aliens and cover-ups",c:"#a98bff"},
+ {n:"Nature of the cosmos",c:"#2fd6c3"},
+ {n:"Alien beings",c:"#9be15d"}
+];
+const V=[
+ {n:"Open science",r:3.4,c:"#2fd6c3",d:"A real question scientists are openly testing right now."},
+ {n:"Untestable",r:6,c:"#e8d27a",d:"An idea nobody has found a way to check, for or against."},
+ {n:"Misread science",r:8.6,c:"#ffb36b",d:"A genuine finding stretched into a claim it does not support."},
+ {n:"Debunked",r:11.4,c:"#ff4f8b",d:"Contradicted by evidence, often evidence you can check yourself."}
+];
+const T=[
+ {n:"Flat Earth",c:0,v:3,w:"Revived online since the 2010s",
+  claim:"Earth is a flat disc ringed by an Antarctic ice wall under a solid dome, and every globe photo is faked.",
+  ev:["Ships vanish hull first over the horizon, then the mast.","During every lunar eclipse Earth's shadow on the Moon is round, from every angle.","Eratosthenes estimated Earth's size around 240 BC using shadow angles in two Egyptian cities.","Direct southern routes like Santiago to Sydney only make sense on a globe."],
+  test:"Watch the next lunar eclipse, or call a friend a few time zones away and compare where the Sun is."},
+ {n:"Hollow Earth",c:0,v:3,w:"Popular since the 1800s",
+  claim:"Earth is hollow, with an inner sun and hidden civilisations reached through openings at the poles.",
+  ev:["Earth averages about 5.5 g/cm³, double typical surface rock, so the inside must be denser, not empty.","Earthquake waves pass through the interior; the zone where shear waves vanish maps a liquid outer core.","Satellites and polar flights show no polar openings."],
+  test:"Look up a live global seismograph network: every big quake is recorded through the planet's interior."},
+ {n:"Geocentrism",c:0,v:3,w:"Ancient idea, small modern revival",
+  claim:"Earth sits still at the centre and everything else circles it.",
+  ev:["Friedrich Bessel measured stellar parallax in 1838, the tiny shift caused by Earth orbiting the Sun.","The Gaia spacecraft has measured parallaxes for over a billion stars.","A Foucault pendulum slowly turns its swing plane because Earth rotates.","Every interplanetary probe is navigated with Sun-centred orbital mechanics."],
+  test:"Many science museums run a Foucault pendulum. Watch it for an hour."},
+
+ {n:"Moon landing hoax",c:1,v:3,w:"Since the 1970s",
+  claim:"Apollo astronauts never reached the Moon; the landings were staged on Earth.",
+  ev:["Mirrors left by Apollo 11, 14 and 15 still return laser pulses fired from observatories today.","Apollo brought back 382 kg of lunar rock and soil, studied by labs worldwide.","NASA's Lunar Reconnaissance Orbiter photographed the landing sites, including descent stages and footpaths.","The Soviet Union tracked the missions and, despite every motive, never called them fake.","About 400,000 people worked on Apollo; no credible insider has ever confessed."],
+  test:"Find the LRO images of the Apollo 17 site online and compare them with the mission's surface maps."},
+ {n:"Space is fake",c:1,v:3,w:"Grew with flat Earth online",
+  claim:"Satellites and the space station do not exist, and space agencies fake all imagery. Some versions add a solid firmament overhead.",
+  ev:["The space station and Starlink trains are visible to the naked eye on predicted passes.","Amateur radio operators regularly talk with space station crews.","Your phone's GPS works only because satellites carry clocks corrected for relativity.","Rival nations and private companies all launch rockets and confirm each other's orbits."],
+  test:"Use a free satellite tracker app, then go outside at the predicted time and watch the station cross the sky."},
+ {n:"Black Knight satellite",c:1,v:3,w:"Stories from the 1950s on",
+  claim:"A 13,000-year-old alien satellite orbits Earth and NASA hides it.",
+  ev:["The famous 1998 photo from shuttle mission STS-88 shows a thermal blanket lost during a spacewalk.","The 'ancient signal' stories stitch together unrelated radio events and early misidentified objects."],
+  test:"Read the STS-88 mission notes on the lost thermal blanket and compare with the photo."},
+
+ {n:"Nibiru doomsday",c:2,v:3,w:"Predicted for 2003, 2012, 2017 and more",
+  claim:"A hidden planet is on a path to hit or sweep past Earth, and agencies are hiding it.",
+  ev:["Anything big enough and close enough to arrive within years would be one of the brightest objects in the sky.","Its gravity would already be visibly pulling on the orbits of other planets.","Every announced date has passed with nothing happening."],
+  test:"Ask the claim's sources where in the sky to point a telescope tonight. They never can.",
+  note:"Not the same as Planet Nine, a separate open question listed on this map."},
+ {n:"Planet Nine",c:2,v:0,w:"Proposed in 2016",
+  claim:"Some astronomers argue a planet several times Earth's mass orbits far beyond Neptune.",
+  ev:["A handful of very distant objects have oddly clustered orbits, which an unseen planet could explain.","Others argue the clustering may come from how surveys select what they find.","No planet has been found yet; the Vera Rubin Observatory's sky survey could settle it either way.","Even if real, it is far too distant to pose any danger."],
+  test:"This is what a legitimate open question looks like: a testable prediction, published openly, with critics.",
+  note:"Included to show the difference from the Nibiru doomsday claim."},
+ {n:"Hollow or artificial Moon",c:2,v:3,w:"Since the 1970s",
+  claim:"The Moon is a hollow spaceship, proven because it 'rang like a bell' when Apollo hardware hit it.",
+  ev:["The long ringing comes from dry, fractured rock, which lets vibrations travel with little damping.","The Moon's measured moment of inertia shows mass concentrated toward its centre, the opposite of hollow.","NASA's GRAIL twin probes mapped its gravity field in fine detail."],
+  test:"Compare the Moon's moment of inertia factor (about 0.39) with the 0.67 a thin hollow shell would give."},
+ {n:"Face on Mars",c:2,v:3,w:"From a 1976 Viking image",
+  claim:"A carved face and pyramids on Mars prove a lost civilisation that NASA covers up.",
+  ev:["Sharper images from Mars Global Surveyor in 1998 and 2001, and later orbiters, show an eroded mesa.","Humans are wired to see faces in random shapes, an effect called pareidolia."],
+  test:"Put the 1976 Viking frame next to the 2001 image of the same hill."},
+ {n:"3I/ATLAS is an alien probe",c:2,v:2,w:"2025",
+  claim:"The interstellar object found in July 2025 is disguised alien technology.",
+  ev:["Telescopes saw a coma and a tail of gas and dust, the signature of a comet.","JWST's spectrograph detected gas rich in carbon dioxide streaming off it.","Its path through the Solar System showed no sudden course changes.","Some of its chemistry is unusual, which is exactly why astronomers study visitors from other star systems."],
+  test:"Even the astronomer who raised the alien idea said a natural origin was by far the most likely.",
+  note:"Only the third interstellar object ever confirmed. The real story is that we got a sample of another star system's ice."},
+
+ {n:"Ancient astronauts",c:3,v:3,w:"Popular since the 1960s",
+  claim:"Aliens built the pyramids and other ancient monuments.",
+  ev:["Archaeologists have excavated the workers' town and tombs beside the Giza pyramids.","Quarries, tool marks, ramps and sledge tracks survive.","Papyri from an official named Merer log the shipping of limestone blocks for the Great Pyramid."],
+  test:"Ask what the theory explains that ordinary human records do not. Usually the answer is nothing."},
+ {n:"Roswell and reverse-engineered UFOs",c:3,v:3,w:"1947 to today",
+  claim:"Governments recovered crashed alien craft and bodies and secretly reverse-engineer them.",
+  ev:["The 1947 Roswell debris traces to Project Mogul, a once-secret balloon program to detect Soviet nuclear tests.","The Pentagon's AARO reviewed government records from 1945 to 2023 and reported in 2024 that it found no verifiable evidence of recovered alien technology.","Some sightings stay unexplained, but unidentified means unidentified, not alien."],
+  test:"Look for physical evidence that an independent lab can examine. None has been produced."},
+
+ {n:"JWST disproved the Big Bang",c:4,v:2,w:"Spread widely since 2022",
+  claim:"Webb found galaxies too early and too mature, so the Big Bang is wrong and scientists are hiding it.",
+  ev:["Bright early galaxies challenge models of how fast galaxies form, not the Big Bang itself.","The cosmic microwave background, the hydrogen and helium mix, and cosmic expansion all still point to a hot early universe.","Astronomers are publishing and debating these surprises openly."],
+  test:"See the companion page: the surprises are real, and nobody is hiding them."},
+ {n:"Dark matter is made up",c:4,v:0,w:"Ongoing",
+  claim:"Dark matter and dark energy were invented to rescue a failing theory.",
+  ev:["Dark matter shows up independently in galaxy rotation, gravitational lensing, the Bullet Cluster and the pattern of the cosmic microwave background.","Dark energy was found from distant supernovae and is confirmed by galaxy maps.","Real debate exists, such as modified gravity and DESI's hint that dark energy is weakening, and it is all published."],
+  test:"A cover-up would hide disagreement. Here the disagreement is the headline of major papers.",
+  note:"What these things are is a genuine open question. That they were invented to hide something is not."},
+ {n:"Electric Universe",c:4,v:3,w:"Since the 1970s",
+  claim:"Electric currents, not gravity, shape galaxies, and the Sun is powered from outside.",
+  ev:["Detectors catch neutrinos from the Sun's core at the rate nuclear fusion predicts.","The idea offers no working account of the cosmic microwave background.","Gravity-based models predict planetary orbits and spacecraft paths to high precision."],
+  test:"Ask for one numerical prediction the model got right that standard physics missed."},
+ {n:"Simulation hypothesis",c:4,v:1,w:"Formalised in 2003",
+  claim:"Our universe is a computer simulation run by a more advanced civilisation.",
+  ev:["It began as a philosophical argument from Nick Bostrom, not a claim of hidden evidence.","Proposed tests, such as looking for a grid in space, have not produced a usable result.","Nobody is accused of covering it up, so it is not really a conspiracy theory."],
+  test:"Good to think about; impossible, so far, to check."},
+
+ {n:"Is anyone out there?",c:5,v:0,w:"Active research",
+  claim:"Life may exist beyond Earth, and science is actively looking for it.",
+  ev:["Over 6,000 planets around other stars have been confirmed, many in their star's habitable zone.","Telescopes like JWST now read the chemistry of some exoplanet atmospheres, searching for gases life might make.","Claimed biosignatures, such as the 2025 report of a possible signal on K2-18b, have been challenged by other teams, which is how such claims get tested.","Radio searches like Breakthrough Listen have found no artificial signals so far."],
+  test:"This is the real version of the alien question: open, funded, published, and still unanswered.",
+  note:"Included as the evidence-based contrast to the alien-race claims in this theme."},
+ {n:"Anunnaki",c:5,v:3,w:"Popularised by Zecharia Sitchin, 1976",
+  claim:"Giant beings from the planet Nibiru came to Earth about 450,000 years ago, engineered humans as gold-mining slaves, and were worshipped as the Sumerian gods.",
+  ev:["The Anunnaki are real figures in Sumerian and Akkadian myth: a group of gods, not visitors from a planet.","Specialists who read cuneiform reject Sitchin's translations; no Sumerian text describes a twelfth planet or a planet called Nibiru in his sense.","Nibiru in Babylonian texts is linked to a visible point in the sky, often taken to be Jupiter.","Human evolution is traced in fossils and DNA across millions of years, with no sign of engineering."],
+  test:"Compare any Sitchin passage with a standard academic translation, such as the Electronic Text Corpus of Sumerian Literature."},
+ {n:"Reptilians",c:5,v:3,w:"Spread mainly by David Icke from the 1990s",
+  claim:"Shape-shifting reptile beings, sometimes said to come from the star system Draco, secretly rule humanity in human disguise.",
+  ev:["No body, tissue, video under controlled conditions or genetic sample of a shape-shifter has ever been produced.","'Proof' videos of eyes changing shape are compression glitches and lighting artifacts.","Historians have shown that the theory reuses the structure of older secret-elite conspiracy myths, including antisemitic ones."],
+  test:"Ask what evidence the theory would accept as disproof. If none would count, it cannot be tested.",
+  note:"Worth knowing: watchdog groups note that the 'hidden ruling bloodline' framing borrows from antisemitic conspiracy texts."},
+ {n:"Greys from Zeta Reticuli",c:5,v:2,w:"From the 1961 Betty and Barney Hill case",
+  claim:"Small grey beings with big black eyes abduct people, and come from the twin stars Zeta Reticuli.",
+  ev:["The Zeta Reticuli link rests on a star map Betty Hill drew from memory under hypnosis, which can be matched to many star patterns.","Skeptic Martin Kottmeyer noted that Barney Hill's description under hypnosis came days after a 1964 Outer Limits episode featuring a similar alien.","The grey look then spread through books and films such as Close Encounters (1977) and Communion (1987).","No planets have been confirmed at Zeta Reticuli."],
+  test:"Notice how alien descriptions shift over the decades in step with films and TV of each era."},
+ {n:"Alien abductions and hybrids",c:5,v:2,w:"Since the 1960s",
+  claim:"Aliens abduct people at night for experiments and a human-alien breeding program.",
+  ev:["Most accounts start at night in bed and match sleep paralysis: being unable to move, sensing a presence, seeing figures.","Hypnotic regression, used to 'recover' many abduction memories, is known to create false memories.","No implant removed from a claimed abductee has proven to be anything but ordinary material."],
+  test:"Read about sleep paralysis: the experience is real and frightening, but it has a known cause.",
+  note:"The people reporting these experiences are usually sincere. The question is what caused the experience, not whether it felt real."},
+ {n:"Nordics",c:5,v:3,w:"From 1950s 'contactees'",
+  claim:"Tall, blond, human-looking aliens, often said to come from Venus or the Pleiades, visit Earth to warn us about war and destruction.",
+  ev:["1950s contactee George Adamski said he met a man from Venus.","Venus's surface is about 465 °C under crushing pressure, measured by Soviet landers from the 1970s on.","The peace-and-warning message mirrors Cold War nuclear fears of the time, not anything alien."],
+  test:"Check each origin claim against what probes have found at that planet or star."},
+ {n:"Pleiadians",c:5,v:3,w:"From Billy Meier in the 1970s, and New Age channelers",
+  claim:"Advanced, kind human-like beings from the Pleiades star cluster are in contact with chosen people.",
+  ev:["The Pleiades are only about 100 million years old, far too young for complex life to have evolved by Earth's timeline.","Its stars are hot, bright and still surrounded by dust; no Earth-like planets are known there.","Billy Meier's famous spaceship photos were shown to be small models, and other photos copied from TV and magazines."],
+  test:"Look up how old the Pleiades are, then compare with how long life took on Earth (billions of years)."},
+ {n:"Sirians and the Dogon",c:5,v:2,w:"From Robert Temple's 1976 book",
+  claim:"The Dogon people of Mali knew about Sirius B, a star invisible to the eye, because amphibious aliens from Sirius taught them.",
+  ev:["The story comes from 1930s anthropologists, and later researchers could not confirm the Dogon held this knowledge independently.","Sirius B had been widely publicised in astronomy before those interviews, so contact with outsiders is a likely source.","Sirius A is a hot, young star with a white dwarf companion, a harsh setting for life."],
+  test:"Ask how the knowledge was recorded, by whom, and what visitors the community had already met."},
+ {n:"Arcturians and Lyrans",c:5,v:1,w:"New Age channeling, since the 1980s",
+  claim:"Highly evolved beings from the star Arcturus or the constellation Lyra send spiritual guidance through human channelers.",
+  ev:["The messages arrive only through people who say they receive them; nothing physical or independently checkable is offered.","Arcturus is an old red giant star with no confirmed planets.","Different channelers give contradicting accounts of the same beings."],
+  test:"Ask a channeler for a prediction that can be checked, like an unknown fact about Arcturus. None has passed such a test."},
+ {n:"Tall Whites and Mantids",c:5,v:1,w:"From 2000s books and online lore",
+  claim:"Pale tall aliens live at a secret US air base, and insect-like 'Mantid' beings take part in abductions.",
+  ev:["The Tall Whites story comes from one self-published author's account, with no corroborating witness or record.","Mantid reports come from abduction-style experiences, sharing their known explanations.","AARO's 2024 review found no evidence of alien beings held or hosted by the US government."],
+  test:"One person's story with no outside record cannot be confirmed or ruled out, which is why it sits on the untestable ring."},
+ {n:"Vrillon broadcast, 1977",c:5,v:3,w:"26 November 1977, southern England",
+  claim:"A being called Vrillon of the 'Ashtar Galactic Command' took over British TV to warn humanity to lay down its weapons.",
+  ev:["The broadcast really happened: for about six minutes, viewers served by the Hannington transmitter heard a buzz and a distorted voice instead of the ITN news sound.","Hannington was unusual: it picked up its signal off-air from the Rowridge transmitter instead of by landline, so a small nearby pirate transmitter could swamp it.","Only the sound was taken over, only in that transmitter's area, which fits a local ground-based hoax, not a signal from space.","The name 'Ashtar' had circulated in UFO contactee circles since 1952, so the message reused existing lore."],
+  test:"Ask why a galactic command would reach only part of Hampshire and Berkshire, and only one transmitter's audio.",
+  note:"The hoaxer was never identified, so the case is officially unsolved. Unsolved means we don't know who did it, not that it came from space."},
+ {n:"Jesus and the spacecraft",c:5,v:1,w:"UFO religions, since the 1950s",
+  claim:"Jesus was connected to aliens: the Star of Bethlehem was a spacecraft, the ascension was a craft lifting him into the sky, and he now serves in a galactic fleet.",
+  ev:["Ashtar Command channelers from the 1970s name the head of their 'galactic hierarchy' as Sananda, whom they identify with Jesus. This is the same lore the 1977 Vrillon hoax borrowed.","The Raelian movement, founded in the 1970s, teaches that aliens called the Elohim sent prophets including Jesus, and brought him back to life by cloning.","UFO readings take Acts 1:9, where 'a cloud received him out of their sight', and treat the cloud as a craft. Nothing in the gospel texts describes a machine.","Astronomers and historians have proposed natural explanations for the Star of Bethlehem, such as planetary conjunctions or a comet. Many scholars read it as theology, not astronomy."],
+  test:"Notice the timing: Jesus-as-alien stories appear only after flying saucers entered popular culture in the late 1940s, and each group's version matches its own founder's teachings.",
+  note:"This card is about the UFO reinterpretation only. Christian belief about Jesus is a matter of faith, outside what this map tests."},
+ {n:"Men in Black",c:5,v:1,w:"From a 1956 book by Gray Barker",
+  claim:"Men in dark suits visit UFO witnesses to threaten them into silence.",
+  ev:["The legend began with UFO researcher Albert Bender's account, popularised by writer Gray Barker, who was later known for hoaxes.","Later stories copied the same details, which then shaped the films."],
+  test:"Trace any Men in Black story back to its first written source."}
+];
+
+/* controls, legend, grid */
+const ctl=document.getElementById('ctl'),shown=CATS.map(()=>true);
+ctl.innerHTML=CATS.map((c,i)=>`<button data-c="${i}" aria-pressed="true"><i style="background:${c.c}"></i>${c.n}</button>`).join('')+
+ `<label><input type="checkbox" id="spin" checked> Slow orbit</label>`;
+document.getElementById('legend').innerHTML=V.map(v=>`<div><b style="color:${v.c}">${v.n}</b>${v.d}</div>`).join('');
+const grid=document.getElementById('grid');
+grid.innerHTML=T.map((t,i)=>`<button class="t" data-i="${i}"><span class="cat" style="color:${CATS[t.c].c}">${CATS[t.c].n}</span> <span class="pill" style="color:${V[t.v].c};margin-left:6px">${V[t.v].n}</span><h3>${t.n}</h3><p>${t.claim}</p></button>`).join('');
+
+const card=document.getElementById('card'),stage=document.getElementById('stage');
+function show(i){const t=T[i],c=CATS[t.c],v=V[t.v];
+ card.innerHTML=`<div class="meta"><span style="color:${c.c};font-weight:600">${c.n}</span><span>· ${t.w}</span></div>
+ <h3>${t.n}</h3><span class="pill" style="color:${v.c}">${v.n}</span>
+ <h4>The claim</h4><p>${t.claim}</p>
+ <h4>What the evidence shows</h4><ul>${t.ev.map(e=>`<li>${e}</li>`).join('')}</ul>
+ <div class="try">${t.test}</div>${t.note?`<div class="note">${t.note}</div>`:''}`;card.scrollTop=0}
+function intro(){card.innerHTML=`<div class="meta">${T.length} theories · ${CATS.length} themes · 4 rings</div><h3>How to read the map</h3>
+ <p style="color:var(--dim)">The centre is the evidence. Inner rings hold real open questions; the outer ring holds claims that have failed checks you can repeat yourself.</p>
+ <h4>Rings, inside out</h4><ul>${V.map(v=>`<li><b style="color:${v.c}">${v.n}</b>: ${v.d}</li>`).join('')}</ul>
+ <div class="try">Click any label, or pick one from the list below the map.</div>`}
+intro();
+
+let go=i=>show(i);
+grid.addEventListener('click',ev=>{const b=ev.target.closest('.t');if(!b)return;go(+b.dataset.i);stage.scrollIntoView({behavior:'smooth',block:'center'})});
+
+if(!window.THREE){document.getElementById('loading').textContent='3D view could not load. The list below still has every theory.';
+ ctl.addEventListener('click',()=>{});}
+else{
+const E=THREE,ren=new E.WebGLRenderer({antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));stage.prepend(ren.domElement);document.getElementById('loading').remove();
+const scene=new E.Scene(),cam=new E.PerspectiveCamera(45,1,.1,300);
+let rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(11);
+
+const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);
+gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.3,'rgba(255,255,255,.5)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);
+const tex=new E.CanvasTexture(cv);
+const glow=(col,s,op=1)=>{const m=new E.Sprite(new E.SpriteMaterial({map:tex,color:col,transparent:true,opacity:op,depthWrite:false,blending:E.AdditiveBlending}));m.scale.set(s,s,1);return m};
+
+/* starfield */
+{const P=[],C=[],c=new E.Color();for(let i=0;i<4000;i++){const r=60+rnd()*60,a=rnd()*Math.PI*2,z=rnd()*2-1,q=Math.sqrt(1-z*z);
+ P.push(r*q*Math.cos(a),r*z,r*q*Math.sin(a));c.setHSL(rnd()<.3?.08:.62,.4,.6+rnd()*.4);C.push(c.r,c.g,c.b)}
+ const geo=new E.BufferGeometry();geo.setAttribute('position',new E.Float32BufferAttribute(P,3));geo.setAttribute('color',new E.Float32BufferAttribute(C,3));
+ scene.add(new E.Points(geo,new E.PointsMaterial({size:.35,map:tex,vertexColors:true,transparent:true,depthWrite:false,blending:E.AdditiveBlending})))}
+
+/* evidence core */
+const core=new E.Group();scene.add(core);
+core.add(glow(0xffffff,3.2));core.add(glow(0x2fd6c3,6,.35));
+const coreMesh=new E.Mesh(new E.IcosahedronGeometry(.55,2),new E.MeshBasicMaterial({color:0xeafcff,wireframe:true,transparent:true,opacity:.5}));core.add(coreMesh);
+
+/* rings and sector spokes */
+const ringLbls=[];
+V.forEach((v,k)=>{const pts=[];for(let a=0;a<=160;a++){const t=a/160*Math.PI*2;pts.push(new E.Vector3(Math.cos(t)*v.r,0,Math.sin(t)*v.r))}
+ const geo=new E.BufferGeometry().setFromPoints(pts),ln=new E.Line(geo,new E.LineDashedMaterial({color:v.c,dashSize:.35,gapSize:.25,transparent:true,opacity:.45}));
+ ln.computeLineDistances();scene.add(ln);
+ const el=document.createElement('div');el.className='rl';el.textContent=v.n;el.style.color=v.c;stage.appendChild(el);ringLbls.push({p:new E.Vector3(0,0,v.r+.35),el})});
+CATS.forEach((c,i)=>{const a=(i/CATS.length)*Math.PI*2;scene.add(new E.Line(new E.BufferGeometry().setFromPoints([new E.Vector3(Math.cos(a)*2,0,Math.sin(a)*2),new E.Vector3(Math.cos(a)*12.6,0,Math.sin(a)*12.6)]),new E.LineBasicMaterial({color:0x2a2a40,transparent:true,opacity:.6})))});
+
+/* theories */
+const SHAPES=[()=>new E.IcosahedronGeometry(.42,1),()=>new E.OctahedronGeometry(.5),()=>new E.DodecahedronGeometry(.44),()=>new E.TorusGeometry(.3,.12,10,28),()=>new E.TetrahedronGeometry(.55),()=>new E.TorusKnotGeometry(.24,.08,48,8)];
+const per=CATS.map((_,i)=>T.filter(t=>t.c===i).length),seen=CATS.map(()=>0);
+const objs=T.map((t,i)=>{const col=new E.Color(CATS[t.c].c),j=seen[t.c]++;
+ const base=(t.c+(j+.5)/per[t.c])/CATS.length*Math.PI*2;
+ const pivot=new E.Group();pivot.rotation.y=-base;scene.add(pivot);
+ const r=V[t.v].r+(rnd()-.5)*.5,y=(rnd()-.5)*1.4;
+ const body=new E.Group();body.position.set(r,y,0);pivot.add(body);
+ const m=new E.Mesh(SHAPES[t.c](),new E.MeshBasicMaterial({color:col,wireframe:true}));m.userData.i=i;body.add(m);
+ body.add(glow(col,1.5,.55));
+ const vc=new E.Color(V[t.v].c);
+ pivot.add(new E.Line(new E.BufferGeometry().setFromPoints([new E.Vector3(.8,0,0),new E.Vector3(r,y,0)]),new E.LineBasicMaterial({color:vc,transparent:true,opacity:.16})));
+ const el=document.createElement('div');el.className='lbl';el.textContent=t.n;el.style.color=CATS[t.c].c;
+ el.onclick=ev=>{ev.stopPropagation();go(i)};stage.appendChild(el);
+ return{pivot,body,m,el,sp:.0009*(.6+rnd()*.8)*(3.4/V[t.v].r)**.5}});
+const coreEl=document.createElement('div');coreEl.className='core';coreEl.textContent='The evidence';stage.appendChild(coreEl);
+
+/* camera */
+let th=.6,ph=1.05,dist=30,tgt=new E.Vector3(),want={dist:30},spin=true,sel=-1;
+function place(){cam.position.set(tgt.x+dist*Math.sin(ph)*Math.sin(th),tgt.y+dist*Math.cos(ph),tgt.z+dist*Math.sin(ph)*Math.cos(th));cam.lookAt(tgt)}
+function size(){const w=stage.clientWidth,h=stage.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(sel<0)want.dist=w<600?42:30}
+new ResizeObserver(size).observe(stage);size();
+
+go=i=>{sel=i;show(i);want.dist=8;objs.forEach((o,j)=>o.el.classList.toggle('on',j===i));
+ const c=T[i].c;if(!shown[c]){shown[c]=true;ctl.querySelector(`[data-c="${c}"]`).setAttribute('aria-pressed','true');applyFilter()}};
+function reset(){sel=-1;intro();want.dist=stage.clientWidth<600?42:30;objs.forEach(o=>o.el.classList.remove('on'))}
+function applyFilter(){objs.forEach((o,j)=>{o.pivot.visible=shown[T[j].c]})}
+ctl.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const c=+b.dataset.c;shown[c]=!shown[c];b.setAttribute('aria-pressed',shown[c]);applyFilter();
+ if(sel>=0&&T[sel].c===c&&!shown[c])reset()});
+const spinBox=document.getElementById('spin');spinBox.onchange=e=>{spin=e.target.checked};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){spin=false;spinBox.checked=false}
+
+/* pointer */
+const ptrs=new Map();let pinch0=0,moved=0;const ray=new E.Raycaster(),ndc=new E.Vector2();
+stage.addEventListener('pointerdown',ev=>{if(ev.target.closest('.lbl'))return;ptrs.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});moved=0;stage.setPointerCapture(ev.pointerId);
+ if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y)}});
+stage.addEventListener('pointermove',ev=>{const o=ptrs.get(ev.pointerId);if(!o)return;const dx=ev.clientX-o.x,dy=ev.clientY-o.y;moved+=Math.abs(dx)+Math.abs(dy);
+ if(ptrs.size===1){th-=dx*.006;ph=Math.min(Math.max(ph-dy*.006,.15),2.95)}o.x=ev.clientX;o.y=ev.clientY;
+ if(ptrs.size===2){const[a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0)want.dist=Math.min(Math.max(want.dist*pinch0/d,4),60);pinch0=d}});
+const up=ev=>{if(ptrs.size===1&&moved<6){const r=stage.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
+  const hit=ray.intersectObjects(objs.filter(o=>o.pivot.visible).map(o=>o.m))[0];if(hit)go(hit.object.userData.i)}
+ ptrs.delete(ev.pointerId);pinch0=0};
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',ev=>{ptrs.delete(ev.pointerId);pinch0=0});
+stage.addEventListener('wheel',ev=>{ev.preventDefault();want.dist=Math.min(Math.max(want.dist*(1+ev.deltaY*.001),4),60)},{passive:false});
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&sel>=0)reset()});
+
+const v=new E.Vector3(),wp=new E.Vector3(),zero=new E.Vector3();
+function lab(el,p,dy=0){v.copy(p);v.y+=dy;v.project(cam);const w=stage.clientWidth,h=stage.clientHeight,vis=v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05;
+ el.style.display=vis?'':'none';el.style.left=(v.x*.5+.5)*w+'px';el.style.top=(-v.y*.5+.5)*h+'px'}
+let t0=0;
+function frame(t){requestAnimationFrame(frame);
+ objs.forEach(o=>{if(spin&&!ptrs.size)o.pivot.rotation.y-=o.sp;o.m.rotation.x+=.004;o.m.rotation.y+=.006});
+ coreMesh.rotation.y+=.003;
+ if(spin&&!ptrs.size&&sel<0)th+=.0008;
+ const goal=sel>=0?objs[sel].body.getWorldPosition(wp):zero;
+ tgt.lerp(goal,.07);dist+=(want.dist-dist)*.06;place();ren.render(scene,cam);
+ objs.forEach(o=>{if(!o.pivot.visible){o.el.style.display='none';return}lab(o.el,o.body.getWorldPosition(wp),.75)});
+ ringLbls.forEach(r=>lab(r.el,r.p));lab(coreEl,zero,-1.4)}
+requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
