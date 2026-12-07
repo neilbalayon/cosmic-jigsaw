@@ -1,5 +1,12 @@
-/* Theme: Alien beings (13 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Alien beings (15 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
+ {n:"Interdimensional beings",c:5,v:1,w:"From 1947; popular since the 1970s",
+  m:[{"t":"svg","k":"idim","c":"Illustration: the claim of beings stepping in from another dimension, next to how physics uses the word: extra dimensions, if they exist, are tiny and hidden."}],
+  src:[{"t":"Wikipedia: Interdimensional UFO hypothesis","u":"https://en.wikipedia.org/wiki/Interdimensional_UFO_hypothesis"},{"t":"Wikipedia: Jacques Vallée","u":"https://en.wikipedia.org/wiki/Jacques_Vall%C3%A9e"},{"t":"Wikipedia: John Keel","u":"https://en.wikipedia.org/wiki/John_Keel"},{"t":"CERN Courier: The LHC's extra dimension (2017)","u":"https://cerncourier.com/a/the-lhcs-extra-dimension/"},{"t":"ATLAS: Continuing the search for extra dimensions (2016)","u":"https://atlas-public.web.cern.ch/updates/briefing/continuing-search-extra-dimensions"},{"t":"ScienceDaily: LHC search finds no quantum black holes (Sept 2026)","u":"https://sciencedaily.com/releases/2026/09/260922005649.htm"}],
+  claim:"UFOs and 'aliens' are not visitors from other planets but beings from another dimension or parallel reality that has always existed alongside ours, and the same beings appeared in the past as fairies, angels and demons.",
+  ev:["The idea is old in ufology. Occultist Meade Layne is regarded as its earliest proponent, around 1947, and it grew in the 1970s with John Keel, J. Allen Hynek and Jacques Vallée.","Keel called them 'ultraterrestrials': non-human entities on a wavelength of energy we cannot detect. Vallée compared modern sightings with old folklore about fairies and sky ships.","Physics does study extra dimensions, but they mean something different: possible extra directions of space, usually thought to be extremely small, needed by string theory. Nothing in them is a hidden world full of beings.","The Large Hadron Collider has searched for signs of larger extra dimensions since 2010, including tiny black holes they could create. No signal has been found so far, and large ranges of possibilities have been ruled out.","Because the beings are said to come and go undetectably, there is no agreed observation that could confirm or rule out the claim, which is why it sits on the untestable ring."],
+  test:"Ask what result would show the beings are not there. If no answer is possible, the idea cannot be tested. Compare that with the LHC, which says in advance what an extra dimension would look like in its data.",
+  note:"Vallée's real contribution is worth keeping: the stories people tell about lights in the sky change with each era's culture, from fairies to airships to spacecraft. That pattern says a lot about us, whatever is or is not out there."},
  {n:"Is anyone out there?",src:[{"t": "NASA Exoplanet Archive", "u": "https://exoplanetarchive.ipac.caltech.edu/"}, {"t": "Wikipedia: K2-18b", "u": "https://en.wikipedia.org/wiki/K2-18b"}, {"t": "Wikipedia: Breakthrough Listen", "u": "https://en.wikipedia.org/wiki/Breakthrough_Listen"}],m:[{"t": "svg", "k": "anyone", "c": "Illustration of the real search: radio listening and atmosphere studies."}],c:5,v:0,w:"Active research",
   claim:"Life may exist beyond Earth, and science is actively looking for it.",
   ev:["Over 6,000 planets around other stars have been confirmed, many in their star's habitable zone.","Telescopes like JWST now read the chemistry of some exoplanet atmospheres, searching for gases life might make.","Claimed biosignatures, such as the 2025 report of a possible signal on K2-18b, have been challenged by other teams, which is how such claims get tested.","Radio searches like Breakthrough Listen have found no artificial signals so far."],
@@ -57,4 +64,15 @@ T.push(
   claim:"Men in dark suits visit UFO witnesses to threaten them into silence.",
   ev:["The legend began with UFO researcher Albert Bender's account, popularised by writer Gray Barker, who was later known for hoaxes.","Later stories copied the same details, which then shaped the films."],
   test:"Trace any Men in Black story back to its first written source."}
+);
+
+/* Added */
+T.push(
+ {n:"Starseeds and the Galactic Federation",c:5,v:1,w:"New Age movement; revived in 2020",
+  m:[{"t":"svg","k":"starseed","c":"Illustration: a person on Earth linked by a line of light to a far star system."}],
+  src:[{"t":"Wikipedia: Starseed","u":"https://en.wikipedia.org/wiki/Starseed"},{"t":"Wikipedia: Haim Eshed","u":"https://en.wikipedia.org/wiki/Haim_Eshed"}],
+  claim:"Some people on Earth are 'starseeds' whose souls came from the Pleiades, Sirius or Arcturus, and a Galactic Federation of aliens is in contact with world governments.",
+  ev:["Starseed ideas grew out of New Age channelling in the 1970s and 1980s and spread widely on social media, with online quizzes to find your 'star origin'.","In December 2020, Haim Eshed, a retired head of Israel's space security program, told a newspaper that a Galactic Federation exists and has agreements with the US. He offered no evidence, and Israeli and US officials did not support his claims.","The traits used to identify a starseed, such as feeling different or being sensitive, are common human experiences that apply to almost anyone."],
+  test:"Take a starseed quiz twice with honest but different moods. If the 'origin' changes, it is measuring feelings, not a soul's address.",
+  note:"Feeling that you do not belong is real and worth talking about. A story that turns it into a star origin can comfort, but it cannot be checked."}
 );

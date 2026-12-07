@@ -5,7 +5,7 @@ Interactive 3D visualizations of the universe and the conspiracy theories about 
 Two interactive 3D web pages about the universe:
 
 - **[The Universe in 3D](index.html)**: 13.8 billion years of cosmic history as an expanding cone you can fly through, from the Big Bang to today, plus the open questions straining the standard model of cosmology (the Hubble tension, evolving dark energy, and surprisingly early galaxies).
-- **[Conspiracy Theories of the Universe](conspiracies.html)**: a 3D target map with nearly 40 theories, from flat Earth and the Moon landing hoax to the Anunnaki, Greys, Reptilians and the 1977 Vrillon broadcast. Each theory orbits "the evidence" at a distance set by how well it holds up, on four rings: open science, untestable, misread science and debunked.
+- **[The Cosmic Jigsaw](conspiracies.html)**: a 3D target map of over 75 conspiracy theories about the universe, built like a jigsaw to find how every piece connects. It covers everything from flat Earth and the Moon landing hoax to the Anunnaki, Greys, Reptilians and the 1977 Vrillon broadcast. Each theory orbits "the evidence" at a distance set by how well it holds up, on four rings: open science, untestable, misread science and debunked.
 
 It works like an investigation board:
 
@@ -21,7 +21,7 @@ Click any theory to see the claim, what the evidence shows, real NASA images and
 
 ```
 index.html                  Science page markup
-conspiracies.html           Conspiracy board markup
+conspiracies.html           The Cosmic Jigsaw markup
 css/
   science.css               Science page styles
   board/base.css            Board colours, type, nav, list and footer

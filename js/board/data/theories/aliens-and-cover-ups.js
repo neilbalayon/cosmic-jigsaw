@@ -1,4 +1,4 @@
-/* Theme: Aliens and cover-ups (10 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Aliens and cover-ups (17 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Ancient astronauts",src:[{"t": "Wikipedia: Ancient astronauts", "u": "https://en.wikipedia.org/wiki/Ancient_astronauts"}, {"t": "Wikipedia: Diary of Merer", "u": "https://en.wikipedia.org/wiki/Diary_of_Merer"}, {"t": "Wikipedia: Giza pyramid complex", "u": "https://en.wikipedia.org/wiki/Giza_pyramid_complex"}],m:[{"t": "svg", "k": "pyramid", "c": "Illustration of how the Giza pyramids were built, based on archaeological finds."}],c:3,v:3,w:"Popular since the 1960s",
   claim:"Aliens built the pyramids and other ancient monuments.",
@@ -63,4 +63,57 @@ T.push(
   ev:["Orbs and unidentified lights are the shape mentioned most often in the US government's UAP reports that describe what was seen.","Of the cases the Pentagon's AARO closed in 2023 and 2024, 70% were balloons, with most of the rest drones, birds, satellites and aircraft.","Phone cameras turn any bright point light at night into a glowing blurred disc, especially when zoomed and out of focus.","Sky lanterns, Starlink satellite trains, planets like Venus and lit drones are all regularly mistaken for orbs.","Some reports stay unresolved, usually because the data is too poor to judge. Unresolved means unidentified, not alien."],
   test:"Next time you see an orb, check a flight tracker, a satellite tracker and a sky app for planets. Most sightings match one of the three.",
   note:"Second World War pilots called similar lights 'foo fighters'. Each era's orbs match that era's technology."}
+);
+
+/* Added: famous cases, whistleblowers and 2026 rumours */
+T.push(
+ {n:"Area 51 and Bob Lazar",c:3,v:3,w:"From 1989",
+  m:[{"t":"svg","k":"hangar","c":"Illustration: a desert hangar at a real secret base, and the alien craft story told about it."}],
+  src:[{"t":"Wikipedia: Area 51","u":"https://en.wikipedia.org/wiki/Area_51"},{"t":"Wikipedia: Bob Lazar","u":"https://en.wikipedia.org/wiki/Bob_Lazar"},{"t":"Wikipedia: Moscovium (element 115)","u":"https://en.wikipedia.org/wiki/Moscovium"}],
+  claim:"Area 51 and a nearby site called S-4 hold captured alien spacecraft, powered by element 115, which Bob Lazar says he worked on.",
+  ev:["Area 51 is real. The CIA confirmed it in documents declassified in 2013, which describe it as a test site for spy planes such as the U-2 and A-12. Those secret flights explain many 1950s and 1960s UFO reports.","Bob Lazar told his story on Las Vegas TV in 1989. Records of the degrees he says he earned from MIT and Caltech have never been found.","Element 115 was first made by scientists in 2003, years after his claim. It survives for well under a second before decaying, so it cannot be stored as a fuel."],
+  test:"Look up moscovium's half-life on any periodic table site, then ask how a fuel that decays in under a second could power a craft.",
+  note:"A real secret base is the perfect stage for a story: the secrecy is genuine, so it is easy to fill with anything."},
+ {n:"Majestic 12",c:3,v:3,w:"Documents surfaced in 1984",
+  m:[{"t":"svg","k":"docs","c":"Illustration of a 'Top Secret' briefing paper, the format the MJ-12 documents copied."}],
+  src:[{"t":"Wikipedia: Majestic 12","u":"https://en.wikipedia.org/wiki/Majestic_12"},{"t":"FBI Vault: Majestic 12","u":"https://vault.fbi.gov/Majestic%2012"}],
+  claim:"A secret committee of 12 officials, set up by President Truman after Roswell, has managed the alien cover-up ever since.",
+  ev:["The papers appeared in 1984 on an undeveloped film roll mailed anonymously to a UFO researcher, with no source that could be checked.","The FBI investigated, and its released file records the documents as bogus.","Researchers found Truman's signature on one document matched a real 1947 letter exactly, a sign it was pasted in, and found date formats and wording that did not match genuine papers of the time."],
+  test:"Read the FBI's own Majestic 12 file in its online vault and compare it with what websites say the documents prove.",
+  note:"Forged paperwork is a classic way to make a story feel official. Ask who found a document, and how it can be checked."},
+ {n:"David Grusch's crash-retrieval claims",c:3,v:1,w:"Testimony to Congress, July 2023",
+  m:[{"t":"svg","k":"hearing","c":"Illustration of a congressional hearing: claims under oath, but evidence kept classified."}],
+  src:[{"t":"Wikipedia: David Grusch UFO whistleblower claims","u":"https://en.wikipedia.org/wiki/David_Grusch_UFO_whistleblower_claims"},{"t":"NPR: Pentagon finds no evidence of alien technology (AARO, 2024)","u":"https://www.npr.org/2024/03/08/1237100622/pentagon-ufo-report-no-evidence-alien-technology"}],
+  claim:"The US government secretly holds crashed 'non-human' craft and the bodies of their pilots, in a program hidden from Congress.",
+  ev:["David Grusch, a former intelligence officer, testified under oath to a House committee in July 2023.","He said his claims came from interviews with other people, not from seeing craft or bodies himself, and that the details were classified.","The Pentagon's AARO reviewed records from 1945 to 2023 and reported in 2024 that it found no evidence of recovered alien technology or a hidden program.","Because the claimed proof is said to be classified, the public has no way to check it either way."],
+  test:"Separate what a witness saw personally from what they were told by others. Ask which claims come with a document, photo or object that can be examined.",
+  note:"Testifying under oath shows a person believes what they say. It does not show the thing they heard about exists."},
+ {n:"Phoenix Lights",c:3,v:3,w:"13 March 1997",
+  m:[{"t":"svg","k":"flares","c":"Illustration: a row of slowly falling lights over a mountain ridge, the pattern military flares make."}],
+  src:[{"t":"Wikipedia: Phoenix Lights","u":"https://en.wikipedia.org/wiki/Phoenix_Lights"}],
+  claim:"A huge V-shaped alien craft, a mile wide, glided silently over Phoenix, Arizona, and the government covered it up.",
+  ev:["Two separate events happened that night, and stories often merge them.","The earlier V-shape moving across the state was reported by many observers as lights on planes flying in formation.","The famous row of lights hovering over the mountains around 10 pm matched flares dropped by A-10 jets from the Maryland Air National Guard during a training exercise. Videos show them sinking and vanishing behind the ridge one by one."],
+  test:"Watch a video of military illumination flares being dropped at night and compare it with the 1997 footage.",
+  note:"Thousands of honest witnesses can all be right about what they saw and wrong about what it was."},
+ {n:"Rendlesham Forest incident",c:3,v:2,w:"December 1980",
+  m:[{"t":"svg","k":"lighthouse","c":"Illustration: a flashing light seen through trees, with a lighthouse on the coast behind."}],
+  src:[{"t":"Wikipedia: Rendlesham Forest incident","u":"https://en.wikipedia.org/wiki/Rendlesham_Forest_incident"}],
+  claim:"A landed UFO was seen by US airmen in an English forest near two RAF bases, and the evidence was hushed up.",
+  ev:["US airmen did report strange lights in Rendlesham Forest on several nights in December 1980, and their deputy base commander wrote an official memo about it.","Investigators showed that a flashing light the airmen described lined up with Orford Ness lighthouse, a few miles away, which flashes every 5 seconds.","Radiation readings at the supposed landing spot were at normal background levels, and marks on the ground were identified by a forester as rabbit diggings."],
+  test:"Find Orford Ness lighthouse on a map, then compare its flash rate with the one the airmen recorded.",
+  note:"The airmen were sincere and the memo is real. A tense night patrol, a bright flashing light and an unfamiliar forest are enough to explain it."},
+ {n:"The missing scientists theory",c:3,v:1,w:"2026",
+  m:[{"t":"svg","k":"web","c":"Illustration: separate news events pinned to a board and joined with string after the fact."}],
+  src:[{"t":"PolitiFact: Fact-checking claims about missing, dead scientists (April 2026)","u":"https://politifact.com/article/2026/apr/28/missing-dead-scientists-nuclear-weapons-ufos/"},{"t":"The Debrief: Are scientists with knowledge of US secrets disappearing? (April 2026)","u":"https://thedebrief.org/the-intelligence-brief/are-scientists-with-knowledge-of-u-s-secrets-disappearing-the-facts-tell-a-different-story"},{"t":"Newsweek: Mystery over missing or dead experts linked to UFO research","u":"https://newsweek.com/mystery-over-8-missing-or-dead-experts-linked-ufo-research-11792852"}],
+  claim:"A string of US scientists and officials with secret knowledge of UFOs and advanced weapons have been killed or made to disappear to keep them quiet.",
+  ev:["The cases are real and tragic. Retired Air Force Major General William Neil McCasland, who once led the Air Force Research Laboratory at Wright-Patterson, went missing from his New Mexico home on 27 February 2026 and has not been found.","He had a brief link to UFO circles: his wife said he once consulted on a fiction book, and musician Tom DeLonge wrote about discussing UFOs with him.","Lawmakers raised the cases, and the White House and FBI said they would look into them.","The other cases have very different circumstances, including a hiking disappearance and a murder with a charged suspect. Analysts point out that grouping unrelated tragedies by job is how a pattern can appear where none exists."],
+  test:"For each name on a viral list, look up the local police and news reports on that case alone, then see whether the details still point to one cause.",
+  note:"These are real people with grieving families. Waiting for investigators, rather than filling the gaps with a story, is the respectful way to treat them."},
+ {n:"The four alien species claim",c:3,v:1,w:"2026",
+  m:[{"t":"svg","k":"podcast","c":"Illustration: a podcast microphone, and four outlines of 'species' that no one can examine."}],
+  src:[{"t":"IBTimes: UFO files and the 'four alien species' claim (2026)","u":"https://www.ibtimes.co.uk/ufo-files-four-alien-species-claim-debate-1798866"},{"t":"Wikipedia: Harold E. Puthoff","u":"https://en.wikipedia.org/wiki/Harold_E._Puthoff"}],
+  claim:"Governments know of four different non-human species visiting Earth, from greys to tall humanoids, and are slowly preparing the public.",
+  ev:["The claim went viral after physicist Hal Puthoff discussed alleged government recovery programs on The Diary of a CEO podcast, as the 2026 UFO files were being released.","Puthoff is a real figure in this history: he ran the CIA-funded remote viewing research in the 1970s and later worked on Pentagon UFO studies.","The released files themselves draw no such conclusion, and no specimen, body or document showing four species has been made public."],
+  test:"When a podcast guest describes secret programs, ask what document or object they can point to that someone else can check.",
+  note:"Long careers in secret programs give a speaker authority. They do not replace evidence the rest of us can see."}
 );

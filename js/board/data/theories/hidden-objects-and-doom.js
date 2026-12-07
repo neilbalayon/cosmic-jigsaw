@@ -1,4 +1,4 @@
-/* Theme: Hidden objects and doom (5 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Hidden objects and doom (9 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Nibiru doomsday",src:[{"t": "Wikipedia: Nibiru cataclysm", "u": "https://en.wikipedia.org/wiki/Nibiru_cataclysm"}],m:[{"t": "svg", "k": "nibiru", "c": "Illustration of the claim. Not to scale."}],c:2,v:3,w:"Predicted for 2003, 2012, 2017 and more",
   claim:"A hidden planet is on a path to hit or sweep past Earth, and agencies are hiding it.",
@@ -24,4 +24,36 @@ T.push(
   ev:["Telescopes saw a coma and a tail of gas and dust, the signature of a comet.","JWST's spectrograph detected gas rich in carbon dioxide streaming off it.","Its path through the Solar System showed no sudden course changes.","Some of its chemistry is unusual, which is exactly why astronomers study visitors from other star systems."],
   test:"Even the astronomer who raised the alien idea said a natural origin was by far the most likely.",
   note:"Only the third interstellar object ever confirmed. The real story is that we got a sample of another star system's ice."}
+);
+
+/* Added: Moon, Mars and prophecy */
+T.push(
+ {n:"Alien bases on the Moon's far side",c:2,v:3,w:"From the 1970s",
+  m:[{"t":"img","s":"https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001939/GSFC_20171208_Archive_e001939~medium.jpg","c":"The far side of the Moon, from NASA's Lunar Reconnaissance Orbiter data. Credit: NASA/Goddard/Arizona State University."}],
+  src:[{"t":"Wikipedia: Far side of the Moon","u":"https://en.wikipedia.org/wiki/Far_side_of_the_Moon"},{"t":"Wikipedia: Chang'e 4","u":"https://en.wikipedia.org/wiki/Chang%27e_4"},{"t":"Wikipedia: Chang'e 6","u":"https://en.wikipedia.org/wiki/Chang%27e_6"}],
+  claim:"The 'dark side of the Moon' hides alien bases, which is why we only ever see one face of it.",
+  ev:["We see one face because the Moon spins once for each orbit, a common effect called tidal locking. The far side is not dark; it gets as much sunlight as the near side.","Spacecraft have photographed the far side since the Soviet Luna 3 in 1959, and NASA's Lunar Reconnaissance Orbiter has mapped all of it in fine detail since 2009.","China landed Chang'e 4 on the far side in 2019, and Chang'e 6 brought back the first far-side samples in 2024. Neither found bases."],
+  test:"Browse the Lunar Reconnaissance Orbiter's free online map of the far side.",
+  note:"'Dark side' is a figure of speech meaning unseen, not unlit."},
+ {n:"Ancient Mars civilisation",c:2,v:2,w:"From the 1970s",
+  m:[{"t":"img","s":"https://images-assets.nasa.gov/image/PIA24485/PIA24485~medium.jpg","c":"Perseverance's view of the ancient river delta in Jezero crater. Credit: NASA/JPL-Caltech/ASU/MSSS."}],
+  src:[{"t":"NASA: Mars Perseverance rover","u":"https://science.nasa.gov/mission/mars-2020-perseverance/"},{"t":"Wikipedia: Water on Mars","u":"https://en.wikipedia.org/wiki/Water_on_Mars"}],
+  claim:"Mars was home to an advanced civilisation that was destroyed, perhaps by nuclear war, and its ruins can be seen in rover photos.",
+  ev:["Mars really was different long ago. Rivers, lakes and possibly seas existed billions of years ago, and NASA's Perseverance rover is exploring an old lake delta in Jezero crater.","Whether simple microbes ever lived there is an open, actively tested question. Perseverance has collected rock samples to look for signs of ancient life.","The 'ruins', faces and animals seen in rover photos are rocks and shadows; the brain is wired to find shapes. Claims of an ancient nuclear war rest on readings of Martian gases that planetary scientists explain naturally."],
+  test:"Pick a viral 'Mars artifact' photo and find the original full-size image on NASA's raw-image site to see its true scale.",
+  note:"The real question, whether Mars ever had life, is one of the most exciting in science. It is about microbes, not cities."},
+ {n:"Baba Vanga's 2026 UFO prophecy",c:2,v:3,w:"Viral in 2026",
+  m:[{"t":"svg","k":"crystal","c":"Illustration: a crystal ball reflecting a giant UFO that never arrived."}],
+  src:[{"t":"IBTimes: Seer claims enormous UFO will descend on Earth this year","u":"https://www.ibtimes.co.uk/seer-claims-enormous-ufo-will-descend-earth-this-year-world-watches-nervously-1769260"},{"t":"Wikipedia: Baba Vanga","u":"https://en.wikipedia.org/wiki/Baba_Vanga"}],
+  claim:"The Bulgarian mystic Baba Vanga predicted that a huge alien spacecraft would arrive on Earth in 2026.",
+  ev:["Baba Vanga died in 1996 and left no written prophecies. Lists of her 'predictions' are compiled and reworded by others, often years after events.","The 2026 UFO prediction spread in tabloids and social media alongside news of the Pentagon's UFO files.","As of December 2026, no giant craft has arrived. Vague prophecies are usually matched to events after they happen."],
+  test:"Find a list of Baba Vanga's predictions for a past year and check how many came true as stated, before the event.",
+  note:"Prophecies are easy to 'confirm' after the fact. Only predictions written down beforehand and checked can be tested."},
+ {n:"2012 Maya apocalypse",c:2,v:3,w:"Peaked in 2012",
+  m:[{"t":"svg","k":"calendar","c":"Illustration of a Maya Long Count date rolling over, like an odometer."}],
+  src:[{"t":"Wikipedia: 2012 phenomenon","u":"https://en.wikipedia.org/wiki/2012_phenomenon"},{"t":"NASA: Beyond 2012, why the world didn't end","u":"https://science.nasa.gov/solar-system/beyond-2012-why-the-world-wont-end/"}],
+  claim:"The ancient Maya calendar predicted the end of the world on 21 December 2012.",
+  ev:["The Maya Long Count calendar completed a large cycle, the 13th b'ak'tun, on 21 December 2012. Like a car's odometer rolling over, it simply began a new count.","Maya inscriptions mention dates far beyond 2012, including one at Palenque thousands of years in the future.","Predictions tied to it, such as a collision with Nibiru, did not happen."],
+  test:"Look up the Palenque inscription that refers to a date in the year 4772.",
+  note:"The Maya were brilliant timekeepers. Their calendar was a record of time, not a countdown."}
 );

@@ -5,7 +5,10 @@ const CATS=[
  {n:"Hidden objects and doom",c:"#ff4f8b"},
  {n:"Aliens and cover-ups",c:"#a98bff"},
  {n:"Nature of the cosmos",c:"#2fd6c3"},
- {n:"Alien beings",c:"#9be15d"}
+ {n:"Alien beings",c:"#9be15d"},
+ {n:"Spirits and the unseen",c:"#f0a8ff"},
+ {n:"Secret projects and tech",c:"#5b8cff"},
+ {n:"Lost worlds",c:"#d9a066"}
 ];
 const V=[
  {n:"Open science",r:3.4,c:"#2fd6c3",d:"A real question scientists are openly testing right now."},

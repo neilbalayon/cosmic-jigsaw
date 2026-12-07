@@ -12,6 +12,83 @@ wars:W('#0a0a14',`<g transform="translate(100,95)"><rect x="-46" y="-30" width="
 <g transform="translate(-55,-6) rotate(-8)"><rect x="-22" y="-22" width="44" height="22" rx="3" fill="#ffcf6b"/>${T(0,-7,'leaders','middle','#1a1a2a',9)}</g>
 <g transform="translate(52,20)"><rect x="-40" y="-28" width="80" height="28" rx="3" fill="#ff4f8b"/>${T(0,-16,'soldiers','middle','#1a1a2a',9)}${T(0,-5,'and citizens','middle','#1a1a2a',9)}</g></g>
 ${T(100,206,'The claim: a hidden secret')}${T(300,206,'The research: costs fall on others')}`,11),
+idim:W('#07061a',`<g transform="translate(105,105)"><ellipse rx="44" ry="70" fill="none" stroke="#a98bff" stroke-width="3"/><ellipse rx="34" ry="58" fill="#a98bff" opacity=".18"/><ellipse rx="22" ry="42" fill="#c9b8ff" opacity=".22"/>
+<g fill="#d8d6ea" opacity=".85"><circle cx="0" cy="-26" r="8"/><path d="M-9 -16 h18 l4 34 h-26z"/><path d="M-8 18 l-4 26 M8 18 l4 26" stroke="#d8d6ea" stroke-width="4"/></g></g>
+<g transform="translate(295,100)" fill="none" stroke="#2fd6c3" stroke-width="1.4"><path d="M-80 -20 H80 M-80 0 H80 M-80 20 H80 M-60 -40 V40 M-20 -40 V40 M20 -40 V40 M60 -40 V40" opacity=".5"/>
+${[-60,-20,20,60].map(x=>[-20,0,20].map(y=>`<circle cx="${x}" cy="${y}" r="4" stroke="#ffcf6b"/>`).join('')).join('')}</g>
+${T(105,200,'The claim: a doorway')}${T(105,214,'to another dimension')}${T(295,200,'Physics: extra dimensions,')}${T(295,214,'if real, are tiny')}`,13),
+ghost:W('#0a0a16',`<g transform="translate(105,110)"><path d="M-34 50 V-10 a34 34 0 0 1 68 0 V50 l-11 -10 l-11 10 l-12 -10 l-12 10 l-11 -10z" fill="#e8e6f5" opacity=".35"/><circle cx="-11" cy="-10" r="5" fill="#0a0a16"/><circle cx="11" cy="-10" r="5" fill="#0a0a16"/></g>
+<g transform="translate(300,105)"><circle r="30" fill="none" stroke="#8a8fa8" stroke-width="3"/><path d="M0 0 L0 -26 M0 0 L23 13 M0 0 L-23 13" stroke="#8a8fa8" stroke-width="7" stroke-linecap="round"/>
+<path d="M44 -22 q10 22 0 44 M58 -32 q15 32 0 64 M72 -42 q20 42 0 84" fill="none" stroke="#f0a8ff" stroke-width="2" opacity=".8"/></g>
+${T(105,206,'The experience: a presence')}${T(300,206,'Measured: 19 Hz from a fan')}`,17),
+demon:W('#08081a',`${glow(200,70,10,'#fff1c4')}
+<g transform="translate(95,150)" fill="#2a2340" stroke="#f0a8ff" stroke-width="1.5"><path d="M0 -40 C-30 -60 -70 -50 -80 -20 C-55 -32 -30 -28 -12 -10Z"/><path d="M0 -40 C30 -60 70 -50 80 -20 C55 -32 30 -28 12 -10Z"/><ellipse cx="0" cy="-20" rx="10" ry="24"/></g>
+<g transform="translate(305,150)"><ellipse cx="0" cy="-30" rx="22" ry="26" fill="#d8d6ea" opacity=".85"/><path d="M0 -4 V30" stroke="#d8d6ea" stroke-width="1.5"/><rect x="-6" y="28" width="12" height="10" fill="#9aa3b5"/></g>
+<path d="M200 82 L120 120 M200 82 L290 120" stroke="#4a4a66" stroke-dasharray="3 4"/>
+${T(95,212,'Read as: a spiritual being')}${T(305,212,'Usually found: a balloon')}`,19),
+nde:W('#0b0d14',`<rect x="40" y="185" width="320" height="6" fill="#3a3f55"/><rect x="150" y="150" width="100" height="22" rx="4" fill="#4a5068"/><rect x="160" y="140" width="80" height="12" rx="6" fill="#c8cbe0"/>
+<rect x="70" y="60" width="70" height="6" fill="#8a8fa8"/><rect x="260" y="60" width="70" height="6" fill="#8a8fa8"/><rect x="90" y="52" width="30" height="8" fill="#ffcf6b"/><rect x="280" y="52" width="30" height="8" fill="#2fd6c3"/>
+<path d="M105 50 V22 M295 50 V22" stroke="#f0a8ff" stroke-dasharray="3 4"/>${T(200,24,'Images face the ceiling','middle','#f0a8ff')}
+<path d="M40 120 h40 l8 -20 l10 40 l8 -30 l6 10 h40" fill="none" stroke="#9be15d" stroke-width="2"/>${T(200,212,'AWARE II: no patient named a hidden image')}`,0),
+quantum:W('#070914',`${glow(40,112,7,'#ffcf6b')}<path d="M48 112 H130" stroke="#ffcf6b" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="130" y="40" width="8" height="58" fill="#8a8fa8"/><rect x="130" y="106" width="8" height="12" fill="#8a8fa8"/><rect x="130" y="126" width="8" height="58" fill="#8a8fa8"/>
+<rect x="142" y="84" width="22" height="16" rx="3" fill="#2fd6c3"/>${T(153,78,'detector','middle','#2fd6c3',9)}
+<rect x="330" y="40" width="8" height="145" fill="#3a3f55"/>${[60,85,112,139,164].map((y,i)=>`<rect x="322" y="${y-5}" width="8" height="10" fill="#ffcf6b" opacity="${[.3,.6,1,.6,.3][i]}"/>`).join('')}
+${T(200,212,"The 'observer' is a measuring device, not a mind")}`,23),
+hangar:W('#0d0a12',`<path d="M0 170 L400 170 L400 225 L0 225Z" fill="#3a2a1e"/><path d="M60 170 V120 Q140 80 220 120 V170Z" fill="#4a4f63"/><rect x="110" y="135" width="60" height="35" fill="#1a1c28"/>
+<ellipse cx="300" cy="80" rx="50" ry="12" fill="#9aa3b5"/><ellipse cx="300" cy="72" rx="22" ry="12" fill="#c9d2e3"/>${T(140,200,'Real: a secret test base')}${T(300,120,'Claimed: alien craft')}`,29),
+docs:W('#0d0d14',`<g transform="rotate(-4 200 110)"><rect x="110" y="30" width="180" height="160" fill="#e9e3cf"/><rect x="130" y="52" width="140" height="6" fill="#9a927c"/><rect x="130" y="70" width="120" height="5" fill="#b8b09a"/><rect x="130" y="84" width="130" height="5" fill="#b8b09a"/><rect x="130" y="98" width="100" height="5" fill="#b8b09a"/>
+<rect x="150" y="125" width="100" height="26" fill="none" stroke="#c0392b" stroke-width="3"/>${T(200,143,'TOP SECRET','middle','#c0392b',13)}</g>${T(200,214,'Unverifiable source, copied signature')}`,0),
+hearing:W('#0c0c16',`<rect x="40" y="60" width="320" height="30" rx="4" fill="#3a2f28"/>${[80,140,200,260,320].map(x=>`<circle cx="${x}" cy="48" r="11" fill="#6b6f86"/>`).join('')}
+<rect x="170" y="140" width="60" height="22" rx="3" fill="#3a2f28"/><circle cx="200" cy="126" r="12" fill="#c8cbe0"/><path d="M200 140 v-6" stroke="#c8cbe0"/>
+<rect x="290" y="130" width="70" height="50" fill="#222536" stroke="#c0392b"/>${T(325,160,'CLASSIFIED','middle','#c0392b',9)}${T(200,210,'Sworn testimony, evidence out of sight')}`,0),
+flares:W('#0a0a1a',`<path d="M0 200 L70 150 L130 175 L200 135 L270 170 L330 145 L400 190 L400 225 L0 225Z" fill="#1c1a26"/>${[70,120,170,220,270,320].map((x,i)=>glow(x,70+i*4,4,'#ffcf6b')).join('')}
+${T(200,214,'Flares sink and vanish behind the ridge')}`,31),
+lighthouse:W('#070a14',`<rect x="300" y="90" width="22" height="80" fill="#c8cbe0"/><rect x="296" y="80" width="30" height="12" fill="#3a3f55"/>${glow(311,86,6,'#fff1c4')}<path d="M311 86 L150 60 L150 112Z" fill="#fff1c4" opacity=".12"/>
+${[40,70,100,130,170,200].map((x,i)=>`<path d="M${x} 190 L${x+14} 120 L${x+28} 190Z" fill="#14301f"/>`).join('')}${T(200,214,'A flashing light seen through the trees')}`,37),
+web:W('#141014',`<rect x="30" y="25" width="340" height="170" fill="#5a4128"/>${[[70,60],[190,50],[310,70],[110,150],[250,140],[330,160]].map(p=>`<rect x="${p[0]-24}" y="${p[1]-16}" width="48" height="32" fill="#e9e3cf"/><circle cx="${p[0]}" cy="${p[1]-16}" r="4" fill="#c0392b"/>`).join('')}
+<path d="M70 44 L190 34 L310 54 M70 44 L110 134 L250 124 L330 144 M190 34 L250 124" stroke="#c0392b" stroke-width="1.5" fill="none"/>${T(200,214,'Separate events, joined by string')}`,0),
+podcast:W('#0c0b14',`<rect x="80" y="50" width="40" height="80" rx="20" fill="#3a3f55" stroke="#9aa3b5"/><path d="M64 110 a36 36 0 0 0 72 0 M100 146 v24 M80 170 h40" stroke="#9aa3b5" stroke-width="3" fill="none"/>
+${[220,265,310,355].map((x,i)=>`<g opacity=".7"><circle cx="${x}" cy="${80-i*4}" r="${12+i*2}" fill="none" stroke="#a98bff" stroke-dasharray="3 3"/><path d="M${x-10} ${100} h20 l4 ${50+i*8} h-28z" fill="none" stroke="#a98bff" stroke-dasharray="3 3"/></g>`).join('')}${T(200,212,'Described on air, never shown')}`,41),
+starseed:W('#060718',`<path d="M0 225 Q200 160 400 225Z" fill="#1d4f8a"/><circle cx="120" cy="170" r="6" fill="#ffcf6b"/><path d="M120 164 L320 50" stroke="#ffcf6b" stroke-width="1.5" stroke-dasharray="4 4"/>
+${[[310,45],[325,55],[318,62],[330,40],[300,58],[322,48],[312,70]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.4" fill="#cfe3ff"/>`).join('')}${T(320,90,'a far star cluster','middle','#cfe3ff',10)}${T(200,214,'A story of origin that cannot be checked')}`,43),
+fleet:W('#05060f',`${glow(330,60,22,'#cfcfcf')}${[[90,120],[140,100],[190,130],[240,110]].map(p=>`<path d="M${p[0]} ${p[1]} l30 6 l-30 6 l6 -6z" fill="none" stroke="#5b8cff" stroke-dasharray="3 3"/>`).join('')}${T(200,212,'A fleet no telescope has recorded')}`,47),
+projector:W('#070812',`<rect x="40" y="170" width="60" height="30" fill="#3a3f55"/><path d="M100 178 L330 40 L350 90 L100 190Z" fill="#5b8cff" opacity=".12"/>
+<ellipse cx="335" cy="64" rx="34" ry="10" fill="none" stroke="#9aa3b5" stroke-dasharray="4 3"/>${T(200,214,'Light in clear air needs a screen to show')}`,53),
+ship:W('#081018',`<path d="M0 160 H400 V225 H0Z" fill="#0f2a3d"/><g opacity=".85"><path d="M60 150 L320 150 L300 170 L80 170Z" fill="#6b7280"/><rect x="140" y="120" width="70" height="30" fill="#6b7280"/><rect x="170" y="100" width="12" height="20" fill="#6b7280"/></g>
+<rect x="220" y="95" width="120" height="80" fill="#081018" opacity=".7"/>${T(200,212,'Legend: made invisible. Record: demagnetised')}`,59),
+bell:W('#0b0d16',`<path d="M120 60 Q120 40 140 40 L160 40 Q180 40 180 60 L195 150 H105Z" fill="#7a6a4f" stroke="#c9b48a"/><rect x="100" y="150" width="100" height="10" fill="#c9b48a"/>
+<path d="M240 160 L270 120 L300 140 L330 110 L380 160Z" fill="#dfe8f5"/><path d="M230 170 H390" stroke="#9fc7ff"/>${T(150,190,'The legend')}${T(310,190,'Antarctica: mapped, not besieged')}`,61),
+radar:W('#0a0d14',`<circle cx="200" cy="110" r="80" fill="none" stroke="#2fd6c3" opacity=".35"/><circle cx="200" cy="110" r="50" fill="none" stroke="#2fd6c3" opacity=".35"/><path d="M200 110 L270 70" stroke="#2fd6c3"/>
+<path d="M120 60 h16 M128 52 v16" stroke="#ff4f8b" stroke-width="3"/><path d="M60 190 L128 60" stroke="#ff4f8b" stroke-dasharray="4 3"/><rect x="40" y="185" width="40" height="14" fill="#3a3f55"/>${T(200,214,'Airspace closed: a drone and a laser dispute')}`,67),
+contrail:W('#4a7bb0',`<path d="M40 60 L330 100" stroke="#fff" stroke-width="7" opacity=".85" stroke-linecap="round"/><path d="M330 100 l26 4 l-8 -10 z M330 100 l-4 12 l10 -6z" fill="#e6edf5"/>
+${T(200,170,'Water vapour from engines freezing into ice crystals','middle','#0a1a2a',12)}`,0),
+antenna:W('#0b1020',`<path d="M0 190 H400 V225 H0Z" fill="#2a3a2a"/>${[...Array(12)].map((_,i)=>`<g transform="translate(${40+i*28},150)"><path d="M0 40 V0 M-8 6 L8 6 M-8 16 L8 16" stroke="#9aa3b5" stroke-width="2"/></g>`).join('')}
+<path d="M80 140 Q200 20 320 140" fill="none" stroke="#a98bff" stroke-dasharray="4 4"/>${T(200,40,'ionosphere, 80 km and up','middle','#a98bff',10)}${T(200,214,'Research antennas in Alaska')}`,71),
+ring:W('#06080f',`<ellipse cx="140" cy="110" rx="100" ry="60" fill="none" stroke="#2fd6c3" stroke-width="5"/>${glow(140,50,5,'#ffcf6b')}
+<g transform="translate(320,100)"><circle r="34" fill="#ffcf6b"/><circle cx="-10" cy="-6" r="5" fill="#0b0b1a"/><circle cx="10" cy="-6" r="5" fill="#0b0b1a"/><path d="M-14 10 q14 12 28 0" stroke="#0b0b1a" stroke-width="3" fill="none"/></g>${T(140,200,'A particle collider')}${T(320,160,'Memory fills gaps')}`,73),
+atlantis:W('#06192b',`<path d="M0 70 H400" stroke="#5aa0d8" opacity=".5"/><g fill="#2f5a7a">${[90,130,170,210,250,290].map((x,i)=>`<rect x="${x}" y="${120-(i%3)*14}" width="26" height="${60+(i%3)*14}"/>`).join('')}<path d="M180 106 l20 -24 l20 24z"/></g>
+<path d="M0 185 Q100 170 200 188 T400 180 V225 H0Z" fill="#0d2a1a"/>${T(200,214,'A story from Plato; the sea floor is mapped')}`,0),
+orion:W('#060716',`${glow(150,40,4,'#cfe3ff')}${glow(200,55,4,'#cfe3ff')}${glow(250,64,4,'#cfe3ff')}<path d="M0 225 V170 H400 V225Z" fill="#c9a36a"/>
+<path d="M120 170 l40 -46 l40 46z M190 170 l34 -40 l34 40z M260 170 l20 -24 l20 24z" fill="#a8844c"/>${T(200,212,'Three kings, about 70 years, no single plan')}`,79),
+nazca:W('#b98a5c',`<g fill="none" stroke="#f2dcc0" stroke-width="3" stroke-linecap="round"><path d="M120 120 l-40 -40 M120 120 l60 -10 l20 -30 l10 40 l50 10 l-40 20 l10 50 l-40 -30 l-30 20z"/><path d="M20 200 L380 150"/></g>${T(200,214,'Made by moving dark stones off pale ground','middle','#2a1a0a')}`,0),
+dome:W('#0e0e18',`<path d="M120 170 V110 H280 V170Z" fill="#c8cbe0"/><path d="M150 110 a50 50 0 0 1 100 0Z" fill="#9aa3b5"/><rect x="196" y="40" width="8" height="22" fill="#9aa3b5"/>${[135,165,195,225,255].map(x=>`<rect x="${x}" y="125" width="10" height="45" fill="#3a3f55"/>`).join('')}
+${T(200,200,'Every one has a known architect')}`,83),
+triangle:W('#08223a',`<path d="M80 60 L330 90 L180 190Z" fill="none" stroke="#ffcf6b" stroke-dasharray="6 5" stroke-width="2"/>${[[150,100],[200,120],[240,110],[180,150],[270,100],[130,80]].map(p=>`<path d="M${p[0]} ${p[1]} l10 0 l-2 4 h-6z" fill="#c8cbe0"/>`).join('')}
+${T(80,52,'Miami','middle','#c8cbe0',10)}${T(330,82,'Bermuda','middle','#c8cbe0',10)}${T(180,206,'Puerto Rico','middle','#c8cbe0',10)}`,0),
+crystal:W('#0c0816',`<circle cx="200" cy="100" r="62" fill="#a98bff" opacity=".18" stroke="#c9b8ff"/><ellipse cx="200" cy="92" rx="30" ry="8" fill="#9aa3b5"/><ellipse cx="200" cy="86" rx="14" ry="8" fill="#c9d2e3"/>
+<path d="M160 162 h80 l-10 18 h-60z" fill="#5a4128"/>${T(200,208,'Prophecies are matched to events afterwards')}`,89),
+calendar:W('#14100a',`<circle cx="200" cy="100" r="70" fill="none" stroke="#d9a066" stroke-width="6"/><circle cx="200" cy="100" r="50" fill="none" stroke="#d9a066" stroke-dasharray="6 6"/>
+${T(200,96,'13.0.0.0.0','middle','#ffcf6b',16)}${T(200,116,'a new count begins','middle','#d9a066',10)}${T(200,206,'21 December 2012: a rollover, not an end')}`,0),
+moth:W('#05050b',`${[150,250].map(x=>glow(x,100,7,'#ff3b3b')).join('')}<path d="M60 150 Q200 90 340 150" fill="none" stroke="#2a2a3a" stroke-width="10"/>${T(200,200,'Red eye-shine in the headlights')}`,0),
+ranch:W('#0c0f1c',`<path d="M0 180 H400 V225 H0Z" fill="#3a2f1e"/><path d="M150 180 V140 L190 115 L230 140 V180Z" fill="#5a4128"/><path d="M290 180 V120 M290 120 h20" stroke="#9aa3b5" stroke-width="3"/><rect x="304" y="114" width="12" height="10" fill="#9aa3b5"/>
+${T(200,212,'Years of cameras, no clear evidence')}`,97),
+eye:W('#0c0c16',`<rect x="40" y="40" width="140" height="130" fill="#e9e3cf"/><path d="M70 140 l30 -60 l30 60 M60 140 h90" stroke="#3a3f55" stroke-width="2" fill="none"/>
+<rect x="220" y="40" width="140" height="130" fill="#1d3a52"/><rect x="250" y="100" width="80" height="50" fill="#9aa3b5"/><rect x="270" y="70" width="10" height="30" fill="#9aa3b5"/>${T(110,190,'The sketch')}${T(290,190,'The target')}`,0),
+book:W('#0b0a14',`${[...Array(6)].map((_,i)=>`<rect x="${60+i*48}" y="${50+(i%2)*10}" width="36" height="${110-(i%2)*10}" fill="${['#a98bff','#2fd6c3','#ffcf6b','#ff8a3d','#9be15d','#f0a8ff'][i]}" opacity=".55"/>`).join('')}${T(200,200,'A cosmic library: beautiful, but never searchable')}`,101),
+cycle:W('#0c0b16',`<circle cx="200" cy="100" r="62" fill="none" stroke="#f0a8ff" stroke-width="3" stroke-dasharray="10 8"/>${[0,1,2,3].map(i=>{const a=i*Math.PI/2;return `<circle cx="${200+62*Math.cos(a)}" cy="${100+62*Math.sin(a)}" r="9" fill="#c8cbe0"/>`}).join('')}${T(200,200,'Statements need dating before the search')}`,103),
+rng:W('#080a12',`${[60,140,220,300].map(x=>`<rect x="${x}" y="40" width="44" height="30" rx="4" fill="#3a3f55"/>${T(x+22,60,'0101','middle','#2fd6c3',9)}`).join('')}<path d="M30 150 ${[...Array(36)].map((_,i)=>`L${30+i*10} ${150+((i*37)%23)-11}`).join(' ')}" fill="none" stroke="#ffcf6b"/>
+${T(200,206,'Random data: patterns depend on where you look')}`,107),
 hollow:W('#0b0b1a',`<g transform="translate(110,105)"><circle r="76" fill="#5a4128"/><circle r="64" fill="#0b0b1a"/>${glow(0,0,11,'#ffcf6b')}<rect x="-11" y="-80" width="22" height="20" fill="#0b0b1a"/><rect x="-11" y="60" width="22" height="20" fill="#0b0b1a"/></g>
 <g transform="translate(290,105)"><circle r="76" fill="#7a5530"/><circle r="66" fill="#c0612b"/><circle r="48" fill="#e8892f"/><circle r="27" fill="#f2c14e"/><circle r="14" fill="#fff1b8"/></g>
 ${T(110,206,'The claim: hollow')}${T(290,206,'Measured: layered core')}`,5),
