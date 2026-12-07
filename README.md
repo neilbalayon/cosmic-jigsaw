@@ -3,7 +3,7 @@
 Two interactive 3D web pages about the universe:
 
 - **[The Universe in 3D](index.html)**: 13.8 billion years of cosmic history as an expanding cone you can fly through, from the Big Bang to today, plus the open questions straining the standard model of cosmology (the Hubble tension, evolving dark energy, and surprisingly early galaxies).
-- **[Conspiracy Theories of the Universe](conspiracies.html)**: an "orrery of claims" with over 30 theories, from flat Earth and the Moon landing hoax to the Anunnaki, Greys, Reptilians and the 1977 Vrillon broadcast. Each theory orbits "the evidence" at a distance set by how well it holds up, on four rings: open science, untestable, misread science and debunked.
+- **[Conspiracy Theories of the Universe](conspiracies.html)**: a 3D target map with nearly 40 theories, from flat Earth and the Moon landing hoax to the Anunnaki, Greys, Reptilians and the 1977 Vrillon broadcast. Each theory orbits "the evidence" at a distance set by how well it holds up, on four rings: open science, untestable, misread science and debunked.
 
 It works like an investigation board:
 
@@ -15,9 +15,34 @@ It works like an investigation board:
 
 Click any theory to see the claim, what the evidence shows, real NASA images and video where they help, and a way to check it yourself.
 
+## Project files
+
+```
+index.html                  Science page markup
+conspiracies.html           Conspiracy board markup
+css/
+  science.css               Science page styles
+  board/base.css            Board colours, type, nav, list and footer
+  board/layout.css          Board full-screen 3D layout, HUD, sidebar, case file
+js/
+  science/eras.js           Timeline of the universe (data)
+  science/panels.js         Era rail, composition bars, Hubble constant chart
+  science/scene3d.js        The 3D expanding-universe model
+  board/data/rings-and-themes.js     Themes and verdict rings
+  board/data/theories/*.js           The cases, one file per theme
+  board/data/connections.js          Strings between theories
+  board/data/people-and-checkers.js  Who spread and who checked each idea
+  board/data/trails.js               Guided investigation trails
+  board/art.js              Original SVG illustrations
+  board/ui.js               Panels, case file, search, filters, list view
+  board/scene3d.js          The 3D target map, labels and camera
+```
+
+To add a theory, add an entry to the matching file in `js/board/data/theories/`, then connect it in `connections.js`, `people-and-checkers.js` and, if you like, `trails.js`. The counts on the page update automatically.
+
 ## Run it
 
-No build step. Open `index.html` in a browser, or serve the folder with any static server:
+No build step. Open `index.html` in a browser (keep the `css` and `js` folders next to it), or serve the folder with any static server:
 
 ```
 python -m http.server 8000
