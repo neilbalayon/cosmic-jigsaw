@@ -51,6 +51,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offse
 .media figcaption{font-size:13px;color:var(--dim);margin-top:5px;line-height:1.4}
 .t .th{display:block;width:calc(100% + 32px);margin:-16px -16px 12px;height:130px;object-fit:cover;border-radius:14px 14px 0 0}
 .t{overflow:hidden}
+.t div.th svg,.media .ill svg{display:block;width:100%;height:100%}
+.t div.th{overflow:hidden}
+.media .ill svg{height:auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line)}
 .hint{position:absolute;left:14px;top:12px;font-size:13px;color:var(--dim)}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:15px}
 @media(max-width:760px){.card{position:static;width:auto;margin:12px 16px 0;max-height:none}.stage{height:60vh}.lbl{font-size:11px}}
@@ -126,7 +129,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offse
 <li><a href="https://newscenter.lbl.gov/2025/03/19/new-desi-results-strengthen-hints-that-dark-energy-may-evolve/">Berkeley Lab: DESI hints dark energy may evolve</a></li>
 <li><a href="https://physicsworld.com/a/cosmic-conflict-continues-new-data-fuel-the-hubble-tension-debate/">Physics World: the Hubble tension debate</a></li>
 </ul>
-<p>Images and video: NASA Image and Video Library (images.nasa.gov). NASA media is generally not copyrighted; some images are co-credited to ESA, CSA and STScI as noted in each caption. Click an image to open it full size.</p>
+<p>Images and video: NASA Image and Video Library (images.nasa.gov). NASA media is generally not copyrighted; some images are co-credited to ESA, CSA and STScI as noted in each caption. Click an image to open it full size. Drawings marked as illustrations are original artwork made for this page, not photographs.</p>
 <p>The map is a schematic. Ring placement is an editorial judgement based on the published evidence summarised in each card.</p>
 </div></footer>
 
@@ -152,11 +155,11 @@ const T=[
   claim:"Earth is a flat disc ringed by an Antarctic ice wall under a solid dome, and every globe photo is faked.",
   ev:["Ships vanish hull first over the horizon, then the mast.","During every lunar eclipse Earth's shadow on the Moon is round, from every angle.","Eratosthenes estimated Earth's size around 240 BC using shadow angles in two Egyptian cities.","Direct southern routes like Santiago to Sydney only make sense on a globe."],
   test:"Watch the next lunar eclipse, or call a friend a few time zones away and compare where the Sun is."},
- {n:"Hollow Earth",c:0,v:3,w:"Popular since the 1800s",
+ {n:"Hollow Earth",m:[{"t": "svg", "k": "hollow", "c": "Diagram: the hollow-Earth claim next to the layered interior that seismology measures."}],c:0,v:3,w:"Popular since the 1800s",
   claim:"Earth is hollow, with an inner sun and hidden civilisations reached through openings at the poles.",
   ev:["Earth averages about 5.5 g/cm³, double typical surface rock, so the inside must be denser, not empty.","Earthquake waves pass through the interior; the zone where shear waves vanish maps a liquid outer core.","Satellites and polar flights show no polar openings."],
   test:"Look up a live global seismograph network: every big quake is recorded through the planet's interior."},
- {n:"Geocentrism",c:0,v:3,w:"Ancient idea, small modern revival",
+ {n:"Geocentrism",m:[{"t": "svg", "k": "geo", "c": "Diagram: an Earth-centred model next to the Sun-centred model that stellar parallax confirms."}],c:0,v:3,w:"Ancient idea, small modern revival",
   claim:"Earth sits still at the centre and everything else circles it.",
   ev:["Friedrich Bessel measured stellar parallax in 1838, the tiny shift caused by Earth orbiting the Sun.","The Gaia spacecraft has measured parallaxes for over a billion stars.","A Foucault pendulum slowly turns its swing plane because Earth rotates.","Every interplanetary probe is navigated with Sun-centred orbital mechanics."],
   test:"Many science museums run a Foucault pendulum. Watch it for an hour."},
@@ -169,17 +172,17 @@ const T=[
   claim:"Satellites and the space station do not exist, and space agencies fake all imagery. Some versions add a solid firmament overhead.",
   ev:["The space station and Starlink trains are visible to the naked eye on predicted passes.","Amateur radio operators regularly talk with space station crews.","Your phone's GPS works only because satellites carry clocks corrected for relativity.","Rival nations and private companies all launch rockets and confirm each other's orbits."],
   test:"Use a free satellite tracker app, then go outside at the predicted time and watch the station cross the sky."},
- {n:"Black Knight satellite",c:1,v:3,w:"Stories from the 1950s on",
+ {n:"Black Knight satellite",m:[{"t": "svg", "k": "knight", "c": "Illustration of what the 1998 STS-88 photos actually show: a lost thermal blanket."}],c:1,v:3,w:"Stories from the 1950s on",
   claim:"A 13,000-year-old alien satellite orbits Earth and NASA hides it.",
   ev:["The famous 1998 photo from shuttle mission STS-88 shows a thermal blanket lost during a spacewalk.","The 'ancient signal' stories stitch together unrelated radio events and early misidentified objects."],
   test:"Read the STS-88 mission notes on the lost thermal blanket and compare with the photo."},
 
- {n:"Nibiru doomsday",c:2,v:3,w:"Predicted for 2003, 2012, 2017 and more",
+ {n:"Nibiru doomsday",m:[{"t": "svg", "k": "nibiru", "c": "Illustration of the claim. Not to scale."}],c:2,v:3,w:"Predicted for 2003, 2012, 2017 and more",
   claim:"A hidden planet is on a path to hit or sweep past Earth, and agencies are hiding it.",
   ev:["Anything big enough and close enough to arrive within years would be one of the brightest objects in the sky.","Its gravity would already be visibly pulling on the orbits of other planets.","Every announced date has passed with nothing happening."],
   test:"Ask the claim's sources where in the sky to point a telescope tonight. They never can.",
   note:"Not the same as Planet Nine, a separate open question listed on this map."},
- {n:"Planet Nine",c:2,v:0,w:"Proposed in 2016",
+ {n:"Planet Nine",m:[{"t": "svg", "k": "nine", "c": "Diagram of the proposed orbit. Not to scale."}],c:2,v:0,w:"Proposed in 2016",
   claim:"Some astronomers argue a planet several times Earth's mass orbits far beyond Neptune.",
   ev:["A handful of very distant objects have oddly clustered orbits, which an unseen planet could explain.","Others argue the clustering may come from how surveys select what they find.","No planet has been found yet; the Vera Rubin Observatory's sky survey could settle it either way.","Even if real, it is far too distant to pose any danger."],
   test:"This is what a legitimate open question looks like: a testable prediction, published openly, with critics.",
@@ -192,17 +195,17 @@ const T=[
   claim:"A carved face and pyramids on Mars prove a lost civilisation that NASA covers up.",
   ev:["Sharper images from Mars Global Surveyor in 1998 and 2001, and later orbiters, show an eroded mesa.","Humans are wired to see faces in random shapes, an effect called pareidolia."],
   test:"Put the 1976 Viking frame next to the 2001 image of the same hill."},
- {n:"3I/ATLAS is an alien probe",c:2,v:2,w:"2025",
+ {n:"3I/ATLAS is an alien probe",m:[{"t": "svg", "k": "atlas", "c": "Illustration of an interstellar comet passing through the Solar System."}],c:2,v:2,w:"2025",
   claim:"The interstellar object found in July 2025 is disguised alien technology.",
   ev:["Telescopes saw a coma and a tail of gas and dust, the signature of a comet.","JWST's spectrograph detected gas rich in carbon dioxide streaming off it.","Its path through the Solar System showed no sudden course changes.","Some of its chemistry is unusual, which is exactly why astronomers study visitors from other star systems."],
   test:"Even the astronomer who raised the alien idea said a natural origin was by far the most likely.",
   note:"Only the third interstellar object ever confirmed. The real story is that we got a sample of another star system's ice."},
 
- {n:"Ancient astronauts",c:3,v:3,w:"Popular since the 1960s",
+ {n:"Ancient astronauts",m:[{"t": "svg", "k": "pyramid", "c": "Illustration of how the Giza pyramids were built, based on archaeological finds."}],c:3,v:3,w:"Popular since the 1960s",
   claim:"Aliens built the pyramids and other ancient monuments.",
   ev:["Archaeologists have excavated the workers' town and tombs beside the Giza pyramids.","Quarries, tool marks, ramps and sledge tracks survive.","Papyri from an official named Merer log the shipping of limestone blocks for the Great Pyramid."],
   test:"Ask what the theory explains that ordinary human records do not. Usually the answer is nothing."},
- {n:"Roswell and reverse-engineered UFOs",c:3,v:3,w:"1947 to today",
+ {n:"Roswell and reverse-engineered UFOs",m:[{"t": "svg", "k": "roswell", "c": "Illustration of a Project Mogul balloon train, the source of the 1947 debris."}],c:3,v:3,w:"1947 to today",
   claim:"Governments recovered crashed alien craft and bodies and secretly reverse-engineer them.",
   ev:["The 1947 Roswell debris traces to Project Mogul, a once-secret balloon program to detect Soviet nuclear tests.","The Pentagon's AARO reviewed government records from 1945 to 2023 and reported in 2024 that it found no verifiable evidence of recovered alien technology.","Some sightings stay unexplained, but unidentified means unidentified, not alien."],
   test:"Look for physical evidence that an independent lab can examine. None has been produced."},
@@ -216,39 +219,39 @@ const T=[
   ev:["Dark matter shows up independently in galaxy rotation, gravitational lensing, the Bullet Cluster and the pattern of the cosmic microwave background.","Dark energy was found from distant supernovae and is confirmed by galaxy maps.","Real debate exists, such as modified gravity and DESI's hint that dark energy is weakening, and it is all published."],
   test:"A cover-up would hide disagreement. Here the disagreement is the headline of major papers.",
   note:"What these things are is a genuine open question. That they were invented to hide something is not."},
- {n:"Electric Universe",c:4,v:3,w:"Since the 1970s",
+ {n:"Electric Universe",m:[{"t": "svg", "k": "electric", "c": "Diagram: solar neutrino detectors confirm fusion in the Sun's core."}],c:4,v:3,w:"Since the 1970s",
   claim:"Electric currents, not gravity, shape galaxies, and the Sun is powered from outside.",
   ev:["Detectors catch neutrinos from the Sun's core at the rate nuclear fusion predicts.","The idea offers no working account of the cosmic microwave background.","Gravity-based models predict planetary orbits and spacecraft paths to high precision."],
   test:"Ask for one numerical prediction the model got right that standard physics missed."},
- {n:"Simulation hypothesis",c:4,v:1,w:"Formalised in 2003",
+ {n:"Simulation hypothesis",m:[{"t": "svg", "k": "sim", "c": "Illustration of the idea. Untestable so far."}],c:4,v:1,w:"Formalised in 2003",
   claim:"Our universe is a computer simulation run by a more advanced civilisation.",
   ev:["It began as a philosophical argument from Nick Bostrom, not a claim of hidden evidence.","Proposed tests, such as looking for a grid in space, have not produced a usable result.","Nobody is accused of covering it up, so it is not really a conspiracy theory."],
   test:"Good to think about; impossible, so far, to check."},
 
- {n:"Is anyone out there?",c:5,v:0,w:"Active research",
+ {n:"Is anyone out there?",m:[{"t": "svg", "k": "anyone", "c": "Illustration of the real search: radio listening and atmosphere studies."}],c:5,v:0,w:"Active research",
   claim:"Life may exist beyond Earth, and science is actively looking for it.",
   ev:["Over 6,000 planets around other stars have been confirmed, many in their star's habitable zone.","Telescopes like JWST now read the chemistry of some exoplanet atmospheres, searching for gases life might make.","Claimed biosignatures, such as the 2025 report of a possible signal on K2-18b, have been challenged by other teams, which is how such claims get tested.","Radio searches like Breakthrough Listen have found no artificial signals so far."],
   test:"This is the real version of the alien question: open, funded, published, and still unanswered.",
   note:"Included as the evidence-based contrast to the alien-race claims in this theme."},
- {n:"Anunnaki",c:5,v:3,w:"Popularised by Zecharia Sitchin, 1976",
+ {n:"Anunnaki",m:[{"t": "svg", "k": "anunnaki", "c": "Illustration in the style of ancient reliefs. The Anunnaki are gods in Sumerian myth."}],c:5,v:3,w:"Popularised by Zecharia Sitchin, 1976",
   claim:"Giant beings from the planet Nibiru came to Earth about 450,000 years ago, engineered humans as gold-mining slaves, and were worshipped as the Sumerian gods.",
   ev:["The Anunnaki are real figures in Sumerian and Akkadian myth: a group of gods, not visitors from a planet.","Specialists who read cuneiform reject Sitchin's translations; no Sumerian text describes a twelfth planet or a planet called Nibiru in his sense.","Nibiru in Babylonian texts is linked to a visible point in the sky, often taken to be Jupiter.","Human evolution is traced in fossils and DNA across millions of years, with no sign of engineering."],
   test:"Compare any Sitchin passage with a standard academic translation, such as the Electronic Text Corpus of Sumerian Literature."},
- {n:"Reptilians",c:5,v:3,w:"Spread mainly by David Icke from the 1990s",
+ {n:"Reptilians",m:[{"t": "svg", "k": "reptile", "c": "Illustration based on descriptions in UFO lore. Not a photo: no verified image of this being exists."}],c:5,v:3,w:"Spread mainly by David Icke from the 1990s",
   claim:"Shape-shifting reptile beings, sometimes said to come from the star system Draco, secretly rule humanity in human disguise.",
   ev:["No body, tissue, video under controlled conditions or genetic sample of a shape-shifter has ever been produced.","'Proof' videos of eyes changing shape are compression glitches and lighting artifacts.","Historians have shown that the theory reuses the structure of older secret-elite conspiracy myths, including antisemitic ones."],
   test:"Ask what evidence the theory would accept as disproof. If none would count, it cannot be tested.",
   note:"Worth knowing: watchdog groups note that the 'hidden ruling bloodline' framing borrows from antisemitic conspiracy texts."},
- {n:"Greys from Zeta Reticuli",c:5,v:2,w:"From the 1961 Betty and Barney Hill case",
+ {n:"Greys from Zeta Reticuli",m:[{"t": "svg", "k": "grey", "c": "Illustration based on descriptions in UFO lore. Not a photo: no verified image of this being exists."}],c:5,v:2,w:"From the 1961 Betty and Barney Hill case",
   claim:"Small grey beings with big black eyes abduct people, and come from the twin stars Zeta Reticuli.",
   ev:["The Zeta Reticuli link rests on a star map Betty Hill drew from memory under hypnosis, which can be matched to many star patterns.","Skeptic Martin Kottmeyer noted that Barney Hill's description under hypnosis came days after a 1964 Outer Limits episode featuring a similar alien.","The grey look then spread through books and films such as Close Encounters (1977) and Communion (1987).","No planets have been confirmed at Zeta Reticuli."],
   test:"Notice how alien descriptions shift over the decades in step with films and TV of each era."},
- {n:"Alien abductions and hybrids",c:5,v:2,w:"Since the 1960s",
+ {n:"Alien abductions and hybrids",m:[{"t": "svg", "k": "abduct", "c": "Illustration of a typical sleep paralysis scene, the most common setting for abduction reports."}],c:5,v:2,w:"Since the 1960s",
   claim:"Aliens abduct people at night for experiments and a human-alien breeding program.",
   ev:["Most accounts start at night in bed and match sleep paralysis: being unable to move, sensing a presence, seeing figures.","Hypnotic regression, used to 'recover' many abduction memories, is known to create false memories.","No implant removed from a claimed abductee has proven to be anything but ordinary material."],
   test:"Read about sleep paralysis: the experience is real and frightening, but it has a known cause.",
   note:"The people reporting these experiences are usually sincere. The question is what caused the experience, not whether it felt real."},
- {n:"Nordics",c:5,v:3,w:"From 1950s 'contactees'",
+ {n:"Nordics",m:[{"t": "svg", "k": "nordic", "c": "Illustration based on descriptions in UFO lore. Not a photo: no verified image of this being exists."}],c:5,v:3,w:"From 1950s 'contactees'",
   claim:"Tall, blond, human-looking aliens, often said to come from Venus or the Pleiades, visit Earth to warn us about war and destruction.",
   ev:["1950s contactee George Adamski said he met a man from Venus.","Venus's surface is about 465 °C under crushing pressure, measured by Soviet landers from the 1970s on.","The peace-and-warning message mirrors Cold War nuclear fears of the time, not anything alien."],
   test:"Check each origin claim against what probes have found at that planet or star."},
@@ -256,44 +259,132 @@ const T=[
   claim:"Advanced, kind human-like beings from the Pleiades star cluster are in contact with chosen people.",
   ev:["The Pleiades are only about 100 million years old, far too young for complex life to have evolved by Earth's timeline.","Its stars are hot, bright and still surrounded by dust; no Earth-like planets are known there.","Billy Meier's famous spaceship photos were shown to be small models, and other photos copied from TV and magazines."],
   test:"Look up how old the Pleiades are, then compare with how long life took on Earth (billions of years)."},
- {n:"Sirians and the Dogon",c:5,v:2,w:"From Robert Temple's 1976 book",
+ {n:"Sirians and the Dogon",m:[{"t": "svg", "k": "sirius", "c": "Diagram of the Sirius star system. Not to scale."}],c:5,v:2,w:"From Robert Temple's 1976 book",
   claim:"The Dogon people of Mali knew about Sirius B, a star invisible to the eye, because amphibious aliens from Sirius taught them.",
   ev:["The story comes from 1930s anthropologists, and later researchers could not confirm the Dogon held this knowledge independently.","Sirius B had been widely publicised in astronomy before those interviews, so contact with outsiders is a likely source.","Sirius A is a hot, young star with a white dwarf companion, a harsh setting for life."],
   test:"Ask how the knowledge was recorded, by whom, and what visitors the community had already met."},
- {n:"Arcturians and Lyrans",c:5,v:1,w:"New Age channeling, since the 1980s",
+ {n:"Arcturians and Lyrans",m:[{"t": "svg", "k": "arct", "c": "Illustration based on descriptions in UFO lore. Not a photo: no verified image of this being exists."}],c:5,v:1,w:"New Age channeling, since the 1980s",
   claim:"Highly evolved beings from the star Arcturus or the constellation Lyra send spiritual guidance through human channelers.",
   ev:["The messages arrive only through people who say they receive them; nothing physical or independently checkable is offered.","Arcturus is an old red giant star with no confirmed planets.","Different channelers give contradicting accounts of the same beings."],
   test:"Ask a channeler for a prediction that can be checked, like an unknown fact about Arcturus. None has passed such a test."},
- {n:"Tall Whites and Mantids",c:5,v:1,w:"From 2000s books and online lore",
+ {n:"Tall Whites and Mantids",m:[{"t": "svg", "k": "tallman", "c": "Illustration based on descriptions in UFO lore. Not a photo: no verified image of this being exists."}],c:5,v:1,w:"From 2000s books and online lore",
   claim:"Pale tall aliens live at a secret US air base, and insect-like 'Mantid' beings take part in abductions.",
   ev:["The Tall Whites story comes from one self-published author's account, with no corroborating witness or record.","Mantid reports come from abduction-style experiences, sharing their known explanations.","AARO's 2024 review found no evidence of alien beings held or hosted by the US government."],
   test:"One person's story with no outside record cannot be confirmed or ruled out, which is why it sits on the untestable ring."},
- {n:"Vrillon broadcast, 1977",c:5,v:3,w:"26 November 1977, southern England",
+ {n:"Vrillon broadcast, 1977",m:[{"t": "svg", "k": "vrillon", "c": "Illustration. No recording of the broadcast is known to survive."}],c:5,v:3,w:"26 November 1977, southern England",
   claim:"A being called Vrillon of the 'Ashtar Galactic Command' took over British TV to warn humanity to lay down its weapons.",
   ev:["The broadcast really happened: for about six minutes, viewers served by the Hannington transmitter heard a buzz and a distorted voice instead of the ITN news sound.","Hannington was unusual: it picked up its signal off-air from the Rowridge transmitter instead of by landline, so a small nearby pirate transmitter could swamp it.","Only the sound was taken over, only in that transmitter's area, which fits a local ground-based hoax, not a signal from space.","The name 'Ashtar' had circulated in UFO contactee circles since 1952, so the message reused existing lore."],
   test:"Ask why a galactic command would reach only part of Hampshire and Berkshire, and only one transmitter's audio.",
   note:"The hoaxer was never identified, so the case is officially unsolved. Unsolved means we don't know who did it, not that it came from space."},
- {n:"Jesus and the spacecraft",c:5,v:1,w:"UFO religions, since the 1950s",
+ {n:"Jesus and the spacecraft",m:[{"t": "svg", "k": "star", "c": "Illustration of a bright star over hills at night."}],c:5,v:1,w:"UFO religions, since the 1950s",
   claim:"Jesus was connected to aliens: the Star of Bethlehem was a spacecraft, the ascension was a craft lifting him into the sky, and he now serves in a galactic fleet.",
   ev:["Ashtar Command channelers from the 1970s name the head of their 'galactic hierarchy' as Sananda, whom they identify with Jesus. This is the same lore the 1977 Vrillon hoax borrowed.","The Raelian movement, founded in the 1970s, teaches that aliens called the Elohim sent prophets including Jesus, and brought him back to life by cloning.","UFO readings take Acts 1:9, where 'a cloud received him out of their sight', and treat the cloud as a craft. Nothing in the gospel texts describes a machine.","Astronomers and historians have proposed natural explanations for the Star of Bethlehem, such as planetary conjunctions or a comet. Many scholars read it as theology, not astronomy."],
   test:"Notice the timing: Jesus-as-alien stories appear only after flying saucers entered popular culture in the late 1940s, and each group's version matches its own founder's teachings.",
   note:"This card is about the UFO reinterpretation only. Christian belief about Jesus is a matter of faith, outside what this map tests."},
- {n:"Men in Black",c:5,v:1,w:"From a 1956 book by Gray Barker",
+ {n:"Men in Black",m:[{"t": "svg", "k": "mib", "c": "Illustration of the 1950s folklore image."}],c:5,v:1,w:"From a 1956 book by Gray Barker",
   claim:"Men in dark suits visit UFO witnesses to threaten them into silence.",
   ev:["The legend began with UFO researcher Albert Bender's account, popularised by writer Gray Barker, who was later known for hoaxes.","Later stories copied the same details, which then shaped the films."],
   test:"Trace any Men in Black story back to its first written source."}
 ];
 
 /* controls, legend, grid */
+/* Original illustrations (inline SVG) for theories with no real photo */
+const ART=(()=>{
+const st=(n,seed)=>{let s=seed,o='';for(let i=0;i<n;i++){s=s*16807%2147483647;const x=s%400;s=s*16807%2147483647;const y=s%160;o+=`<circle cx="${x}" cy="${y}" r="${(s%3)/3+.4}" fill="#fff" opacity=".55"/>`}return o};
+const W=(bg,inner,seed=3)=>`<svg viewBox="0 0 400 225" role="img" xmlns="http://www.w3.org/2000/svg" font-family="Instrument Sans,system-ui,sans-serif"><rect width="400" height="225" fill="${bg}"/>${seed?st(45,seed):''}${inner}</svg>`;
+const T=(x,y,t,a='middle',c='#d8d6ea',s=11)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${s}" fill="${c}">${t}</text>`;
+const glow=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r*2.2}" fill="${c}" opacity=".12"/><circle cx="${x}" cy="${y}" r="${r*1.5}" fill="${c}" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+return{
+hollow:W('#0b0b1a',`<g transform="translate(110,105)"><circle r="76" fill="#5a4128"/><circle r="64" fill="#0b0b1a"/>${glow(0,0,11,'#ffcf6b')}<rect x="-11" y="-80" width="22" height="20" fill="#0b0b1a"/><rect x="-11" y="60" width="22" height="20" fill="#0b0b1a"/></g>
+<g transform="translate(290,105)"><circle r="76" fill="#7a5530"/><circle r="66" fill="#c0612b"/><circle r="48" fill="#e8892f"/><circle r="27" fill="#f2c14e"/><circle r="14" fill="#fff1b8"/></g>
+${T(110,206,'The claim: hollow')}${T(290,206,'Measured: layered core')}`,5),
+geo:W('#0b0b1a',`<g transform="translate(105,100)" fill="none" stroke="#4a4a66" stroke-dasharray="4 4"><circle r="72"/><circle r="38"/></g>
+<g transform="translate(105,100)">${glow(0,0,8,'#4a90e2')}${glow(72,0,9,'#ffcf6b')}<circle cx="-27" cy="27" r="4" fill="#cfcfcf"/></g>
+<g transform="translate(295,100)" fill="none" stroke="#4a4a66" stroke-dasharray="4 4"><circle r="26"/><circle r="46"/><circle r="72"/></g>
+<g transform="translate(295,100)">${glow(0,0,11,'#ffcf6b')}<circle cx="18" cy="-18" r="3.5" fill="#d9a066"/><circle cx="-46" r="6" fill="#4a90e2"/><circle cx="51" cy="51" r="5" fill="#d1553b"/></g>
+${T(105,206,'The claim: Earth-centred')}${T(295,206,'Measured: Sun-centred')}`,7),
+knight:W('#05060f',`<path d="M-20 225 Q200 120 420 225Z" fill="#1d4f8a"/><path d="M-20 225 Q200 120 420 225" fill="none" stroke="#7fc3ff" stroke-width="3" opacity=".6"/>
+<path d="M170 55 l46 -10 l30 20 l-12 26 l-40 7 l-26 -18z" fill="#1c1c22" stroke="#9a9aa8" stroke-width="1.5"/><path d="M190 60 l24 -4 l14 10 M188 78 l30 -3" stroke="#e0c26b" stroke-width="2" fill="none"/>
+${T(200,120,'A lost thermal blanket, drifting in orbit after a 1998 spacewalk')}`,9),
+nibiru:W('#0a0712',`${glow(300,120,14,'#4a90e2')}<path d="M300 106 a14 14 0 0 1 0 28" fill="#2f6b3a" opacity=".6"/>
+<circle cx="95" cy="105" r="62" fill="#7a1f2a"/><circle cx="80" cy="90" r="62" fill="#a33a3a" opacity=".5"/>
+<path d="M165 110 L270 118" stroke="#ff4f8b" stroke-width="2" stroke-dasharray="6 5"/><path d="M262 112 l12 6 l-12 6" fill="none" stroke="#ff4f8b" stroke-width="2"/>
+${T(220,195,'Predicted for 2003, 2012, 2017 and more. It never came.','middle','#ffb6c9')}`,11),
+nine:W('#06070f',`${glow(55,112,9,'#ffcf6b')}<ellipse cx="55" cy="112" rx="40" ry="34" fill="none" stroke="#4a90e2" stroke-width="1.5"/>
+<ellipse cx="225" cy="112" rx="180" ry="58" fill="none" stroke="#2fd6c3" stroke-width="1.5" stroke-dasharray="6 5" transform="rotate(-8 225 112)"/>
+<circle cx="392" cy="88" r="7" fill="#2fd6c3" opacity=".8"/>${T(370,70,'?','middle','#2fd6c3',16)}
+${T(60,170,'Neptune\'s orbit','middle','#9cc4ff')}${T(240,200,'A possible distant planet. Testable, and still unconfirmed.')}`,13),
+atlas:W('#05060d',`${glow(40,40,14,'#ffcf6b')}<path d="M10 120 Q220 170 400 80" fill="none" stroke="#4a4a66" stroke-dasharray="5 5"/>
+<path d="M238 140 L400 175 L400 205 Z" fill="#7fd8ff" opacity=".18"/><path d="M238 140 L400 186 L400 194 Z" fill="#bfefff" opacity=".35"/>${glow(238,140,6,'#d9fbff')}
+${T(250,60,'A comet from another star, 2025')}`,15),
+pyramid:W('#f0b867',`<rect y="150" width="400" height="75" fill="#d79b4e"/>${glow(330,45,16,'#fff4cf')}
+<path d="M40 150 L120 60 L200 150Z" fill="#c78a45"/><path d="M120 60 L200 150 L150 150Z" fill="#a8743a"/>
+<path d="M170 150 L235 80 L300 150Z" fill="#cf9550"/><path d="M235 80 L300 150 L262 150Z" fill="#ae7a3e"/>
+<path d="M290 150 L330 108 L370 150Z" fill="#c78a45"/><path d="M310 150 L60 205" stroke="#8a5a2a" stroke-width="3"/>
+${[0,1,2,3,4].map(i=>`<circle cx="${120+i*18}" cy="${188-i*4}" r="3" fill="#5a3a1a"/>`).join('')}<rect x="98" y="186" width="16" height="9" fill="#8a5a2a"/>
+${T(200,218,'Quarries, ramps, tools and workers\' towns survive at Giza','middle','#4a2c0e')}`,0),
+roswell:W('#2b2d4a',`<rect y="170" width="400" height="55" fill="#8a6a45"/>
+${[0,1,2].map(i=>`<ellipse cx="${200+i*14-14}" cy="${30+i*8}" rx="12" ry="15" fill="#e8e3d4"/>`).join('')}<path d="M200 50 L200 170" stroke="#ccc" stroke-width="1"/>
+${[0,1,2].map(i=>`<path d="M200 ${80+i*32} l14 10 l-14 10 l-14 -10z" fill="#c7cbd6" stroke="#fff" stroke-width=".8"/>`).join('')}
+${T(200,200,'Project Mogul: balloons trailing foil radar reflectors, 1947','middle','#fff3d6')}`,17),
+electric:W('#08060f',`<g transform="translate(110,110)"><circle r="70" fill="#ff8a3d"/><circle r="52" fill="#ffb347"/><circle r="26" fill="#fff1b8"/></g>${T(110,114,'fusion core','middle','#7a3a00')}
+${[0,1,2].map(i=>`<path d="M185 ${92+i*12} L300 ${92+i*12}" stroke="#2fd6c3" stroke-dasharray="3 6" stroke-width="2"/>`).join('')}
+<rect x="305" y="80" width="70" height="56" rx="8" fill="#1b3a4a" stroke="#2fd6c3"/>${T(340,112,'detector','middle','#bff')}
+${T(200,205,'Neutrinos from the Sun\'s core arrive at the rate fusion predicts')}`,19),
+sim:W('#020a06',`${[...Array(9)].map((_,i)=>`<path d="M${i*50} 225 L200 110" stroke="#1f8a4c" stroke-width="1"/>`).join('')}${[0,1,2,3,4].map(i=>`<path d="M0 ${130+i*i*5+i*10} H400" stroke="#1f8a4c" stroke-width="1"/>`).join('')}
+${[0,1,2,3,4,5].map(i=>T(20+i*64,30+((i*37)%60),'01101','start','#3ddc84',12)).join('')}<rect x="175" y="60" width="50" height="50" fill="none" stroke="#3ddc84" stroke-width="1.5"/><path d="M175 60 l14 -12 h50 l-14 12 M239 48 v50 l-14 12" fill="none" stroke="#3ddc84" stroke-width="1.5"/>`,0),
+anyone:W('#060814',`<path d="M0 225 L0 185 Q200 165 400 185 L400 225Z" fill="#11131f"/>
+<g transform="translate(90,170)"><path d="M-40 -60 Q0 -10 40 -60" fill="none" stroke="#c8cbe0" stroke-width="5"/><path d="M0 -38 L0 15 M-15 15 h30" stroke="#c8cbe0" stroke-width="4"/><path d="M0 -38 L20 -85" stroke="#c8cbe0" stroke-width="2"/></g>
+<path d="M115 80 Q220 40 300 70" fill="none" stroke="#2fd6c3" stroke-dasharray="4 6" stroke-width="2"/>${glow(320,70,16,'#4a7bd8')}<circle cx="320" cy="70" r="16" fill="none" stroke="#9be15d" stroke-width="2" opacity=".6"/>
+${T(200,212,'Listening, and reading planet atmospheres. No answer yet.')}`,21),
+anunnaki:W('#6b5236',`<rect x="20" y="15" width="360" height="195" rx="6" fill="#8a6c48" stroke="#5a4428" stroke-width="3"/>
+<g fill="#a9875c" stroke="#5a4428" stroke-width="2"><path d="M200 70 L100 60 L110 75 L95 85 L112 95 L100 108 L185 110Z"/><path d="M200 70 L300 60 L290 75 L305 85 L288 95 L300 108 L215 110Z"/>
+<rect x="180" y="62" width="40" height="110" rx="6"/><circle cx="200" cy="48" r="16"/><path d="M186 40 L200 14 L214 40Z"/><path d="M190 58 Q200 82 210 58" fill="#7a5c38"/><rect x="186" y="172" width="10" height="26"/><rect x="204" y="172" width="10" height="26"/></g>
+${[0,1,2,3].map(i=>`<path d="M100 ${70+i*10} h80 M220 ${70+i*10} h80" stroke="#5a4428" stroke-width="1"/>`).join('')}
+${T(200,206,'Styled after Mesopotamian reliefs','middle','#2e2010',11)}`,0),
+reptile:W('#0c0f0c',`<path d="M110 225 L135 150 Q200 128 265 150 L290 225Z" fill="#15161c"/><path d="M190 150 L200 225 L210 150Z" fill="#e8e8e8"/><path d="M196 152 L200 200 L204 152Z" fill="#7a1f2a"/>
+<ellipse cx="200" cy="95" rx="42" ry="52" fill="#4f7a3a"/><path d="M168 120 Q200 160 232 120" fill="#3f6a2f"/>
+${[...Array(14)].map((_,i)=>`<circle cx="${170+(i*23)%60}" cy="${60+(i*17)%70}" r="2.5" fill="#3a5a2a"/>`).join('')}
+<ellipse cx="183" cy="88" rx="10" ry="7" fill="#ffd23f"/><ellipse cx="183" cy="88" rx="2" ry="7" fill="#111"/><ellipse cx="217" cy="88" rx="10" ry="7" fill="#ffd23f"/><ellipse cx="217" cy="88" rx="2" ry="7" fill="#111"/>`,0),
+grey:W('#0a0b12',`<path d="M120 225 Q130 170 200 165 Q270 170 280 225Z" fill="#6e7480"/><rect x="190" y="140" width="20" height="30" fill="#8a909c"/>
+<path d="M200 25 C140 25 120 80 140 120 C155 150 185 165 200 168 C215 165 245 150 260 120 C280 80 260 25 200 25Z" fill="#9aa1ad"/>
+<path d="M150 92 C160 72 185 78 190 100 C185 112 160 112 150 92Z" fill="#050507"/><path d="M250 92 C240 72 215 78 210 100 C215 112 240 112 250 92Z" fill="#050507"/>
+<ellipse cx="168" cy="88" rx="5" ry="3" fill="#fff" opacity=".35"/><ellipse cx="232" cy="88" rx="5" ry="3" fill="#fff" opacity=".35"/><path d="M194 135 h12" stroke="#6e7480" stroke-width="2"/>`,23),
+abduct:W('#0d0f1f',`<rect x="250" y="25" width="90" height="80" fill="#1a2040" stroke="#3a4170" stroke-width="4"/>${glow(295,55,10,'#e8ecff')}<path d="M295 25 v80 M250 65 h90" stroke="#3a4170" stroke-width="3"/>
+<rect x="30" y="20" width="70" height="150" fill="#05060c" stroke="#2a2f50" stroke-width="3"/>${[0,1].map(i=>`<ellipse cx="${55+i*22}" cy="70" rx="10" ry="13" fill="#262a40"/><path d="M${45+i*22} 165 L${55+i*22} 84 L${65+i*22} 165Z" fill="#262a40"/>`).join('')}
+<rect x="120" y="140" width="250" height="40" rx="6" fill="#2a2f50"/><path d="M140 140 Q250 110 360 140Z" fill="#3a4170"/><circle cx="345" cy="130" r="12" fill="#c9a98a"/>
+${T(200,207,'Sleep paralysis often brings a sense of presences in the room','middle','#c8cbe0')}`,0),
+nordic:W('#070a16',`<ellipse cx="290" cy="80" rx="85" ry="20" fill="#9aa3b5"/><ellipse cx="290" cy="70" rx="38" ry="22" fill="#c9d2e3"/><ellipse cx="290" cy="90" rx="70" ry="6" fill="#ffe9a8" opacity=".5"/>
+<g transform="translate(130,0)"><path d="M-28 225 L-22 110 Q0 98 22 110 L28 225Z" fill="#d8dce8"/><rect x="-6" y="88" width="12" height="16" fill="#e9c8a8"/><ellipse cx="0" cy="70" rx="17" ry="21" fill="#e9c8a8"/><path d="M-18 70 Q-20 40 0 44 Q20 40 18 70 L22 100 L14 76 L-14 76 L-22 100Z" fill="#f2d675"/><path d="M-22 150 h44" stroke="#9aa3b5" stroke-width="3"/></g>`,25),
+sirius:W('#04050c',`${glow(170,105,30,'#cfe3ff')}<path d="M170 35 L170 175 M100 105 L240 105" stroke="#e8f2ff" stroke-width="1.5" opacity=".7"/>
+<ellipse cx="200" cy="105" rx="150" ry="45" fill="none" stroke="#4a4a66" stroke-dasharray="4 5" transform="rotate(-12 200 105)"/><circle cx="345" cy="72" r="4" fill="#fff"/>
+${T(345,60,'Sirius B','middle','#fff')}${T(170,200,'Sirius A, a young hot star, with its white dwarf companion')}`,27),
+arct:W('#0a0714',`${glow(320,85,48,'#ff8a3d')}<g transform="translate(120,0)" opacity=".85"><ellipse cx="0" cy="70" rx="20" ry="25" fill="#6fd3ff"/><path d="M-30 225 L-22 105 Q0 92 22 105 L30 225Z" fill="#6fd3ff"/><ellipse cx="0" cy="140" rx="70" ry="110" fill="#6fd3ff" opacity=".08"/></g>
+${T(320,170,'Arcturus: an old red giant','middle','#ffcf9c')}${T(200,215,'Channeled beings: described, never observed','middle','#bdeeff')}`,29),
+tallman:W('#0b0c10',`<rect y="190" width="400" height="35" fill="#1a1c22"/><g transform="translate(120,0)"><ellipse cx="0" cy="45" rx="15" ry="20" fill="#eef0f5"/><path d="M-16 190 L-14 70 Q0 62 14 70 L16 190Z" fill="#eef0f5"/><path d="M-14 75 L-30 150 M14 75 L30 150" stroke="#eef0f5" stroke-width="6"/><ellipse cx="-6" cy="42" rx="4" ry="6" fill="#222"/><ellipse cx="6" cy="42" rx="4" ry="6" fill="#222"/></g>
+<g transform="translate(285,0)" fill="#6fae4a"><path d="M-18 60 L18 60 L0 92Z"/><ellipse cx="-11" cy="66" rx="6" ry="8" fill="#1d3a12"/><ellipse cx="11" cy="66" rx="6" ry="8" fill="#1d3a12"/><path d="M-8 92 L-12 190 L12 190 L8 92Z"/><path d="M-8 100 L-45 125 L-30 85 M8 100 L45 125 L30 85" fill="none" stroke="#6fae4a" stroke-width="5"/></g>`,31),
+vrillon:W('#1a1410',`<rect x="80" y="30" width="240" height="160" rx="16" fill="#6b4a2a"/><rect x="100" y="45" width="165" height="125" rx="20" fill="#0d1a12"/>
+${[...Array(60)].map((_,i)=>`<rect x="${105+(i*37)%155}" y="${52+(i*53)%110}" width="6" height="2" fill="#9fd" opacity=".35"/>`).join('')}
+<path d="M110 108 ${[...Array(15)].map((_,i)=>`L${118+i*10} ${108+((i%2)?-1:1)*(6+(i*7)%22)}`).join(' ')}" fill="none" stroke="#ffcf6b" stroke-width="2"/>
+<circle cx="292" cy="80" r="10" fill="#3a2a1a"/><circle cx="292" cy="115" r="10" fill="#3a2a1a"/><path d="M160 30 L130 0 M240 30 L270 0" stroke="#999" stroke-width="2"/>
+${T(200,213,'5:10 pm, 26 November 1977: the sound was hijacked, the picture was not','middle','#f0e0c8')}`,0),
+star:W('#060818',`<path d="M0 225 L0 175 Q90 150 170 172 Q260 140 400 170 L400 225Z" fill="#141a2e"/><ellipse cx="300" cy="120" rx="50" ry="10" fill="#b8c2e0" opacity=".2"/>
+${glow(200,60,6,'#fff6d8')}<path d="M200 10 L200 150 M150 60 L250 60" stroke="#fff6d8" stroke-width="1.5" opacity=".8"/>
+${T(200,205,'Explained as a planetary conjunction, a comet, or a symbol','middle','#c8cbe0',11)}`,33),
+mib:W('#101014',`<rect y="175" width="400" height="50" fill="#1e1f26"/><path d="M250 175 L262 140 L300 128 L360 128 L385 150 L395 175Z" fill="#050506"/><circle cx="280" cy="178" r="12" fill="#2a2a30"/><circle cx="365" cy="178" r="12" fill="#2a2a30"/>
+${[0,1].map(i=>{const x=95+i*70;return`<g><path d="M${x-26} 200 L${x-22} 95 Q${x} 85 ${x+22} 95 L${x+26} 200Z" fill="#050506"/><path d="M${x-4} 95 L${x} 130 L${x+4} 95Z" fill="#eee"/><ellipse cx="${x}" cy="70" rx="15" ry="18" fill="#c9a98a"/><rect x="${x-24}" y="50" width="48" height="5" fill="#050506"/><rect x="${x-14}" y="34" width="28" height="18" fill="#050506"/><rect x="${x-12}" y="66" width="24" height="7" rx="2" fill="#050506"/></g>`}).join('')}`,35)
+};})();
+
+function thumb(t){if(!t.m)return'';const im=t.m.find(x=>x.t==='img');if(im)return`<img class="th" loading="lazy" src="${im.s}" alt="" onerror="this.remove()">`;const sv=t.m.find(x=>x.t==='svg');return sv?`<div class="th">${ART[sv.k]||''}</div>`:''}
 const ctl=document.getElementById('ctl'),shown=CATS.map(()=>true);
 ctl.innerHTML=CATS.map((c,i)=>`<button data-c="${i}" aria-pressed="true"><i style="background:${c.c}"></i>${c.n}</button>`).join('')+
  `<label><input type="checkbox" id="spin" checked> Slow orbit</label>`;
 document.getElementById('legend').innerHTML=V.map(v=>`<div><b style="color:${v.c}">${v.n}</b>${v.d}</div>`).join('');
 const grid=document.getElementById('grid');
-grid.innerHTML=T.map((t,i)=>`<button class="t" data-i="${i}">${t.m&&t.m.find(x=>x.t==='img')?`<img class="th" loading="lazy" src="${t.m.find(x=>x.t==='img').s}" alt="" onerror="this.remove()">`:''}<span class="cat" style="color:${CATS[t.c].c}">${CATS[t.c].n}</span> <span class="pill" style="color:${V[t.v].c};margin-left:6px">${V[t.v].n}</span><h3>${t.n}</h3><p>${t.claim}</p></button>`).join('');
+grid.innerHTML=T.map((t,i)=>`<button class="t" data-i="${i}">${thumb(t)}<span class="cat" style="color:${CATS[t.c].c}">${CATS[t.c].n}</span> <span class="pill" style="color:${V[t.v].c};margin-left:6px">${V[t.v].n}</span><h3>${t.n}</h3><p>${t.claim}</p></button>`).join('');
 
 const card=document.getElementById('card'),stage=document.getElementById('stage');
-function media(t){if(!t.m)return'';return'<div class="media">'+t.m.map(x=>x.t==='vid'
+function media(t){if(!t.m)return'';return'<div class="media">'+t.m.map(x=>x.t==='svg'?`<figure class="ill">${ART[x.k]||''}<figcaption>${x.c}</figcaption></figure>`:x.t==='vid'
  ?`<figure><video controls preload="none" playsinline poster="${x.p}" src="${x.s}"></video><figcaption>${x.c}</figcaption></figure>`
  :`<figure><a href="${x.s}" target="_blank" rel="noopener"><img loading="lazy" src="${x.s}" alt="${x.c.split('. Credit')[0]}" onerror="this.closest('figure').remove()"></a><figcaption>${x.c}</figcaption></figure>`).join('')+'</div>'}
 function show(i){const t=T[i],c=CATS[t.c],v=V[t.v];
