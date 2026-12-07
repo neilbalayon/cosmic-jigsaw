@@ -233,6 +233,13 @@ const T=[
   claim:"Aliens built the pyramids and other ancient monuments.",
   ev:["Archaeologists have excavated the workers' town and tombs beside the Giza pyramids.","Quarries, tool marks, ramps and sledge tracks survive.","Papyri from an official named Merer log the shipping of limestone blocks for the Great Pyramid."],
   test:"Ask what the theory explains that ordinary human records do not. Usually the answer is nothing."},
+ {n:"Ancient gods as extraterrestrials",c:3,v:2,w:"Popularised from 1968 onward",
+  m:[{"t":"svg","k":"gods","c":"Illustration: sacred symbols from ancient art, and how ancient astronaut writers reread them as spacecraft. Not a reproduction of any specific artwork."}],
+  src:[{"t": "Wikipedia: Chariots of the Gods?", "u": "https://en.wikipedia.org/wiki/Chariots_of_the_Gods%3F"}, {"t": "Wikipedia: Vaimanika Shastra", "u": "https://en.wikipedia.org/wiki/Vaimanika_Shastra"}, {"t": "Wikipedia: K'inich Janaab' Pakal", "u": "https://en.wikipedia.org/wiki/K%27inich_Janaab%27_Pakal"}, {"t": "Wikipedia: Nazca lines", "u": "https://en.wikipedia.org/wiki/Nazca_lines"}],
+  claim:"The gods of ancient religions were really alien visitors, and sacred texts and carvings record their spacecraft and technology.",
+  ev:["The famous 'astronaut' carved on the tomb lid of the Maya king Pakal (died 683) is read by Maya scholars as the king at the base of the world tree, and its glyphs name him.","Ezekiel's 'wheels within wheels' was recast as a spaceship in a 1974 book; scholars read it as a prophetic vision of God's throne in the imagery of its time.","The Vaimanika Shastra, often cited for ancient Indian flying machines, was studied by the Indian Institute of Science in 1974, which found it was written in the early 20th century and that its craft could not fly.","The Nazca lines are shallow designs made by moving surface stones. In 1982 a team reproduced a large Nazca figure using only stakes and string."],
+  test:"Before accepting an 'alien' reading of an ancient image or text, look up what specialists who read that language and culture say it means.",
+  note:"Historians and archaeologists have criticised the idea for crediting the achievements of ancient, often non-European, peoples to outsiders instead of to the people themselves."},
  {n:"Roswell and reverse-engineered UFOs",src:[{"t": "Wikipedia: Roswell incident", "u": "https://en.wikipedia.org/wiki/Roswell_incident"}, {"t": "Wikipedia: Project Mogul", "u": "https://en.wikipedia.org/wiki/Project_Mogul"}, {"t": "NPR: Pentagon finds no evidence of alien technology (AARO, 2024)", "u": "https://www.npr.org/2024/03/08/1237100622/pentagon-ufo-report-no-evidence-alien-technology"}, {"t": "The Debrief: AARO historical report", "u": "https://thedebrief.org/uap/pentagon-uap-report-says-no-evidence-u-s-has-collected-exotic-technology-kept-programs-hidden-from-congress"}],m:[{"t": "svg", "k": "roswell", "c": "Illustration of a Project Mogul balloon train, the source of the 1947 debris."}],c:3,v:3,w:"1947 to today",
   claim:"Governments recovered crashed alien craft and bodies and secretly reverse-engineer them.",
   ev:["The 1947 Roswell debris traces to Project Mogul, a once-secret balloon program to detect Soviet nuclear tests.","The Pentagon's AARO reviewed government records from 1945 to 2023 and reported in 2024 that it found no verifiable evidence of recovered alien technology.","Some sightings stay unexplained, but unidentified means unidentified, not alien."],
@@ -410,6 +417,12 @@ ${glow(70,60,6,'#ffe6a8')}${glow(150,95,5,'#ff9c6b')}${glow(250,50,7,'#d8f0ff')}
 ${[0,1,2,3,4,5].map(i=>`<circle cx="${200+i*14}" cy="${150-i*6}" r="1.8" fill="#fff"/>`).join('')}
 ${T(70,40,'balloon','middle','#ffe6a8',10)}${T(150,78,'lantern','middle','#ffb89c',10)}${T(250,30,'Venus','middle','#d8f0ff',10)}${T(330,92,'drone','middle','#ffd27a',10)}${T(300,160,'Starlink train','middle','#fff',10)}
 ${T(200,212,'Common sources of reported orbs','middle','#c8cbe0')}`,37),
+gods:W('#2a2117',`<rect x="18" y="16" width="200" height="190" rx="6" fill="#8a6c48" stroke="#5a4428" stroke-width="3"/>
+<g fill="#a9875c" stroke="#5a4428" stroke-width="2"><circle cx="118" cy="70" r="16"/><path d="M102 70 L40 58 L50 70 L38 80 L102 78Z"/><path d="M134 70 L196 58 L186 70 L198 80 L134 78Z"/>
+<circle cx="118" cy="148" r="34" fill="none"/><circle cx="118" cy="148" r="20" fill="none"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return`<path d="M${118+Math.cos(a)*20} ${148+Math.sin(a)*20} L${118+Math.cos(a)*34} ${148+Math.sin(a)*34}"/>`}).join('')}</g>
+<path d="M232 110 h36" stroke="#e0c26b" stroke-width="2" stroke-dasharray="5 4"/><path d="M262 104 l8 6 l-8 6" fill="none" stroke="#e0c26b" stroke-width="2"/>
+<g fill="none" stroke="#bcd4ff" stroke-width="2" stroke-dasharray="6 4"><ellipse cx="330" cy="112" rx="52" ry="14"/><path d="M300 106 Q330 70 360 106"/></g>
+${T(118,222,'Ancient sacred symbols','middle','#f0e0c8')}${T(330,160,'The modern alien reading','middle','#bcd4ff')}`,0),
 mib:W('#101014',`<rect y="175" width="400" height="50" fill="#1e1f26"/><path d="M250 175 L262 140 L300 128 L360 128 L385 150 L395 175Z" fill="#050506"/><circle cx="280" cy="178" r="12" fill="#2a2a30"/><circle cx="365" cy="178" r="12" fill="#2a2a30"/>
 ${[0,1].map(i=>{const x=95+i*70;return`<g><path d="M${x-26} 200 L${x-22} 95 Q${x} 85 ${x+22} 95 L${x+26} 200Z" fill="#050506"/><path d="M${x-4} 95 L${x} 130 L${x+4} 95Z" fill="#eee"/><ellipse cx="${x}" cy="70" rx="15" ry="18" fill="#c9a98a"/><rect x="${x-24}" y="50" width="48" height="5" fill="#050506"/><rect x="${x-14}" y="34" width="28" height="18" fill="#050506"/><rect x="${x-12}" y="66" width="24" height="7" rx="2" fill="#050506"/></g>`}).join('')}`,35)
 };})();
@@ -417,6 +430,11 @@ ${[0,1].map(i=>{const x=95+i*70;return`<g><path d="M${x-26} 200 L${x-22} 95 Q${x
 /* investigation layer: relationships, people, checkers, trails */
 const LT={feeds:{n:'Built on',c:'#ffb36b'},lore:{n:'Shared lore',c:'#a98bff'},confused:{n:'Often confused',c:'#ff4f8b'},same:{n:'Same explanation',c:'#2fd6c3'},real:{n:'Real-science counterpart',c:'#9be15d'}};
 const LINKS=[
+["Ancient gods as extraterrestrials","Ancient astronauts","feeds","Same method, applied to gods instead of monuments: an ancient puzzle is answered with 'aliens'."],
+["Ancient gods as extraterrestrials","Anunnaki","lore","Sitchin's Anunnaki are the best-known case of gods recast as visitors from space."],
+["Ancient gods as extraterrestrials","Jesus and the spacecraft","lore","The same rereading of sacred texts, applied to Christian scripture."],
+["Ancient gods as extraterrestrials","Sirians and the Dogon","lore","Dogon religious knowledge is reinterpreted as instruction from alien visitors."],
+["Ancient gods as extraterrestrials","Reptilians","lore","Reptilian promoters point to serpent gods in ancient myths as evidence."],
 ["Flat Earth","Space is fake","feeds","A flat Earth only works if every photo from space is fake, so the two claims travel together."],
 ["Flat Earth","Moon landing hoax","feeds","Flat Earth groups adopted the Moon hoax, since views of a round Earth from the Moon would disprove them."],
 ["Flat Earth","Geocentrism","lore","Both insist Earth does not move, and many flat Earth arguments reuse old geocentric ones."],
@@ -457,16 +475,17 @@ const NODES=[
 {k:'fig',n:'John Cleves Symmes Jr.',w:'1818',d:'Proposed that Earth is hollow, with openings at the poles.',to:['Hollow Earth']},
 {k:'fig',n:'Bill Kaysing',w:'1976',d:'His self-published book launched the claim that the Moon landings were faked.',to:['Moon landing hoax','Space is fake']},
 {k:'fig',n:'Richard C. Hoagland',w:'1980s onward',d:'Promoted the Face on Mars as artificial and claimed ruins on the Moon.',to:['Face on Mars','Hollow or artificial Moon','Ancient astronauts']},
-{k:'fig',n:'Erich von Däniken',w:'1968',d:'"Chariots of the Gods?" popularised the idea that aliens visited ancient peoples, including readings of the Bible.',to:['Ancient astronauts','Jesus and the spacecraft']},
-{k:'fig',n:'Zecharia Sitchin',w:'1976',d:'"The 12th Planet" recast the Sumerian Anunnaki as visitors from a planet he called Nibiru.',to:['Anunnaki','Nibiru doomsday','Ancient astronauts']},
+{k:'fig',n:'Erich von Däniken',w:'1968',d:'"Chariots of the Gods?" popularised the idea that aliens visited ancient peoples, including readings of the Bible.',to:['Ancient astronauts','Jesus and the spacecraft','Ancient gods as extraterrestrials']},
+{k:'fig',n:'Zecharia Sitchin',w:'1976',d:'"The 12th Planet" recast the Sumerian Anunnaki as visitors from a planet he called Nibiru.',to:['Anunnaki','Nibiru doomsday','Ancient astronauts','Ancient gods as extraterrestrials']},
 {k:'fig',n:'Nancy Lieder',w:'1995',d:'Said beings from Zeta Reticuli warned her of a planet on a collision course, starting the Nibiru doomsday claim.',to:['Nibiru doomsday','Greys from Zeta Reticuli']},
 {k:'fig',n:'David Icke',w:'1990s onward',d:'Claims reptilian beings secretly rule humanity, and links them to the Anunnaki.',to:['Reptilians','Anunnaki']},
 {k:'fig',n:'Betty and Barney Hill',w:'1961',d:'Their account, recovered under hypnosis, became the template for Grey abductions.',to:['Greys from Zeta Reticuli','Alien abductions and hybrids']},
+{k:'fig',n:'Josef Blumrich',w:'1974',d:'An engineer whose book "The Spaceships of Ezekiel" recast the prophet\'s vision as a spacecraft.',to:['Ancient gods as extraterrestrials']},
 {k:'fig',n:'George Adamski',w:'1952',d:'Contactee who said he met a man from Venus in the California desert.',to:['Nordics']},
 {k:'fig',n:'George Van Tassel',w:'1952',d:'Claimed the first channeled messages from "Ashtar", the start of the Ashtar Command lore.',to:['Vrillon broadcast, 1977','Jesus and the spacecraft','Arcturians and Lyrans']},
 {k:'fig',n:'Billy Meier',w:'1970s onward',d:'Claimed contact with Pleiadians; his famous spaceship photos were shown to be models.',to:['Pleiadians','Nordics']},
 {k:'fig',n:'Robert Temple',w:'1976',d:'"The Sirius Mystery" claimed the Dogon learned about Sirius B from aliens.',to:['Sirians and the Dogon','Ancient astronauts']},
-{k:'fig',n:'Raël (Claude Vorilhon)',w:'1974',d:'Founded the Raelian movement: aliens called the Elohim created humans and sent prophets, Jesus among them.',to:['Jesus and the spacecraft','Ancient astronauts']},
+{k:'fig',n:'Raël (Claude Vorilhon)',w:'1974',d:'Founded the Raelian movement: aliens called the Elohim created humans and sent prophets, Jesus among them.',to:['Jesus and the spacecraft','Ancient astronauts','Ancient gods as extraterrestrials']},
 {k:'fig',n:'Albert Bender and Gray Barker',w:'1950s',d:'Bender described visits from three men in black; Barker\'s 1956 book spread the story.',to:['Men in Black']},
 {k:'fig',n:'Avi Loeb',w:'2017 and 2025',d:'Harvard astronomer who suggested interstellar visitors could be technology. He called a natural origin for 3I/ATLAS the most likely.',to:['3I/ATLAS is an alien probe']},
 {k:'fig',n:'Nick Bostrom',w:'2003',d:'Philosopher whose simulation argument started the modern debate.',to:['Simulation hypothesis']},
@@ -476,6 +495,8 @@ const NODES=[
 {k:'chk',n:'Seismology networks',w:'1900s to today',d:'Earthquake waves passing through the planet map its layered interior.',to:['Hollow Earth']},
 {k:'chk',n:'ESA Gaia',w:'2013 to 2025',d:'Measured stellar parallax for over a billion stars.',to:['Geocentrism']},
 {k:'chk',n:'Archaeology at Giza',w:'1990s to today',d:'Excavated workers\' towns, quarries and the Merer papyri.',to:['Ancient astronauts']},
+{k:'chk',n:'Historians and archaeologists',w:'Ongoing',d:'Read ancient texts and art in their own languages and settings, from Maya glyphs to Hebrew prophecy.',to:['Ancient gods as extraterrestrials','Jesus and the spacecraft','Ancient astronauts']},
+{k:'chk',n:'Indian Institute of Science',w:'1974',d:'Studied the Vaimanika Shastra and found a 20th-century text describing craft that could not fly.',to:['Ancient gods as extraterrestrials']},
 {k:'chk',n:'Cuneiform specialists',w:'Ongoing',d:'Scholars who read Sumerian texts reject Sitchin\'s translations.',to:['Anunnaki','Nibiru doomsday']},
 {k:'chk',n:'Sleep and memory research',w:'Ongoing',d:'Explains sleep paralysis and how hypnosis can create false memories.',to:['Alien abductions and hybrids','Greys from Zeta Reticuli','Tall Whites and Mantids']},
 {k:'chk',n:'Observatories worldwide',w:'Ongoing',d:'Telescopes that tracked 3I/ATLAS, study Sirius, Arcturus and the Pleiades, and would have seen any Nibiru.',to:['3I/ATLAS is an alien probe','Nibiru doomsday','Pleiadians','Sirians and the Dogon','Arcturians and Lyrans','Planet Nine']},
@@ -484,6 +505,7 @@ const NODES=[
 ];
 const TRAILS=[
 {n:'The Sitchin chain',d:'How one 1976 book about Sumerian myth fed three later theories.',steps:['Zecharia Sitchin','Anunnaki','Reptilians','David Icke','Nibiru doomsday','Nancy Lieder','Greys from Zeta Reticuli','Planet Nine','Cuneiform specialists']},
+{n:'Gods reread as aliens',d:'How sacred texts and ancient art from many cultures were recast as alien contact, and who reads them properly.',steps:['Erich von Däniken','Ancient gods as extraterrestrials','Josef Blumrich','Ancient astronauts','Anunnaki','Zecharia Sitchin','Jesus and the spacecraft','Sirians and the Dogon','Historians and archaeologists','Indian Institute of Science']},
 {n:'The Ashtar thread',d:'A 1952 channeling session, a 1977 TV hoax and a family of "star being" messages.',steps:['George Van Tassel','Vrillon broadcast, 1977','Jesus and the spacecraft','Arcturians and Lyrans','Nordics','Pleiadians','George Adamski','Billy Meier']},
 {n:'The flat Earth stack',d:'Why doubting one fact forces doubt about many others.',steps:['Samuel Rowbotham','Flat Earth','Geocentrism','Moon landing hoax','Bill Kaysing','Space is fake','NASA missions','ESA Gaia']},
 {n:'The cover-up web',d:'Wreckage, agents, secret bases and lights in the sky, and the office that checked them.',steps:['Roswell and reverse-engineered UFOs','Men in Black','Tall Whites and Mantids','Flying orbs in the sky','Black Knight satellite','Pentagon AARO']},
