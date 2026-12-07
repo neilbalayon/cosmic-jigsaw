@@ -44,6 +44,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offse
 .card .try{margin-top:14px;font-size:14px;border-left:2px solid var(--teal);padding-left:10px}
 .card .note{margin-top:10px;font-size:14px;color:var(--dim)}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid currentColor}
+.media{display:grid;gap:12px;margin:14px 0 4px}
+.media figure{margin:0}
+.media img,.media video{display:block;width:100%;max-height:240px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#000}
+.media video{object-fit:contain}
+.media figcaption{font-size:13px;color:var(--dim);margin-top:5px;line-height:1.4}
+.t .th{display:block;width:calc(100% + 32px);margin:-16px -16px 12px;height:130px;object-fit:cover;border-radius:14px 14px 0 0}
+.t{overflow:hidden}
 .hint{position:absolute;left:14px;top:12px;font-size:13px;color:var(--dim)}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:15px}
 @media(max-width:760px){.card{position:static;width:auto;margin:12px 16px 0;max-height:none}.stage{height:60vh}.lbl{font-size:11px}}
@@ -119,6 +126,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offse
 <li><a href="https://newscenter.lbl.gov/2025/03/19/new-desi-results-strengthen-hints-that-dark-energy-may-evolve/">Berkeley Lab: DESI hints dark energy may evolve</a></li>
 <li><a href="https://physicsworld.com/a/cosmic-conflict-continues-new-data-fuel-the-hubble-tension-debate/">Physics World: the Hubble tension debate</a></li>
 </ul>
+<p>Images and video: NASA Image and Video Library (images.nasa.gov). NASA media is generally not copyrighted; some images are co-credited to ESA, CSA and STScI as noted in each caption. Click an image to open it full size.</p>
 <p>The map is a schematic. Ring placement is an editorial judgement based on the published evidence summarised in each card.</p>
 </div></footer>
 
@@ -140,7 +148,7 @@ const V=[
  {n:"Debunked",r:11.4,c:"#ff4f8b",d:"Contradicted by evidence, often evidence you can check yourself."}
 ];
 const T=[
- {n:"Flat Earth",c:0,v:3,w:"Revived online since the 2010s",
+ {n:"Flat Earth",m:[{"t": "img", "s": "https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~medium.jpg", "c": "Earth photographed by the Apollo 17 crew on the way to the Moon, 1972. Credit: NASA"}, {"t": "img", "s": "https://images-assets.nasa.gov/image/MAF_20260827_LunarEclipse_05/MAF_20260827_LunarEclipse_05~large.jpg", "c": "Total lunar eclipse over Louisiana, August 2026. Earth's shadow on the Moon is always curved. Credit: NASA/Michoud"}, {"t": "vid", "s": "https://images-assets.nasa.gov/video/GSFC_20150420_Orbit_m11858_2014/GSFC_20150420_Orbit_m11858_2014~medium.mp4", "p": "https://images-assets.nasa.gov/video/GSFC_20150420_Orbit_m11858_2014/GSFC_20150420_Orbit_m11858_2014~large.jpg", "c": "Earth from Orbit 2014: a year of satellite and space station views of our planet. Credit: NASA Goddard"}],c:0,v:3,w:"Revived online since the 2010s",
   claim:"Earth is a flat disc ringed by an Antarctic ice wall under a solid dome, and every globe photo is faked.",
   ev:["Ships vanish hull first over the horizon, then the mast.","During every lunar eclipse Earth's shadow on the Moon is round, from every angle.","Eratosthenes estimated Earth's size around 240 BC using shadow angles in two Egyptian cities.","Direct southern routes like Santiago to Sydney only make sense on a globe."],
   test:"Watch the next lunar eclipse, or call a friend a few time zones away and compare where the Sun is."},
@@ -153,11 +161,11 @@ const T=[
   ev:["Friedrich Bessel measured stellar parallax in 1838, the tiny shift caused by Earth orbiting the Sun.","The Gaia spacecraft has measured parallaxes for over a billion stars.","A Foucault pendulum slowly turns its swing plane because Earth rotates.","Every interplanetary probe is navigated with Sun-centred orbital mechanics."],
   test:"Many science museums run a Foucault pendulum. Watch it for an hour."},
 
- {n:"Moon landing hoax",c:1,v:3,w:"Since the 1970s",
+ {n:"Moon landing hoax",m:[{"t": "img", "s": "https://images-assets.nasa.gov/image/as11-40-5878/as11-40-5878~medium.jpg", "c": "An Apollo 11 bootprint in the lunar soil, July 1969. Credit: NASA"}, {"t": "img", "s": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000501/GSFC_20171208_Archive_e000501~small.jpg", "c": "NASA's Lunar Reconnaissance Orbiter imaged the crater left by Apollo 16's booster rocket. Credit: NASA/GSFC/Arizona State University"}],c:1,v:3,w:"Since the 1970s",
   claim:"Apollo astronauts never reached the Moon; the landings were staged on Earth.",
   ev:["Mirrors left by Apollo 11, 14 and 15 still return laser pulses fired from observatories today.","Apollo brought back 382 kg of lunar rock and soil, studied by labs worldwide.","NASA's Lunar Reconnaissance Orbiter photographed the landing sites, including descent stages and footpaths.","The Soviet Union tracked the missions and, despite every motive, never called them fake.","About 400,000 people worked on Apollo; no credible insider has ever confessed."],
   test:"Find the LRO images of the Apollo 17 site online and compare them with the mission's surface maps."},
- {n:"Space is fake",c:1,v:3,w:"Grew with flat Earth online",
+ {n:"Space is fake",m:[{"t": "img", "s": "https://images-assets.nasa.gov/image/iss075e0155884/iss075e0155884~large.jpg", "c": "The International Space Station during an orbital sunset. Credit: NASA"}, {"t": "vid", "s": "https://images-assets.nasa.gov/video/GSFC_20150420_Orbit_m11858_2014/GSFC_20150420_Orbit_m11858_2014~medium.mp4", "p": "https://images-assets.nasa.gov/video/GSFC_20150420_Orbit_m11858_2014/GSFC_20150420_Orbit_m11858_2014~large.jpg", "c": "Earth from Orbit 2014: a year of satellite and space station views of our planet. Credit: NASA Goddard"}],c:1,v:3,w:"Grew with flat Earth online",
   claim:"Satellites and the space station do not exist, and space agencies fake all imagery. Some versions add a solid firmament overhead.",
   ev:["The space station and Starlink trains are visible to the naked eye on predicted passes.","Amateur radio operators regularly talk with space station crews.","Your phone's GPS works only because satellites carry clocks corrected for relativity.","Rival nations and private companies all launch rockets and confirm each other's orbits."],
   test:"Use a free satellite tracker app, then go outside at the predicted time and watch the station cross the sky."},
@@ -176,11 +184,11 @@ const T=[
   ev:["A handful of very distant objects have oddly clustered orbits, which an unseen planet could explain.","Others argue the clustering may come from how surveys select what they find.","No planet has been found yet; the Vera Rubin Observatory's sky survey could settle it either way.","Even if real, it is far too distant to pose any danger."],
   test:"This is what a legitimate open question looks like: a testable prediction, published openly, with critics.",
   note:"Included to show the difference from the Nibiru doomsday claim."},
- {n:"Hollow or artificial Moon",c:2,v:3,w:"Since the 1970s",
+ {n:"Hollow or artificial Moon",m:[{"t": "img", "s": "https://images-assets.nasa.gov/image/as17-152-23311/as17-152-23311~medium.jpg", "c": "The full Moon photographed by the Apollo 17 crew on the way home. Credit: NASA"}],c:2,v:3,w:"Since the 1970s",
   claim:"The Moon is a hollow spaceship, proven because it 'rang like a bell' when Apollo hardware hit it.",
   ev:["The long ringing comes from dry, fractured rock, which lets vibrations travel with little damping.","The Moon's measured moment of inertia shows mass concentrated toward its centre, the opposite of hollow.","NASA's GRAIL twin probes mapped its gravity field in fine detail."],
   test:"Compare the Moon's moment of inertia factor (about 0.39) with the 0.67 a thin hollow shell would give."},
- {n:"Face on Mars",c:2,v:3,w:"From a 1976 Viking image",
+ {n:"Face on Mars",m:[{"t": "img", "s": "https://images-assets.nasa.gov/image/PIA01141/PIA01141~orig.jpg", "c": "The 1976 Viking 1 image that started the 'face' claim. Credit: NASA/JPL"}, {"t": "img", "s": "https://images-assets.nasa.gov/image/PIA01440/PIA01440~small.jpg", "c": "The same hill imaged by Mars Global Surveyor in 1998: an eroded mesa. Credit: NASA/JPL/Malin Space Science Systems"}],c:2,v:3,w:"From a 1976 Viking image",
   claim:"A carved face and pyramids on Mars prove a lost civilisation that NASA covers up.",
   ev:["Sharper images from Mars Global Surveyor in 1998 and 2001, and later orbiters, show an eroded mesa.","Humans are wired to see faces in random shapes, an effect called pareidolia."],
   test:"Put the 1976 Viking frame next to the 2001 image of the same hill."},
@@ -199,11 +207,11 @@ const T=[
   ev:["The 1947 Roswell debris traces to Project Mogul, a once-secret balloon program to detect Soviet nuclear tests.","The Pentagon's AARO reviewed government records from 1945 to 2023 and reported in 2024 that it found no verifiable evidence of recovered alien technology.","Some sightings stay unexplained, but unidentified means unidentified, not alien."],
   test:"Look for physical evidence that an independent lab can examine. None has been produced."},
 
- {n:"JWST disproved the Big Bang",c:4,v:2,w:"Spread widely since 2022",
+ {n:"JWST disproved the Big Bang",m:[{"t": "img", "s": "https://images-assets.nasa.gov/image/webb_first_deep_field/webb_first_deep_field~medium.jpg", "c": "Webb's First Deep Field (galaxy cluster SMACS 0723), July 2022. Credit: NASA, ESA, CSA, STScI"}],c:4,v:2,w:"Spread widely since 2022",
   claim:"Webb found galaxies too early and too mature, so the Big Bang is wrong and scientists are hiding it.",
   ev:["Bright early galaxies challenge models of how fast galaxies form, not the Big Bang itself.","The cosmic microwave background, the hydrogen and helium mix, and cosmic expansion all still point to a hot early universe.","Astronomers are publishing and debating these surprises openly."],
   test:"See the companion page: the surprises are real, and nobody is hiding them."},
- {n:"Dark matter is made up",c:4,v:0,w:"Ongoing",
+ {n:"Dark matter is made up",m:[{"t": "img", "s": "https://images-assets.nasa.gov/image/PIA16873/PIA16873~medium.jpg", "c": "Planck's map of the cosmic microwave background, the oldest light in the universe. Credit: ESA and the Planck Collaboration"}],c:4,v:0,w:"Ongoing",
   claim:"Dark matter and dark energy were invented to rescue a failing theory.",
   ev:["Dark matter shows up independently in galaxy rotation, gravitational lensing, the Bullet Cluster and the pattern of the cosmic microwave background.","Dark energy was found from distant supernovae and is confirmed by galaxy maps.","Real debate exists, such as modified gravity and DESI's hint that dark energy is weakening, and it is all published."],
   test:"A cover-up would hide disagreement. Here the disagreement is the headline of major papers.",
@@ -244,7 +252,7 @@ const T=[
   claim:"Tall, blond, human-looking aliens, often said to come from Venus or the Pleiades, visit Earth to warn us about war and destruction.",
   ev:["1950s contactee George Adamski said he met a man from Venus.","Venus's surface is about 465 °C under crushing pressure, measured by Soviet landers from the 1970s on.","The peace-and-warning message mirrors Cold War nuclear fears of the time, not anything alien."],
   test:"Check each origin claim against what probes have found at that planet or star."},
- {n:"Pleiadians",c:5,v:3,w:"From Billy Meier in the 1970s, and New Age channelers",
+ {n:"Pleiadians",m:[{"t": "img", "s": "https://images-assets.nasa.gov/image/PIA09262/PIA09262~medium.jpg", "c": "The Pleiades in infrared from the Spitzer Space Telescope, showing the dust still around these young stars. Credit: NASA/JPL-Caltech"}],c:5,v:3,w:"From Billy Meier in the 1970s, and New Age channelers",
   claim:"Advanced, kind human-like beings from the Pleiades star cluster are in contact with chosen people.",
   ev:["The Pleiades are only about 100 million years old, far too young for complex life to have evolved by Earth's timeline.","Its stars are hot, bright and still surrounded by dust; no Earth-like planets are known there.","Billy Meier's famous spaceship photos were shown to be small models, and other photos copied from TV and magazines."],
   test:"Look up how old the Pleiades are, then compare with how long life took on Earth (billions of years)."},
@@ -282,12 +290,15 @@ ctl.innerHTML=CATS.map((c,i)=>`<button data-c="${i}" aria-pressed="true"><i styl
  `<label><input type="checkbox" id="spin" checked> Slow orbit</label>`;
 document.getElementById('legend').innerHTML=V.map(v=>`<div><b style="color:${v.c}">${v.n}</b>${v.d}</div>`).join('');
 const grid=document.getElementById('grid');
-grid.innerHTML=T.map((t,i)=>`<button class="t" data-i="${i}"><span class="cat" style="color:${CATS[t.c].c}">${CATS[t.c].n}</span> <span class="pill" style="color:${V[t.v].c};margin-left:6px">${V[t.v].n}</span><h3>${t.n}</h3><p>${t.claim}</p></button>`).join('');
+grid.innerHTML=T.map((t,i)=>`<button class="t" data-i="${i}">${t.m&&t.m.find(x=>x.t==='img')?`<img class="th" loading="lazy" src="${t.m.find(x=>x.t==='img').s}" alt="" onerror="this.remove()">`:''}<span class="cat" style="color:${CATS[t.c].c}">${CATS[t.c].n}</span> <span class="pill" style="color:${V[t.v].c};margin-left:6px">${V[t.v].n}</span><h3>${t.n}</h3><p>${t.claim}</p></button>`).join('');
 
 const card=document.getElementById('card'),stage=document.getElementById('stage');
+function media(t){if(!t.m)return'';return'<div class="media">'+t.m.map(x=>x.t==='vid'
+ ?`<figure><video controls preload="none" playsinline poster="${x.p}" src="${x.s}"></video><figcaption>${x.c}</figcaption></figure>`
+ :`<figure><a href="${x.s}" target="_blank" rel="noopener"><img loading="lazy" src="${x.s}" alt="${x.c.split('. Credit')[0]}" onerror="this.closest('figure').remove()"></a><figcaption>${x.c}</figcaption></figure>`).join('')+'</div>'}
 function show(i){const t=T[i],c=CATS[t.c],v=V[t.v];
  card.innerHTML=`<div class="meta"><span style="color:${c.c};font-weight:600">${c.n}</span><span>· ${t.w}</span></div>
- <h3>${t.n}</h3><span class="pill" style="color:${v.c}">${v.n}</span>
+ <h3>${t.n}</h3><span class="pill" style="color:${v.c}">${v.n}</span>${media(t)}
  <h4>The claim</h4><p>${t.claim}</p>
  <h4>What the evidence shows</h4><ul>${t.ev.map(e=>`<li>${e}</li>`).join('')}</ul>
  <div class="try">${t.test}</div>${t.note?`<div class="note">${t.note}</div>`:''}`;card.scrollTop=0}

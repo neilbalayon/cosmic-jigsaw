@@ -48,6 +48,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offse
 .card h3{font-size:22px;margin:4px 0 8px}
 .card p{margin:0;font-size:15px;color:var(--dim)}
 .card .new{margin-top:10px;font-size:14px;color:var(--ink);border-left:2px solid var(--teal);padding-left:10px}
+.card .ph{margin:0 0 10px}.card .ph img{display:block;width:100%;height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#000}.card .ph figcaption{font-size:12px;color:var(--dim);margin-top:4px;line-height:1.35}
 .hint{position:absolute;right:14px;top:12px;font-size:13px;color:var(--dim)}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:15px}
 @media(max-width:600px){.card{position:static;width:auto;margin:12px 16px 0}.stage{height:58vh}.lbl{font-size:11px}}
@@ -134,6 +135,31 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offse
 </div></section>
 
 <style>
+.gal h2{font-size:clamp(24px,3vw,34px);margin-bottom:8px}
+.gal .lead{color:var(--dim);max-width:68ch;margin:0 0 22px}
+.gal .vid{max-width:960px;margin:0 0 26px}
+.gal video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--line);background:#000}
+.gal .pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.gal figure{margin:0}
+.gal .pics img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#000}
+.gal figcaption{font-size:13px;color:var(--dim);margin-top:6px;line-height:1.4}
+</style>
+<section class="band gal"><div class="wrap">
+<h2>The real thing: images and video from NASA</h2>
+<p class="lead">The cone above is a diagram. These are the actual observations behind it, from the oldest light in the universe to our own planet. Click any image for full size.</p>
+<figure class="vid"><video controls preload="none" playsinline poster="https://images-assets.nasa.gov/video/Mission_Overview_MASTER-h264/Mission_Overview_MASTER-h264~large.jpg" src="https://images-assets.nasa.gov/video/Mission_Overview_MASTER-h264/Mission_Overview_MASTER-h264~medium.mp4"></video><figcaption>The James Webb Space Telescope mission overview. Credit: NASA</figcaption></figure>
+<div class="pics">
+<figure><a href="https://images-assets.nasa.gov/image/PIA16873/PIA16873~medium.jpg" target="_blank" rel="noopener"><img loading="lazy" src="https://images-assets.nasa.gov/image/PIA16873/PIA16873~medium.jpg" alt="Planck's map of the cosmic microwave background, the oldest light in the universe" onerror="this.closest('figure').remove()"></a><figcaption>Planck's map of the cosmic microwave background, the oldest light in the universe. Credit: ESA and the Planck Collaboration</figcaption></figure>
+<figure><a href="https://images-assets.nasa.gov/image/webb_first_deep_field/webb_first_deep_field~medium.jpg" target="_blank" rel="noopener"><img loading="lazy" src="https://images-assets.nasa.gov/image/webb_first_deep_field/webb_first_deep_field~medium.jpg" alt="Webb's First Deep Field (galaxy cluster SMACS 0723), July 2022" onerror="this.closest('figure').remove()"></a><figcaption>Webb's First Deep Field (galaxy cluster SMACS 0723), July 2022. Credit: NASA, ESA, CSA, STScI</figcaption></figure>
+<figure><a href="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001651/GSFC_20171208_Archive_e001651~medium.jpg" target="_blank" rel="noopener"><img loading="lazy" src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001651/GSFC_20171208_Archive_e001651~medium.jpg" alt="The Hubble eXtreme Deep Field" onerror="this.closest('figure').remove()"></a><figcaption>The Hubble eXtreme Deep Field. Credit: NASA, ESA</figcaption></figure>
+<figure><a href="https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~medium.jpg" target="_blank" rel="noopener"><img loading="lazy" src="https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~medium.jpg" alt="Earth photographed by the Apollo 17 crew on the way to the Moon, 1972" onerror="this.closest('figure').remove()"></a><figcaption>Earth photographed by the Apollo 17 crew on the way to the Moon, 1972. Credit: NASA</figcaption></figure>
+<figure><a href="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000496/GSFC_20171208_Archive_e000496~small.jpg" target="_blank" rel="noopener"><img loading="lazy" src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000496/GSFC_20171208_Archive_e000496~small.jpg" alt="Earthrise from the Lunar Reconnaissance Orbiter" onerror="this.closest('figure').remove()"></a><figcaption>Earthrise from the Lunar Reconnaissance Orbiter. Credit: NASA/GSFC/Arizona State University</figcaption></figure>
+<figure><a href="https://images-assets.nasa.gov/image/PIA09262/PIA09262~medium.jpg" target="_blank" rel="noopener"><img loading="lazy" src="https://images-assets.nasa.gov/image/PIA09262/PIA09262~medium.jpg" alt="The Pleiades star cluster in infrared, from Spitzer" onerror="this.closest('figure').remove()"></a><figcaption>The Pleiades star cluster in infrared, from Spitzer. Credit: NASA/JPL-Caltech</figcaption></figure>
+</div>
+<p class="small" style="margin-top:16px">From the NASA Image and Video Library (images.nasa.gov). NASA media is generally not copyrighted; co-credits to ESA, CSA and STScI are shown in captions.</p>
+</div></section>
+
+<style>
 .src{font-size:14px;color:var(--dim)}.src ul{padding-left:18px;margin:8px 0 0}.src li{margin:4px 0}
 </style>
 <footer class="band src"><div class="wrap">
@@ -155,14 +181,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offse
 const E=[
  {u:0,   n:"Big Bang",        w:"13.8 billion years ago", d:"Space, time and all energy begin in an extremely hot, dense state.", x:"Still the bedrock: nothing in 2025 to 2026 data challenges a hot Big Bang."},
  {u:.025,n:"Inflation",       w:"First ~10⁻³² s",          d:"A burst of exponential expansion smooths the universe and stretches quantum ripples into the seeds of all structure.", x:"Widely favoured, still unconfirmed. The hunt for its gravitational-wave imprint in the CMB continues."},
- {u:.07, n:"First light (CMB)",w:"380,000 years",          d:"Atoms form, light breaks free, and the glow we now see as the cosmic microwave background is released.", x:"The CMB gives H₀ ≈ 67.4 under ΛCDM, the low side of the Hubble tension."},
+ {u:.07, n:"First light (CMB)",img:"https://images-assets.nasa.gov/image/PIA16873/PIA16873~medium.jpg",cap:"Planck's map of the cosmic microwave background, the oldest light in the universe. Credit: ESA and the Planck Collaboration",w:"380,000 years",          d:"Atoms form, light breaks free, and the glow we now see as the cosmic microwave background is released.", x:"The CMB gives H₀ ≈ 67.4 under ΛCDM, the low side of the Hubble tension."},
  {u:.13, n:"Dark ages",       w:"0.4 to 100 million years",d:"No stars yet. Neutral hydrogen fills space while dark matter quietly pulls gas into clumps.", x:"Radio telescopes aim to map this era through the faint 21-cm hydrogen signal."},
- {u:.21, n:"Cosmic dawn",     w:"~100 to 400 million years",d:"The first stars and galaxies ignite.", x:"Webb's record: MoM-z14 at 280 million years, surprisingly bright, compact and nitrogen-rich."},
+ {u:.21, n:"Cosmic dawn",img:"https://images-assets.nasa.gov/image/webb_first_deep_field/webb_first_deep_field~medium.jpg",cap:"Webb's First Deep Field (galaxy cluster SMACS 0723), July 2022. Credit: NASA, ESA, CSA, STScI",     w:"~100 to 400 million years",d:"The first stars and galaxies ignite.", x:"Webb's record: MoM-z14 at 280 million years, surprisingly bright, compact and nitrogen-rich."},
  {u:.31, n:"Reionization",    w:"~0.2 to 1 billion years", d:"Ultraviolet light from early galaxies strips electrons from hydrogen and clears the fog.", x:"Webb is pinning down when the fog lifted and which sources did most of the work."},
- {u:.5,  n:"Cosmic noon",     w:"~3 billion years",        d:"Peak star formation. Galaxies and black holes grow fastest; the cosmic web of filaments is in full swing.", x:"DESI maps this web through baryon acoustic oscillations, a fixed ruler in galaxy clustering."},
+ {u:.5,  n:"Cosmic noon",img:"https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001651/GSFC_20171208_Archive_e001651~medium.jpg",cap:"The Hubble eXtreme Deep Field: about 5,500 galaxies in a patch of sky smaller than the full Moon. Credit: NASA, ESA",     w:"~3 billion years",        d:"Peak star formation. Galaxies and black holes grow fastest; the cosmic web of filaments is in full swing.", x:"DESI maps this web through baryon acoustic oscillations, a fixed ruler in galaxy clustering."},
  {u:.7,  n:"Dark energy takes over",w:"~5 billion years ago",d:"The pull of matter weakens with expansion and dark energy begins to dominate. Expansion starts to accelerate.", x:"DESI hints dark energy is not constant but weakening, at 2.8 to 4.2σ."},
- {u:.83, n:"Sun and Earth form",w:"4.6 billion years ago",  d:"A gas cloud in one arm of the Milky Way collapses into our Solar System.", x:"Our place: an ordinary star in an ordinary galaxy, built from 5% of the cosmic budget."},
- {u:1,   n:"Today",           w:"13.8 billion years",       d:"Galaxies race apart. Measured locally, the expansion rate is about 73.5 km/s/Mpc.", x:"That local value disagrees with the early-universe prediction at 5 to 7σ: the Hubble tension."}
+ {u:.83, n:"Sun and Earth form",img:"https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~medium.jpg",cap:"Earth photographed by the Apollo 17 crew on the way to the Moon, 1972. Credit: NASA",w:"4.6 billion years ago",  d:"A gas cloud in one arm of the Milky Way collapses into our Solar System.", x:"Our place: an ordinary star in an ordinary galaxy, built from 5% of the cosmic budget."},
+ {u:1,   n:"Today",img:"https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000496/GSFC_20171208_Archive_e000496~small.jpg",cap:"Earth rising over the Moon's horizon, seen by NASA's Lunar Reconnaissance Orbiter. Credit: NASA/GSFC/Arizona State University",           w:"13.8 billion years",       d:"Galaxies race apart. Measured locally, the expansion rate is about 73.5 km/s/Mpc.", x:"That local value disagrees with the early-universe prediction at 5 to 7σ: the Hubble tension."}
 ];
 const L=16, X=u=>-L/2+u*L;
 const R=(u,k=1)=>.12+1.0*(1-Math.exp(-u*45))+1.7*Math.pow(u,.75)+k*7*Math.max(0,u-.68)**2;
@@ -243,7 +269,7 @@ function size(){const w=stage.clientWidth,h=stage.clientHeight;ren.setSize(w,h,f
 const ro=new ResizeObserver(size);ro.observe(stage);size();
 
 function go(i){sel=i;const e=E[i];want.x=X(e.u);want.dist=i===E.length-1?13:i<3?7:10;
- card.innerHTML=`<div class="when">${e.w}</div><h3>${e.n}</h3><p>${e.d}</p><div class="new">${e.x}</div>`;
+ card.innerHTML=`${e.img?`<figure class="ph"><a href="${e.img}" target="_blank" rel="noopener"><img src="${e.img}" alt="${e.cap.split('. Credit')[0]}" onerror="this.closest('figure').remove()"></a><figcaption>${e.cap}</figcaption></figure>`:''}<div class="when">${e.w}</div><h3>${e.n}</h3><p>${e.d}</p><div class="new">${e.x}</div>`;
  rail.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
  marks.forEach((m,j)=>m.el.classList.toggle('on',j===i));
  rail.children[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}

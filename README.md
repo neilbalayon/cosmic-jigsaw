@@ -5,7 +5,7 @@ Two interactive 3D web pages about the universe:
 - **[The Universe in 3D](index.html)**: 13.8 billion years of cosmic history as an expanding cone you can fly through, from the Big Bang to today, plus the open questions straining the standard model of cosmology (the Hubble tension, evolving dark energy, and surprisingly early galaxies).
 - **[Conspiracy Theories of the Universe](conspiracies.html)**: an "orrery of claims" with over 30 theories, from flat Earth and the Moon landing hoax to the Anunnaki, Greys, Reptilians and the 1977 Vrillon broadcast. Each theory orbits "the evidence" at a distance set by how well it holds up, on four rings: open science, untestable, misread science and debunked.
 
-Click any theory to see the claim, what the evidence shows, and a way to check it yourself.
+Click any theory to see the claim, what the evidence shows, real NASA images and video where they help, and a way to check it yourself.
 
 ## Run it
 
@@ -29,6 +29,7 @@ Then visit http://localhost:8000.
 - [three.js](https://threejs.org/) r128, loaded from cdnjs
 - Google Fonts: Sora and Instrument Sans
 - Plain HTML, CSS and JavaScript
+- Images and video from the [NASA Image and Video Library](https://images.nasa.gov/), linked directly from NASA's servers. NASA media is generally not copyrighted; co-credits to ESA, CSA and STScI are shown in each caption.
 
 ## Notes
 
