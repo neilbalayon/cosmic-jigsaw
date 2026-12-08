@@ -352,5 +352,10 @@ const LINKS=[
 ["Aliens carved the Kailasa temple", "Alien-built megaliths", "same", "Real ancient stonework credited to aliens."],
 ["The 1561 sky battle over Nuremberg", "Comets as omens of doom", "same", "Both read strange skies as warnings from heaven, as people of the time did."],
 ["The 1561 sky battle over Nuremberg", "Ezekiel's wheel as a spacecraft", "same", "An old religious description reread as spacecraft in the modern era."],
-["The 1561 sky battle over Nuremberg", "Flying orbs in the sky", "lore", "Called a 'UFO battle' and shown in many UFO documentaries."]
+["The 1561 sky battle over Nuremberg", "Flying orbs in the sky", "lore", "Called a 'UFO battle' and shown in many UFO documentaries."],
+["The Maya calendar came from aliens or a lost civilisation", "2012 Maya apocalypse", "feeds", "Both turn the real Maya calendar into something it was not: a gift from outsiders, or a countdown."],
+["The Maya calendar came from aliens or a lost civilisation", "Ancient astronauts", "feeds", "The same books that credit aliens with the pyramids credit them with Maya astronomy."],
+["The Maya calendar came from aliens or a lost civilisation", "Aliens carved the Kailasa temple", "same", "Both say a real human achievement was too advanced for the people who made it."],
+["The Maya calendar came from aliens or a lost civilisation", "Astrology and the zodiac", "confused", "Maya calendars mixed careful astronomy with ritual and omens, as many ancient sky traditions did."],
+["The Maya calendar came from aliens or a lost civilisation", "Atlantis and Lemuria", "lore", "Lost-civilisation writers often name Atlantis as the source of Maya knowledge."]
 ];
