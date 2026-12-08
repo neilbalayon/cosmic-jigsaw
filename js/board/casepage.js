@@ -1,0 +1,80 @@
+/* Full-page case view for the "Every piece at a glance" grid.
+   Clicking a tile opens the whole case file as its own page, over the list,
+   instead of scrolling up to the 3D map. Address: #view/<case-slug> */
+(()=>{
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const bySlug={};T.forEach((t,i)=>bySlug[slug(t.n)]=['t',i]);NODES.forEach((x,j)=>{const k=slug(x.n);if(!bySlug[k])bySlug[k]=['n',j]});
+const KIND={fig:['Person','#ffd76a'],chk:['Checker','#7fd8ff'],rel:['Faith tradition','#f6e7b8']};
+
+const el=document.createElement('div');el.id='casepage';el.className='cp';el.hidden=true;
+el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Case file');
+el.innerHTML=`<div class="cp-bar"><button class="cp-back" type="button">&larr; <span class="cp-long">All </span>cases</button>
+<span class="cp-pos" aria-live="polite"></span>
+<span class="cp-nav"><button class="cp-prev" type="button" aria-label="Previous case">&larr; Prev</button><button class="cp-next" type="button" aria-label="Next case">Next &rarr;</button></span>
+<button class="cp-map" type="button"><span class="cp-long">Show on the </span>map</button></div>
+<article class="cp-body"></article>`;
+document.body.appendChild(el);
+const body=el.querySelector('.cp-body'),pos=el.querySelector('.cp-pos'),nav=el.querySelector('.cp-nav'),mapBtn=el.querySelector('.cp-map');
+let cur=null,pushed=false,lastTile=null;
+
+const order=()=>[...document.querySelectorAll('#grid .t:not([hidden])')].map(b=>+b.dataset.i);
+const lock=on=>{document.documentElement.classList.toggle('cp-lock',on)};
+
+function renderCase(i){const t=T[i],c=CATS[t.c],v=V[t.v],n=LINKS.filter(l=>l[0]===t.n||l[1]===t.n).length;
+ body.innerHTML=`<header class="cp-head"><div class="cp-kicker"><span style="color:${c.c}">${c.n}</span><span>${t.w}</span></div>
+ <h1>${t.n}</h1><div class="cp-tags"><span class="cp-pill" style="color:${v.c}">${v.n}</span><span class="cp-dim">${n} connection${n===1?'':'s'}</span></div></header>
+ ${media(t)}
+ <div class="cp-cols"><div class="cp-main">
+ <h2>The claim</h2><p class="cp-claim">${t.claim}</p>
+ <h2>What the evidence shows</h2><ul class="cp-ev">${t.ev.map(e=>`<li>${e}</li>`).join('')}</ul>
+ <div class="try"><b>Try it yourself.</b> ${t.test}</div>${t.note?`<div class="note"><b>The takeaway.</b> ${t.note}</div>`:''}
+ ${t.src?`<h2>Sources</h2><ul class="srcs">${t.src.map(x=>`<li><a href="${x.u}"${x.u.startsWith('http')?' target="_blank" rel="noopener"':''}>${x.t}</a></li>`).join('')}</ul>`:''}
+ </div><aside class="cp-side">${conns(t.n)}</aside></div>`;
+ mapBtn.hidden=false;
+ const o=order(),k=o.indexOf(i);nav.hidden=k<0;
+ if(k>=0){pos.textContent=`Case ${k+1} of ${o.length}`;el.querySelector('.cp-prev').disabled=k===0;el.querySelector('.cp-next').disabled=k===o.length-1}else pos.textContent='';
+ document.title=t.n+' · The Cosmic Jigsaw'}
+
+function renderNode(j){const x=NODES[j],[kn,kc]=KIND[x.k]||['Entry','#a3a1b8'];
+ const cases=x.to.filter(n=>TI[n]!=null);
+ body.innerHTML=`<header class="cp-head"><div class="cp-kicker"><span style="color:${kc}">${kn}</span>${x.w?`<span>${x.w}</span>`:''}</div><h1>${x.n}</h1></header>
+ <div class="cp-cols"><div class="cp-main"><p class="cp-claim">${x.d||''}</p>
+ <h2>${x.k==='chk'?'Cases they checked':x.k==='rel'?'Pieces that borrow from or echo it':'Cases they are linked to'}</h2>
+ <ul class="cx">${cases.map(n=>`<li><button class="jump" data-t="${n}">${n}</button> <span class="cp-dim">${CATS[T[TI[n]].c].n} · ${V[T[TI[n]].v].n}</span></li>`).join('')}</ul></div></div>`;
+ nav.hidden=true;pos.textContent='';mapBtn.hidden=false;document.title=x.n+' · The Cosmic Jigsaw'}
+
+function open(kind,idx,{push=true}={}){
+ if(el.hidden){lastTile=document.activeElement;el.hidden=false;lock(true)}
+ cur=[kind,idx];kind==='t'?renderCase(idx):renderNode(idx);el.scrollTop=0;
+ const h='#view/'+slug(kind==='t'?T[idx].n:NODES[idx].n);
+ try{if(push){history.pushState({cp:1},'',h);pushed=true}else history.replaceState(history.state,'',h)}catch(e){}
+ el.querySelector('.cp-back').focus({preventScroll:true})}
+
+function close({fromHistory=false}={}){if(el.hidden)return;el.hidden=true;lock(false);cur=null;document.title='The Cosmic Jigsaw';
+ if(!fromHistory){if(pushed&&history.state&&history.state.cp){pushed=false;history.back();}else{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
+ pushed=false;if(lastTile&&lastTile.focus)lastTile.focus({preventScroll:true})}
+
+function step(d){if(!cur||cur[0]!=='t')return;const o=order(),k=o.indexOf(cur[1]);if(k<0)return;const n=o[k+d];if(n!=null)open('t',n,{push:false})}
+
+/* tile clicks open the page (ui.js calls window.openCasePage) */
+window.openCasePage=i=>open('t',i);
+
+el.addEventListener('click',ev=>{
+ if(ev.target.closest('.cp-back')){close();return}
+ if(ev.target.closest('.cp-prev')){step(-1);return}
+ if(ev.target.closest('.cp-next')){step(1);return}
+ if(ev.target.closest('.cp-map')){const c=cur;close();setTimeout(()=>{if(c[0]==='t')go(c[1]);else goNode(c[1]);scrollTo({top:0,behavior:'smooth'})},60);return}
+ const b=ev.target.closest('.jump');if(!b)return;
+ if(b.dataset.t!=null&&TI[b.dataset.t]!=null)open('t',TI[b.dataset.t]);
+ else if(b.dataset.n!=null&&NI[b.dataset.n]!=null)open('n',NI[b.dataset.n])});
+addEventListener('keydown',ev=>{if(el.hidden)return;
+ if(ev.key==='Escape'){ev.stopPropagation();close()}
+ else if(ev.key==='ArrowLeft'&&!ev.target.closest('input,textarea'))step(-1);
+ else if(ev.key==='ArrowRight'&&!ev.target.closest('input,textarea'))step(1)},true);
+
+const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));
+ if(h.startsWith('view/')){const r=bySlug[h.slice(5)];if(r){open(r[0],r[1],{push:false});return true}}
+ return false};
+addEventListener('popstate',()=>{if(!fromHash())close({fromHistory:true})});
+if(location.hash.startsWith('#view/')&&fromHash()){const w=document.getElementById('welcome');if(w)w.hidden=true}
+})();

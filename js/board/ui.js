@@ -57,7 +57,7 @@ intro();
 {const b=document.getElementById('boot');window.__booted=()=>{if(b&&!b.classList.contains('done')){b.classList.add('done');setTimeout(()=>b.remove(),900)}};if(!window.THREE)window.__booted();setTimeout(window.__booted,6000)}
 
 let go=i=>show(i),goNode=j=>showNode(j),goTrail=k=>showTrail(k);
-grid.addEventListener('click',ev=>{const b=ev.target.closest('.t');if(!b)return;go(+b.dataset.i);scrollTo({top:0,behavior:'smooth'})});
+grid.addEventListener('click',ev=>{const b=ev.target.closest('.t');if(!b)return;if(window.openCasePage)window.openCasePage(+b.dataset.i);else{go(+b.dataset.i);scrollTo({top:0,behavior:'smooth'})}});
 card.addEventListener('click',ev=>{if(ev.target.closest('.x')){resetFn();return}
  const sh=ev.target.closest('.share');if(sh){const u=location.href,done=()=>{sh.textContent='Link copied';setTimeout(()=>sh.textContent='Copy link',1800)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,()=>prompt('Copy this link:',u));else prompt('Copy this link:',u);return}const b=ev.target.closest('.jump');if(!b)return;if(b.dataset.t!=null&&TI[b.dataset.t]!=null)go(TI[b.dataset.t]);else if(b.dataset.n!=null&&NI[b.dataset.n]!=null)goNode(NI[b.dataset.n])});
