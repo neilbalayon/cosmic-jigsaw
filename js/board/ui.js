@@ -23,13 +23,13 @@ function showTrail(k){const tr=TRAILS[k];
   return`<li><button class="jump ${c}" ${isT?`data-t="${s}"`:`data-n="${s}"`}>${s}</button>${why?`<br>${why}`:''}</li>`}).join('')}</ol>
  <div class="try">Click any step to open its case file. Press Escape to clear the trail.</div>`;card.scrollTop=0}
 
-function thumb(t){if(!t.m)return'';const im=t.m.find(x=>x.t==='img');if(im)return`<img class="th" loading="lazy" src="${im.s}" alt="" onerror="this.remove()">`;const sv=t.m.find(x=>x.t==='svg');return sv?`<div class="th">${ART[sv.k]||''}</div>`:''}
+function thumb(t){if(!t.m)return'';const im=t.m.find(x=>x.t==='img');if(im)return`<img class="th" loading="lazy" src="${im.s}" alt="" onerror="this.style.visibility='hidden'">`;const sv=t.m.find(x=>x.t==='svg');return sv?`<div class="th">${ART[sv.k]||''}</div>`:''}
 const ctl=document.getElementById('ctl'),shown=CATS.map(()=>true);
 ctl.innerHTML=CATS.map((c,i)=>`<button data-c="${i}" aria-pressed="true"><i style="background:${c.c}"></i>${c.n}</button>`).join('');
 const ringOn=V.map(()=>true);document.getElementById('ringf').innerHTML=V.map((v,k)=>`<button data-r="${k}" aria-pressed="true" style="color:${v.c}">${v.n}</button>`).join('');
 document.getElementById('legend').innerHTML=V.map(v=>`<div><b style="color:${v.c}">${v.n}</b>${v.d}</div>`).join('');
 const grid=document.getElementById('grid');
-grid.innerHTML=T.map((t,i)=>`<button class="t" data-i="${i}">${thumb(t)}<span class="cat" style="color:${CATS[t.c].c}">${CATS[t.c].n}</span> <span class="pill" style="color:${V[t.v].c};margin-left:6px">${V[t.v].n}</span><h3>${t.n}</h3><p>${t.claim}</p><span class="cn">${ncount(t.n)} connections</span></button>`).join('');
+grid.innerHTML=T.map((t,i)=>`<button class="t" data-i="${i}"><span class="frame">${thumb(t)||'<div class="th"></div>'}</span><h3><span class="no">[${String(i+1).padStart(2,'0')}]</span> ${t.n}</h3><span class="tmeta"><span style="color:${CATS[t.c].c}">${CATS[t.c].n}</span> · <span style="color:${V[t.v].c}">${V[t.v].n}</span> · ${ncount(t.n)} links</span><p>${t.claim}</p></button>`).join('');
 
 const card=document.getElementById('card'),stage=document.getElementById('stage');
 function media(t){if(!t.m)return'';return'<div class="media">'+t.m.map(x=>x.t==='svg'?`<figure class="ill">${ART[x.k]||''}<figcaption>${x.c}</figcaption></figure>`:x.t==='vid'
@@ -48,6 +48,7 @@ function intro(){card.classList.remove('open');card.innerHTML=`<div class="meta"
  <h4>Investigation strings</h4><ul><li>Coloured strings link theories that feed, borrow from or get confused with each other.</li><li><b style="color:#ffd76a">Gold diamonds above</b> are the people who proposed or spread an idea. Their names appear when you open a case or zoom in.</li><li><b style="color:#7fd8ff">Blue boxes below</b> are the sources that checked it.</li></ul>
  <div class="try">Click any label to open its case file, or follow one of the trails under the map.</div>`}
 intro();
+{const b=document.getElementById('boot');window.__booted=()=>{if(b&&!b.classList.contains('done')){b.classList.add('done');setTimeout(()=>b.remove(),900)}};if(!window.THREE)window.__booted();setTimeout(window.__booted,6000)}
 
 let go=i=>show(i),goNode=j=>showNode(j),goTrail=k=>showTrail(k);
 grid.addEventListener('click',ev=>{const b=ev.target.closest('.t');if(!b)return;go(+b.dataset.i);scrollTo({top:0,behavior:'smooth'})});

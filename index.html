@@ -6,7 +6,7 @@
 <title>The Cosmic Jigsaw: Conspiracy Theories, Myths and Legends of the Universe in 3D</title>
 <meta name="description" content="An interactive 3D map of over 100 conspiracy theories, myths and legends about the universe, each placed by how well the evidence supports it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;600&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <meta name="theme-color" content="#07090f">
 <meta property="og:type" content="website">
@@ -25,6 +25,8 @@
 <link rel="stylesheet" href="css/board/layout.css">
 </head>
 <body>
+<div class="boot" id="boot" aria-hidden="true"><div class="boot-in"><span>Loading</span><i></i><span>The Cosmic Jigsaw</span></div></div>
+<canvas class="iris" id="iris" aria-hidden="true"></canvas>
 
 <nav class="site" aria-label="Site"><div class="nav-in"><a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span><span class="bt">The Cosmic <em>Jigsaw</em></span></a><div class="links"><a href="#about"><span class="lg">About</span><span class="sm">About</span></a><a href="#cases"><span class="lg">All cases</span><span class="sm">Cases</span></a></div></div></nav>
 
@@ -104,6 +106,8 @@
 </div></div>
 
 <section class="band about" id="about"><div class="wrap">
+<div class="mark"><span class="mk-big">Jigsaw</span><span class="mk-side">Theories<br>Myths<br>Legends<br>by <b>•</b> Neil Christian P. Balayon</span></div>
+<div class="ticker" aria-hidden="true"><div class="tk-in"><span>:: Conspiracy theories :: Myths :: Legends :: Space myths :: Everything is connected :: Always in progress </span><span>:: Conspiracy theories :: Myths :: Legends :: Space myths :: Everything is connected :: Always in progress </span></div></div>
 <span class="eyebrow"><i></i>About the Cosmic Jigsaw</span>
 <h2>Theories, myths and legends of the universe, <span class="grad">mapped against the evidence</span></h2>
 <p>Every pin is a piece of the puzzle: a conspiracy theory, a myth, a legend or a popular belief about space. The closer it sits to the centre, the better the evidence supports it. Strings show how theories feed each other, gold diamonds are the people behind them, and blue boxes are the sources that checked them.</p>
@@ -166,5 +170,6 @@
 <script src="js/board/ui.js"></script>
 <script src="js/board/scene3d.js"></script>
 <script src="js/board/links.js"></script>
+<script src="js/board/iris.js"></script>
 </body>
 </html>

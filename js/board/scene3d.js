@@ -162,7 +162,7 @@ function frame(){requestAnimationFrame(frame);
  if(spin&&!ptrs.size&&sel<0&&selN<0)th+=.0002;
  const goal=focus&&focus.c?wp.copy(focus.c).applyMatrix4(world.matrixWorld):zero;
  tgt.lerp(goal,.07);dist+=(want.dist-dist)*.06;place();ren.render(scene,cam);
- placeLabels()}
+ placeLabels();if(!frame.b){frame.b=1;setTimeout(()=>window.__booted&&window.__booted(),250)}}
 
 const prio=T.map((t,i)=>i).sort((a,b)=>ncount(T[b].n)-ncount(T[a].n));const rank=[];prio.forEach((i,k)=>rank[i]=k);
 const lp=new E.Vector3();

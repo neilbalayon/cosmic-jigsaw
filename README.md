@@ -60,6 +60,7 @@ js/
   board/ui.js               Panels, case file, search, filters, list view
   board/scene3d.js          The 3D target map, labels and camera
   board/links.js            Share links for cases, trails and connections
+  board/iris.js             Animated iridescent background below the map
 icon.svg                    Browser tab icon
 og.png                      Preview image shown when the link is shared
 ```
