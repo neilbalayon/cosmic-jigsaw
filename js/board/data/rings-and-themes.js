@@ -8,7 +8,8 @@ const CATS=[
  {n:"Alien beings",c:"#9be15d"},
  {n:"Spirits and the unseen",c:"#f0a8ff"},
  {n:"Secret projects and tech",c:"#5b8cff"},
- {n:"Lost worlds",c:"#d9a066"}
+ {n:"Lost worlds",c:"#d9a066"},
+ {n:"Myths and legends",c:"#e8e8f0"}
 ];
 const V=[
  {n:"Open science",r:3.4,c:"#2fd6c3",d:"A real question scientists are openly testing right now."},

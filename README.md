@@ -1,17 +1,16 @@
 # The Cosmic Jigsaw
 
-Interactive 3D visualizations of the universe and the conspiracy theories about it, built like a jigsaw puzzle to find how every piece connects. Created by Neil Christian P. Balayon using Claude Cowork.
+An interactive 3D map of the conspiracy theories, myths and legends about the universe, built like a jigsaw puzzle to find how every piece connects. Created by Neil Christian P. Balayon using Claude Cowork.
 
 **Live site:** https://neilbalayon.github.io/cosmic-jigsaw/
 
-## What's inside
+## What it is
 
-- **[The Universe in 3D](index.html)**: 13.8 billion years of cosmic history as an expanding cone you can fly through, from the Big Bang to today, plus the open questions straining the standard model of cosmology: the Hubble tension, evolving dark energy and surprisingly early galaxies.
-- **[The Cosmic Jigsaw](conspiracies.html)**: a 3D target map of 78 conspiracy theories about the universe, from flat Earth, Area 51 and the Anunnaki to ghosts, the multiverse and the dark forest theory. The centre is the evidence, and each theory sits on one of four rings depending on how well it holds up: open science, untestable, misread science or debunked.
+A 3D target map of 98 conspiracy theories, myths and legends about the universe, from flat Earth, Area 51 and the Anunnaki to ghosts, the multiverse, the dark forest theory and Bakunawa, the Filipino serpent that swallows the Moon. The centre is the evidence, and each theory sits on one of four rings depending on how well it holds up: open science, untestable, misread science or debunked.
 
-## How the Cosmic Jigsaw works
+## How it works
 
-The map is split into 9 coloured slices, one per theme:
+The map is split into 10 coloured slices, one per theme:
 
 | Theme | Examples |
 |---|---|
@@ -19,11 +18,12 @@ The map is split into 9 coloured slices, one per theme:
 | Space travel hoaxes | Moon landing hoax, Space is fake |
 | Hidden objects and doom | Nibiru, Planet Nine, Moon far-side bases, 2012 |
 | Aliens and cover-ups | Roswell, Area 51, Grusch's claims, the 2026 UFO files |
-| Nature of the cosmos | Simulation hypothesis, Electric Universe, the multiverse |
+| Nature of the cosmos | Simulation hypothesis, the multiverse, astrology, full moon madness |
 | Alien beings | Anunnaki, Greys, Reptilians, Starseeds, the dark forest theory |
 | Spirits and the unseen | Ghosts, demons, consciousness, remote viewing, Mothman |
 | Secret projects and tech | HAARP, chemtrails, CERN portals, Project Blue Beam |
 | Lost worlds | Atlantis, Agartha, Nazca, Orion correlation, Tartaria |
+| Myths and legends | Bakunawa, Atlas, Yggdrasil, the Seven Sisters, Tunguska, the lost cosmonauts |
 
 It works like an investigation board:
 
@@ -43,16 +43,12 @@ It works like an investigation board:
 ## Project files
 
 ```
-index.html                  The Universe in 3D (markup)
-conspiracies.html           The Cosmic Jigsaw (markup)
+index.html                  The Cosmic Jigsaw (markup)
+conspiracies.html           Redirect from the old address to the home page
 css/
-  science.css               Science page styles
   board/base.css            Colours, type, nav, list and footer
   board/layout.css          Full-screen 3D layout, HUD, sidebar, case file
 js/
-  science/eras.js           Timeline of the universe (data)
-  science/panels.js         Era rail, composition bars, Hubble constant chart
-  science/scene3d.js        The 3D expanding-universe model
   board/data/rings-and-themes.js     Themes and verdict rings
   board/data/theories/*.js           The cases, one file per theme
   board/data/connections.js          Strings between theories
@@ -70,7 +66,7 @@ js/
 3. Add the people who spread it and the sources that checked it in `people-and-checkers.js`.
 4. Optionally, add it to a trail in `trails.js`.
 
-The counts on the page update automatically. To add a new theme, add it to `rings-and-themes.js`, create its file in `theories/`, and add a `<script>` line for it in `conspiracies.html`.
+The counts on the page update automatically. To add a new theme, add it to `rings-and-themes.js`, create its file in `theories/`, and add a `<script>` line for it in `index.html`.
 
 ## Run it locally
 
@@ -99,7 +95,7 @@ Then visit http://localhost:8000.
 
 ## Notes
 
-Both visualizations are schematics, not to scale. Where each theory sits on the rings is an editorial judgement based on the published evidence summarised in its case file, and every case file lists its sources so you can check them yourself. Some cases involve real people and recent events; they are described as reported by news outlets and fact-checkers.
+The map is a schematic, not to scale. Where each theory sits on the rings is an editorial judgement based on the published evidence summarised in its case file, and every case file lists its sources so you can check them yourself. Some cases involve real people and recent events; they are described as reported by news outlets and fact-checkers.
 
 ## Author
 

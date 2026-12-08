@@ -1,6 +1,6 @@
-/* Theme: Nature of the cosmos (6 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Nature of the cosmos (12 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
- {n:"JWST disproved the Big Bang",src:[{"t": "Companion page: The Universe in 3D", "u": "index.html"}, {"t": "Wikipedia: Big Bang", "u": "https://en.wikipedia.org/wiki/Big_Bang"}, {"t": "Physics World: the Hubble tension debate", "u": "https://physicsworld.com/a/cosmic-conflict-continues-new-data-fuel-the-hubble-tension-debate/"}],m:[{"t": "img", "s": "https://images-assets.nasa.gov/image/webb_first_deep_field/webb_first_deep_field~medium.jpg", "c": "Webb's First Deep Field (galaxy cluster SMACS 0723), July 2022. Credit: NASA, ESA, CSA, STScI"}],c:4,v:2,w:"Spread widely since 2022",
+ {n:"JWST disproved the Big Bang",src:[{"t": "Wikipedia: Big Bang", "u": "https://en.wikipedia.org/wiki/Big_Bang"}, {"t": "Physics World: the Hubble tension debate", "u": "https://physicsworld.com/a/cosmic-conflict-continues-new-data-fuel-the-hubble-tension-debate/"}],m:[{"t": "img", "s": "https://images-assets.nasa.gov/image/webb_first_deep_field/webb_first_deep_field~medium.jpg", "c": "Webb's First Deep Field (galaxy cluster SMACS 0723), July 2022. Credit: NASA, ESA, CSA, STScI"}],c:4,v:2,w:"Spread widely since 2022",
   claim:"Webb found galaxies too early and too mature, so the Big Bang is wrong and scientists are hiding it.",
   ev:["Bright early galaxies challenge models of how fast galaxies form, not the Big Bang itself.","The cosmic microwave background, the hydrogen and helium mix, and cosmic expansion all still point to a hot early universe.","Astronomers are publishing and debating these surprises openly."],
   test:"See the companion page: the surprises are real, and nobody is hiding them."},
@@ -35,4 +35,50 @@ T.push(
   ev:["Several serious physics ideas predict other universes: Hugh Everett's 1957 many-worlds reading of quantum mechanics, eternal inflation, where bubble universes keep forming, and the 'landscape' of string theory.","They are taken seriously but hotly debated. Many physicists argue that universes we can never observe sit at the edge of testable science.","Cosmologists have searched the cosmic microwave background for marks left by collisions with other bubble universes. None has been confirmed.","In 2020, viral headlines said NASA had found a parallel universe where time runs backwards, based on odd signals from the ANITA balloon experiment over Antarctica. The scientists involved made no such claim, and ordinary explanations are being studied.","Nothing in any multiverse theory allows people or memories to move between universes."],
   test:"When a headline says scientists found a parallel universe, find the original paper or press release and check whether those words appear in it.",
   note:"The multiverse is one of the most exciting open debates in physics. The debate is about whether other universes exist, not whether we can travel to them."}
+);
+
+/* Added: popular myths about space */
+T.push(
+ {n:"Astrology and the zodiac",c:4,v:3,w:"Babylon, about 2,500 years ago; still popular",
+  m:[{"t":"svg","k":"zodiac","c":"Illustration: the zodiac wheel, and how the constellations behind the Sun have shifted since it was drawn."}],
+  src:[{"t":"Wikipedia: Astrology and science","u":"https://en.wikipedia.org/wiki/Astrology_and_science"},{"t":"Carlson (1985), Nature: A double-blind test of astrology","u":"https://www.nature.com/articles/318419a0"},{"t":"Wikipedia: Axial precession","u":"https://en.wikipedia.org/wiki/Axial_precession"}],
+  claim:"The positions of the Sun, Moon and planets when you were born shape your personality and future, and events like Mercury retrograde cause bad luck.",
+  ev:["Astrology began in Babylon and was set out by Ptolemy around 150 AD. For centuries it was part of astronomy, until the two separated.","In a famous 1985 double-blind test published in Nature, astrologers could not match people's birth charts to their personality profiles better than chance.","Because Earth's axis slowly wobbles, the Sun now sits in a different constellation on most birthdays than when the signs were set, about one sign over.","Mercury 'going backwards' is an illusion caused by Earth overtaking it on the inside track, like passing a slower car."],
+  test:"Read your horoscope and a random other sign's for a week without knowing which is which, and score how well each fits.",
+  note:"Astrology is a fun and meaningful tradition for many people, and it led to real astronomy. As a predictor, controlled tests have not supported it."},
+ {n:"Full moon madness",c:4,v:3,w:"Ancient Rome to today",
+  m:[{"t":"svg","k":"fullmoon","c":"Illustration: a full Moon over a hospital, the place where the belief is strongest."}],
+  src:[{"t":"Wikipedia: Lunar effect","u":"https://en.wikipedia.org/wiki/Lunar_effect"},{"t":"Rotton and Kelly (1985): Much ado about the full moon","u":"https://psycnet.apa.org/record/1985-20542-001"}],
+  claim:"The full Moon makes people act strangely, increasing crime, accidents, births and hospital visits. The word 'lunatic' comes from it.",
+  ev:["The belief is ancient, and it is common among nurses, doctors and police officers.","A 1985 review of 37 studies found no real link between the Moon's phase and behaviour, and large hospital and police data studies since then have found the same.","People remember busy full-moon nights because they notice the Moon, and forget busy nights without one."],
+  test:"Keep a log of busy or strange days for two months without checking the Moon, then compare it with a lunar calendar afterwards.",
+  note:"The Moon really does move the tides, by pulling on entire oceans. Its pull on a single person is tinier than the pull of a nearby building."},
+ {n:"The Great Wall is visible from space",c:4,v:3,w:"Claimed since the 1930s",
+  m:[{"t":"svg","k":"wall","c":"Illustration: the Great Wall, long but narrow, seen from orbit as a thin line lost in the landscape."}],
+  src:[{"t":"NASA: Great Wall of China from space","u":"https://earthobservatory.nasa.gov/images/5374/great-wall-of-china"},{"t":"Wikipedia: Great Wall of China (visibility from space)","u":"https://en.wikipedia.org/wiki/Great_Wall_of_China#Visibility_from_space"}],
+  claim:"The Great Wall of China is the only human-made structure you can see from space, or even from the Moon.",
+  ev:["The claim appeared in print decades before anyone went to space.","The wall is very long but only a few metres wide, and made of materials coloured like the land around it.","China's first astronaut, Yang Liwei, said in 2003 that he could not see it. Astronauts say cities, airports and big roads are far easier to spot, and from the Moon no human structure is visible at all."],
+  test:"Look at astronaut photos of Earth's night side: city lights are the human marks that really show up from orbit.",
+  note:"The wall is an astonishing achievement without needing the claim."},
+ {n:"There is no gravity in space",c:4,v:3,w:"Common belief",
+  m:[{"t":"svg","k":"freefall","c":"Illustration: the ISS falling around Earth, the reason astronauts float."}],
+  src:[{"t":"NASA: What is microgravity?","u":"https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/"}],
+  claim:"Astronauts float because there is no gravity in space.",
+  ev:["At the height of the International Space Station, about 400 km up, gravity is still about 90% as strong as on the ground.","Astronauts float because the station and everyone inside it are falling together. They also move sideways so fast, about 28,000 km/h, that they keep missing Earth. That is what an orbit is.","Gravity is what holds the Moon around Earth and Earth around the Sun, so space is full of it."],
+  test:"Drop a cup of water with a hole in it. While it falls, the water stops pouring out: the same free fall astronauts feel.",
+  note:"This is the simplest myth on the map, and the real answer, that orbiting is falling, is the more amazing one."},
+ {n:"Seasons come from distance to the Sun",c:4,v:3,w:"Common belief",
+  m:[{"t":"svg","k":"seasons","c":"Diagram: Earth's tilted axis, which gives each hemisphere more direct sunlight in summer."}],
+  src:[{"t":"NASA Space Place: What causes the seasons?","u":"https://spaceplace.nasa.gov/seasons/en/"}],
+  claim:"Summer happens when Earth is closest to the Sun and winter when it is farthest away.",
+  ev:["Earth is actually closest to the Sun in early January, during winter in the northern hemisphere.","Seasons come from Earth's tilt of about 23.5 degrees. The hemisphere tilted toward the Sun gets more direct light and longer days.","That is why Australia and Argentina have summer while Japan and Canada have winter, at the same distance from the Sun."],
+  test:"Check the date of perihelion, Earth's closest point to the Sun, for this year, then check what season it is where you live.",
+  note:"In the tropics, including the Philippines, the tilt matters less, which is why the seasons are wet and dry instead of hot and cold."},
+ {n:"Shooting stars are falling stars",c:4,v:3,w:"Common belief",
+  m:[{"t":"svg","k":"meteor","c":"Illustration: a meteor, a grain of space dust burning up in the atmosphere."}],
+  src:[{"t":"NASA: Meteors and meteorites","u":"https://science.nasa.gov/solar-system/meteors-meteorites/"},{"t":"American Meteor Society","u":"https://www.amsmeteors.org/"}],
+  claim:"A shooting star is a star falling from the sky.",
+  ev:["Shooting stars are meteors: bits of space dust, most no bigger than a grain of sand, burning up as they hit the atmosphere at tens of kilometres per second.","Meteor showers happen when Earth passes through dust left by a comet, such as the Perseids in August from comet Swift-Tuttle and the Geminids in December.","Real stars are suns, many far bigger than ours, light-years away. One could not fall to Earth."],
+  test:"Watch the Geminid meteor shower around 13 to 14 December from a dark place, and count how many you see in an hour.",
+  note:"Making a wish on a shooting star still works perfectly well."}
 );
