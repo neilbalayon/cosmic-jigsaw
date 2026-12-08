@@ -129,3 +129,11 @@ function noPath(msg){card.classList.add('open');card.innerHTML=`<button class="x
  document.getElementById('cfGo').addEventListener('click',run);[A,B].forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run()}}));
  document.getElementById('cfRand').addEventListener('click',()=>{let a,b,p;for(let k=0;k<20;k++){a=T[Math.floor(Math.random()*T.length)].n;b=T[Math.floor(Math.random()*T.length)].n;if(a===b)continue;p=findPath(a,b);if(p&&p.length>=4)break}A.value=a;B.value=b;run()})}
 
+
+/* While orbiting the 3D view, block text selection on the whole page so a drag never highlights anything */
+(function(){var s=document.getElementById('stage');if(!s)return;
+function off(){document.body.classList.remove('nosel')}
+s.addEventListener('pointerdown',function(){document.body.classList.add('nosel');var g=window.getSelection&&window.getSelection();if(g&&g.removeAllRanges)g.removeAllRanges()});
+window.addEventListener('pointerup',off);window.addEventListener('pointercancel',off);window.addEventListener('blur',off);
+s.addEventListener('dblclick',function(){var g=window.getSelection&&window.getSelection();if(g&&g.removeAllRanges)g.removeAllRanges()});
+})();

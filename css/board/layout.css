@@ -235,3 +235,6 @@ body{background:#07090f}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 14px!important}.grid .t .frame{padding:5px}.grid .t h3{font-size:13px}.grid .t p{display:none}.mark{flex-direction:column;align-items:flex-start}.mk-big{white-space:normal;font-size:clamp(44px,15vw,76px)}}
 .k-rel{width:9px;height:9px;border:2px solid #f6e7b8;border-radius:50%;box-sizing:border-box}
 .card button.jump.rel{border-color:#f6e7b8;color:#f6e7b8}
+/* Keep labels and HUD in the 3D view from being highlighted while dragging or clicking */
+.stagewrap,.stage,.stage *,.lbl,.hudbl,.hudread,.zoom,.tip,.paneltoggle,.corners{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.nosel,body.nosel *{-webkit-user-select:none!important;user-select:none!important}
