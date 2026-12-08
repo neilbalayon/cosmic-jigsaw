@@ -1,4 +1,4 @@
-/* Theme: Hidden objects and doom (9 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Hidden objects and doom (10 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Nibiru doomsday",src:[{"t": "Wikipedia: Nibiru cataclysm", "u": "https://en.wikipedia.org/wiki/Nibiru_cataclysm"}],m:[{"t": "svg", "k": "nibiru", "c": "Illustration of the claim. Not to scale."}],c:2,v:3,w:"Predicted for 2003, 2012, 2017 and more",
   claim:"A hidden planet is on a path to hit or sweep past Earth, and agencies are hiding it.",
@@ -55,5 +55,12 @@ T.push(
   claim:"The ancient Maya calendar predicted the end of the world on 21 December 2012.",
   ev:["The Maya Long Count calendar completed a large cycle, the 13th b'ak'tun, on 21 December 2012. Like a car's odometer rolling over, it simply began a new count.","Maya inscriptions mention dates far beyond 2012, including one at Palenque thousands of years in the future.","Predictions tied to it, such as a collision with Nibiru, did not happen."],
   test:"Look up the Palenque inscription that refers to a date in the year 4772.",
-  note:"The Maya were brilliant timekeepers. Their calendar was a record of time, not a countdown."}
+  note:"The Maya were brilliant timekeepers. Their calendar was a record of time, not a countdown."},
+ {n:"'Oumuamua was an alien probe",c:2,v:2,w:"Discovered in October 2017",
+  m:[{"t":"svg","k":"oumuamua","c":"Illustration of a long, tumbling reddish object passing the Sun on a curved path from outside the solar system."}],
+  src:[{"t":"Wikipedia: ʻOumuamua","u":"https://en.wikipedia.org/wiki/%CA%BBOumuamua"},{"t":"NASA: 'Oumuamua","u":"https://science.nasa.gov/solar-system/comets/oumuamua/"},{"t":"Nature: Acceleration of 1I/'Oumuamua from radiolytically produced H2 in H2O ice (2023)","u":"https://www.nature.com/articles/s41586-022-05687-w"}],
+  claim:"'Oumuamua, the first object seen coming from another star system, was an alien light sail or probe, shown by its odd shape and its speed-up as it left.",
+  ev:["The object is real: Pan-STARRS in Hawaii spotted it in October 2017, the first known visitor from outside our solar system.","It was oddly shaped, long or flat, and it sped up slightly as it moved away, without a visible comet tail.","Harvard astronomer Avi Loeb suggested in 2018 it could be an alien light sail, which drew worldwide attention.","In 2023 a study in Nature showed the speed-up can be explained by hydrogen gas escaping from ice inside the object, too faint to see as a tail.","Since then other interstellar objects, such as comet 2I/Borisov, have been found, and they behave like natural bodies."],
+  test:"Compare 'Oumuamua with 2I/Borisov and 3I/ATLAS. Each new visitor helps show what interstellar objects are usually like.",
+  note:"It was a genuinely surprising object, and asking whether it could be artificial was fair. The evidence so far points to nature."}
 );

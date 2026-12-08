@@ -1,4 +1,4 @@
-/* Theme: Secret projects and tech (8 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Secret projects and tech (9 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Secret space program",c:7,v:1,w:"Since the 2000s",
   m:[{"t":"svg","k":"fleet","c":"Illustration: a fleet of ships beyond the Moon that no telescope has recorded."}],
@@ -55,5 +55,12 @@ T.push(
   claim:"The Large Hadron Collider at CERN opens portals or shifts us between parallel timelines, which is why many people remember things differently: the Mandela effect.",
   ev:["The LHC smashes particles together at high energy. Cosmic rays have been hitting Earth's atmosphere at far higher energies for billions of years without opening portals.","The term 'Mandela effect' was coined around 2009 by Fiona Broome, who remembered Nelson Mandela dying in prison in the 1980s. He was freed in 1990 and died in 2013.","A 2022 study showed many people share the same false memory of famous logos and characters, a predictable quirk of how memory fills in details. Many such 'changes' predate the LHC."],
   test:"Draw a famous logo from memory, then compare it with the real one. Shared mistakes show how memories are rebuilt, not that reality shifted.",
-  note:"Both the LHC and the Mandela effect are fascinating on their own. Joining them makes each one less interesting, not more."}
+  note:"Both the LHC and the Mandela effect are fascinating on their own. Joining them makes each one less interesting, not more."},
+ {n:"Tesla's free energy and death ray",c:7,v:2,w:"Tesla's claims from 1901 to 1943",
+  m:[{"t":"svg","k":"tesla","c":"Illustration of Wardenclyffe Tower, Tesla's wireless power tower on Long Island, with sparks from its dome."}],
+  src:[{"t":"History.com: The mystery of Nikola Tesla's missing files","u":"https://www.history.com/articles/nikola-tesla-files-declassified-fbi"},{"t":"Science History Institute: The undying appeal of Nikola Tesla's death ray","u":"https://www.sciencehistory.org/stories/magazine/the-undying-appeal-of-nikola-teslas-death-ray/"},{"t":"Wikipedia: Wardenclyffe Tower","u":"https://en.wikipedia.org/wiki/Wardenclyffe_Tower"},{"t":"Wikipedia: Teleforce","u":"https://en.wikipedia.org/wiki/Teleforce"}],
+  claim:"Nikola Tesla invented free, limitless energy and a death ray, but the government seized his papers when he died in 1943 and hid the inventions to protect oil companies and the military.",
+  ev:["Tesla was a real genius: alternating current, induction motors and many radio ideas came from him.","He did try to send power without wires from Wardenclyffe Tower, built from 1901, but funding ran out and the tower never worked as planned. Sending power wirelessly over long distances loses most of it.","From the 1930s he described a particle-beam 'teleforce' weapon, nicknamed the death ray, but never showed a working device.","After his death, MIT engineer John G. Trump examined his papers for the government and found them mainly speculative and promotional, with no workable new principles. Most papers went to the Nikola Tesla Museum in Belgrade, and the FBI released its files.","'Free energy' that makes more power than it takes in would break the law of conservation of energy, which has never failed a test."],
+  test:"Look up the Nikola Tesla Museum in Belgrade, which holds his papers today, and what researchers have found in them.",
+  note:"Tesla's real inventions changed the world. The legend of hidden ones grew from his showmanship and the secrecy of wartime."}
 );

@@ -1,4 +1,4 @@
-/* Theme: Alien beings (28 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Alien beings (30 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Interdimensional beings",c:5,v:1,w:"From 1947; popular since the 1970s",
   m:[{"t":"svg","k":"idim","c":"Illustration: the claim of beings stepping in from another dimension, next to how physics uses the word: extra dimensions, if they exist, are tiny and hidden."}],
@@ -181,5 +181,19 @@ T.push(
   claim:"Humans have 46 chromosomes while other great apes have 48. That missing pair proves someone, usually said to be aliens or the Anunnaki, spliced our DNA to create humans.",
   ev:["The fusion is real. In 1991 geneticists found the spot where two ancestral ape chromosomes joined end to end to make human chromosome 2.","It left clear traces: leftover chromosome end-caps (telomeres) in the middle, and a second, switched-off centromere. Those are the marks of an ordinary fusion, which also happens in other animals and sometimes in people today.","The joined chromosome lines up band for band with two separate chimpanzee chromosomes. That match is the evidence for shared ancestry, not against it.","A fusion moves existing genes together; it does not add new ones. Nothing in it looks like designed or edited DNA.","The alien reading takes a famous piece of evidence for evolution and turns it upside down, often pairing it with Zecharia Sitchin's Anunnaki story."],
   test:"Look at a side-by-side picture of human chromosome 2 next to chimpanzee chromosomes 2A and 2B, and match up the bands yourself.",
-  note:"Chromosome 2 is one of the clearest stories in genetics. It tells us about our ape ancestors, not about visitors."}
+  note:"Chromosome 2 is one of the clearest stories in genetics. It tells us about our ape ancestors, not about visitors."},
+ {n:"The Wow! signal",c:5,v:0,w:"15 August 1977",
+  m:[{"t":"svg","k":"wow","c":"Illustration of a computer printout column of numbers and letters with '6EQUJ5' circled and the word 'Wow!' written beside it."}],
+  src:[{"t":"Wikipedia: Wow! signal","u":"https://en.wikipedia.org/wiki/Wow!_signal"},{"t":"arXiv: Arecibo Wow! I, an astrophysical explanation for the Wow! signal (2024)","u":"https://arxiv.org/abs/2408.08513"},{"t":"National Geographic: This mysterious radio signal has puzzled astronomers for nearly 50 years","u":"https://www.nationalgeographic.com/science/article/wow-radio-signal-aliens-mystery"}],
+  claim:"In 1977 a radio telescope picked up a strong, narrow signal from space that looked exactly like an alien message, and it has never been explained.",
+  ev:["The signal is real. Ohio State's Big Ear telescope recorded it on 15 August 1977, and astronomer Jerry Ehman circled it on the printout and wrote 'Wow!'.","It lasted 72 seconds, near the 1420 MHz hydrogen line, a frequency long thought to be a natural choice for interstellar messages.","It has never been detected again despite many searches, so there is no second observation to study.","In 2024 researchers led by Abel Méndez proposed a natural cause: a cold hydrogen cloud that briefly brightened, perhaps hit by a burst from a magnetar. They found weaker, similar signals in old Arecibo data.","That idea is still being tested, so the honest answer remains open, but a natural explanation is now on the table."],
+  test:"Follow the Arecibo Wow! project's results as they come in and see whether more signals like it turn up.",
+  note:"This is how real alien hunting works: a strange signal, careful checks, and patience instead of a quick conclusion."},
+ {n:"Tabby's Star has an alien megastructure",c:5,v:2,w:"Found in 2015",
+  m:[{"t":"svg","k":"tabby","c":"Illustration of a star's brightness graph with deep, uneven dips, next to a star partly hidden by a lumpy cloud of dust."}],
+  src:[{"t":"Wikipedia: Tabby's Star","u":"https://en.wikipedia.org/wiki/Tabby%27s_Star"},{"t":"Wikipedia: Dyson sphere","u":"https://en.wikipedia.org/wiki/Dyson_sphere"}],
+  claim:"A star called Tabby's Star dims in such strange ways that it must be surrounded by a giant alien structure, like a Dyson swarm collecting its energy.",
+  ev:["The dimming is real. Volunteers in the Planet Hunters project spotted it in Kepler telescope data, and Tabetha Boyajian's team reported it in 2015. Some dips blocked over 20 percent of the light.","Astronomer Jason Wright mentioned an alien megastructure as one possibility to test, which is how the idea went viral.","Follow-up observations found the dips are deeper in blue light than in red, which is what dust does and a solid structure would not.","Most astronomers now think uneven clouds of dust explain it, though exactly where the dust comes from is still debated.","Radio searches of the star found no artificial signals."],
+  test:"Look at why colour matters: a solid panel blocks all colours equally, while fine dust blocks blue more than red.",
+  note:"Tabby's Star is a model of good science: a strange result, a wild idea taken seriously, and a test that answered it."}
 );
