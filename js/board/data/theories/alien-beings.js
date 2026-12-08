@@ -1,4 +1,4 @@
-/* Theme: Alien beings (30 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Alien beings (31 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Interdimensional beings",c:5,v:1,w:"From 1947; popular since the 1970s",
   m:[{"t":"svg","k":"idim","c":"Illustration: the claim of beings stepping in from another dimension, next to how physics uses the word: extra dimensions, if they exist, are tiny and hidden."}],
@@ -195,5 +195,12 @@ T.push(
   claim:"A star called Tabby's Star dims in such strange ways that it must be surrounded by a giant alien structure, like a Dyson swarm collecting its energy.",
   ev:["The dimming is real. Volunteers in the Planet Hunters project spotted it in Kepler telescope data, and Tabetha Boyajian's team reported it in 2015. Some dips blocked over 20 percent of the light.","Astronomer Jason Wright mentioned an alien megastructure as one possibility to test, which is how the idea went viral.","Follow-up observations found the dips are deeper in blue light than in red, which is what dust does and a solid structure would not.","Most astronomers now think uneven clouds of dust explain it, though exactly where the dust comes from is still debated.","Radio searches of the star found no artificial signals."],
   test:"Look at why colour matters: a solid panel blocks all colours equally, while fine dust blocks blue more than red.",
-  note:"Tabby's Star is a model of good science: a strange result, a wild idea taken seriously, and a test that answered it."}
+  note:"Tabby's Star is a model of good science: a strange result, a wild idea taken seriously, and a test that answered it."},
+ {n:"Fast radio bursts are alien signals",c:5,v:2,w:"First found in 2007",
+  m:[{"t":"svg","k":"frb","c":"Illustration of a millisecond radio flash sweeping from high to low frequency, next to a radio dish and a microwave oven."}],
+  src:[{"t":"Wikipedia: Fast radio burst","u":"https://en.wikipedia.org/wiki/Fast_radio_burst"},{"t":"arXiv: Identifying the source of perytons at the Parkes radio telescope (2015)","u":"https://arxiv.org/abs/1504.02165v1"},{"t":"arXiv: The physical mechanisms of fast radio bursts (Zhang 2020)","u":"https://arxiv.org/pdf/2011.03500"},{"t":"Wikipedia: Peryton (astronomy)","u":"https://en.wikipedia.org/wiki/Peryton_(astronomy)"}],
+  claim:"Fast radio bursts, powerful radio flashes lasting a few thousandths of a second from far beyond our galaxy, are signals from alien civilisations, perhaps beams powering their spacecraft.",
+  ev:["The bursts are real and were first found in 2007 in old data from Australia's Parkes telescope. Thousands have been recorded since.","For a while, look-alike signals called perytons confused things. In 2015 astronomers showed perytons came from staff opening the observatory's microwave oven before it finished.","In 2020 a burst was caught from a magnetar, an extremely magnetic dead star, inside our own galaxy, which strongly suggests magnetars cause at least some, and maybe all, of them.","Some researchers did suggest alien light-sail beams as one possible source, but natural explanations now fit the evidence much better.","Some bursts repeat and others do not, so astronomers are still working out the details."],
+  test:"Look up when perytons were detected. They clustered around lunchtime, which is how the microwave was caught.",
+  note:"FRBs show the healthy path of a space mystery: wild ideas welcome, then careful checking, including one that ended at the office kitchen."}
 );

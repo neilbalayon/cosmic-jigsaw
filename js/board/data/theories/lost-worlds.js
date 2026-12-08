@@ -1,4 +1,4 @@
-/* Theme: Lost worlds and ancient mysteries (24 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Lost worlds and ancient mysteries (26 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Atlantis and Lemuria",c:8,v:3,w:"Plato, about 360 BC; Lemuria from 1864",
   m:[{"t":"svg","k":"atlantis","c":"Illustration of a sunken city of legend, with the mapped ocean floor beneath it."}],
@@ -183,5 +183,19 @@ T.push(
   claim:"The 1513 map by Ottoman admiral Piri Reis shows the coast of Antarctica without ice, which nobody could have known without aerial survey, so it must come from aliens or a lost civilisation.",
   ev:["The map is real and important: drawn in 1513 by Piri Reis from older maps, including one he said came from Columbus. It was found in Istanbul in 1929.","The Antarctica idea comes from Charles Hapgood's 1966 book Maps of the Ancient Sea Kings.","Map historians read the southern coast as South America bent eastward to fit on the parchment, a common trick in old maps.","Antarctica was first sighted in 1820, and its real coastline lies under ice that has been there for millions of years, far longer than humans have existed.","The map gets many well-known places wrong, as you would expect from the early 1500s."],
   test:"Lay a modern map of South America and Antarctica next to the Piri Reis map and see which coastline actually matches.",
-  note:"The map is a treasure of early world mapping and an important record of what Europeans knew right after Columbus."}
+  note:"The map is a treasure of early world mapping and an important record of what Europeans knew right after Columbus."},
+ {n:"The phantom time hypothesis",c:8,v:3,w:"Heribert Illig, 1991",
+  m:[{"t":"svg","k":"phantom","c":"Illustration of a timeline from AD 600 to 1000 with the years 614 to 911 cut out, and the eclipse records and tree rings that fill the gap."}],
+  src:[{"t":"Wikipedia: Phantom time conspiracy theory","u":"https://en.wikipedia.org/wiki/Phantom_time_conspiracy_theory"},{"t":"Wikipedia: Dendrochronology","u":"https://en.wikipedia.org/wiki/Dendrochronology"}],
+  claim:"Nearly 300 years of history, from AD 614 to 911, never happened. Emperor Otto III, Pope Sylvester II and others invented them, and Charlemagne was a myth, so it is really around the year 1700 now.",
+  ev:["The idea was put forward by German writer Heribert Illig in 1991.","It is contradicted by astronomy: ancient records of eclipses and other sky events only line up with modern calculations if those centuries are real. A record of Halley's comet appears where expected.","Tree-ring dating builds unbroken chains of years from overlapping wood samples and shows no missing 297 years. Radiocarbon dating agrees.","Those centuries are richly recorded outside Europe, in Tang dynasty China, the early Islamic world and the Maya, and a European fake could not have changed their records.","Historians have found nothing to support the theory, and it is widely rejected."],
+  test:"Look up a dated eclipse from the 800s in Chinese or Islamic records and check it with a modern eclipse calculator.",
+  note:"It is a fun puzzle about how we know dates at all. Answering it shows how many independent clocks history is built on."},
+ {n:"Shakespeare didn't write his plays",c:8,v:3,w:"Doubts since the mid 1800s",
+  m:[{"t":"svg","k":"shakespeare","c":"Illustration of an open folio-style book with a quill, the 1623 collection of the plays published by his fellow actors."}],
+  src:[{"t":"Wikipedia: Shakespeare authorship question","u":"https://en.wikipedia.org/wiki/Shakespeare_authorship_question"},{"t":"Wikipedia: Edward de Vere, 17th Earl of Oxford","u":"https://en.wikipedia.org/wiki/Edward_de_Vere,_17th_Earl_of_Oxford"}],
+  claim:"A glove-maker's son from Stratford could not have written the greatest works in English. The real author was a nobleman such as the Earl of Oxford, or Francis Bacon, or Christopher Marlowe.",
+  ev:["Doubts began in the mid 1800s, and the theory that Edward de Vere, Earl of Oxford, wrote the plays was launched by J. Thomas Looney in 1920.","Shakespeare's name is on the plays and poems in his lifetime, and fellow writers such as Ben Jonson named him as the author. His fellow actors collected the plays in the First Folio of 1623.","Oxford died in 1604, but several plays, such as The Tempest, draw on events and sources from after that date.","Scholars do agree Shakespeare sometimes worked with co-authors, a normal practice then; recent studies credit writers such as Marlowe and Fletcher on parts of a few plays.","Most specialists see the doubt as based on the idea that genius requires noble birth, which history does not support."],
+  test:"Read what Ben Jonson wrote about Shakespeare in the First Folio, and ask how a lifelong secret could have been kept by everyone in the London theatre world.",
+  note:"The real story, a provincial boy who became the greatest writer in the language through talent, work and a busy theatre company, is the more remarkable one."}
 );
