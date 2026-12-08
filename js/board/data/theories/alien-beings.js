@@ -1,4 +1,4 @@
-/* Theme: Alien beings (16 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Alien beings (19 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Interdimensional beings",c:5,v:1,w:"From 1947; popular since the 1970s",
   m:[{"t":"svg","k":"idim","c":"Illustration: the claim of beings stepping in from another dimension, next to how physics uses the word: extra dimensions, if they exist, are tiny and hidden."}],
@@ -86,4 +86,37 @@ T.push(
   ev:["The name comes from Liu Cixin's 2008 science fiction novel The Dark Forest, the second book of the Three-Body trilogy, adapted by Netflix in 2024. Similar ideas had been discussed by scientists and writers before.","It is one of many proposed answers to the Fermi paradox, the question of why we see no sign of aliens. Others include: life is rare, civilisations do not last long, or we have not looked enough.","The worry behind it is real. Scientists debate whether to send deliberate messages to the stars, as the 1974 Arecibo message did, and Stephen Hawking warned in 2010 that contact with an advanced civilisation could go badly for us.","SETI searches so far cover only a tiny fraction of the stars and radio frequencies, so silence cannot yet tell 'hiding' apart from 'rare' or 'not looked yet'."],
   test:"List the main answers to the Fermi paradox and ask which observation would favour each. If none can be told apart yet, the question stays open.",
   note:"As a thought experiment it is powerful, and it shapes a real policy debate. As a claim about the universe, it is a story without evidence either way."}
+);
+
+/* Added: Adam and Eve */
+T.push(
+ {n:"Adam and Eve were engineered by the Anunnaki",c:5,v:3,w:"Claimed from 1976",
+  m:[{"t":"svg","k":"adamu","c":"Illustration: a DNA helix beside a clay tablet, the two things this theory tries to join."}],
+  src:[{"t":"Wikipedia: Zecharia Sitchin","u":"https://en.wikipedia.org/wiki/Zecharia_Sitchin"},{"t":"Wikipedia: Atra-Hasis","u":"https://en.wikipedia.org/wiki/Atra-Hasis"},{"t":"Wikipedia: Human evolution","u":"https://en.wikipedia.org/wiki/Human_evolution"}],
+  claim:"Adam and Eve were not the first humans created by God but genetically engineered workers, made by the Anunnaki from Nibiru by mixing their DNA with early humans to mine gold.",
+  ev:["The idea comes from Zecharia Sitchin's 1976 book The 12th Planet, which called the first engineered human the 'Adamu'.","Real Mesopotamian myths, such as the Atrahasis epic, do tell of gods making people from clay mixed with the blood of a slain god, so that humans would do the gods' labour. They are creation stories in poetic form, not lab notes.","Specialists who read cuneiform say Sitchin's translations do not match the texts, and no Sumerian source mentions Nibiru as a planet or gene editing.","Human DNA shows a long, gradual shared history with other primates, with no sign of a sudden 'insertion' from outside."],
+  test:"Read a translation of the Atrahasis creation passage and compare it with Sitchin's retelling of the same lines.",
+  note:"This theory takes two old stories, Genesis and Sumerian myth, and blends them into a third story that neither text tells."}
+);
+
+/* Added: race myths */
+T.push(
+ {n:"Alien bloodlines among humans",c:5,v:3,w:"From the 1990s",
+  m:[{"t":"svg","k":"bloodline","c":"Illustration: a family tree with one branch drawn as 'alien', a claim no DNA test has ever supported."}],
+  src:[{"t":"Wikipedia: Reptilian conspiracy theory","u":"https://en.wikipedia.org/wiki/Reptilian_conspiracy_theory"},{"t":"Wikipedia: David Icke","u":"https://en.wikipedia.org/wiki/David_Icke"},{"t":"Wikipedia: The Protocols of the Elders of Zion","u":"https://en.wikipedia.org/wiki/The_Protocols_of_the_Elders_of_Zion"}],
+  claim:"Some families, groups or 'star races' secretly descend from aliens, such as Reptilian bloodlines that rule the world or Anunnaki royal lines.",
+  ev:["The best-known version comes from David Icke, whose 1999 book The Biggest Secret claimed shape-shifting reptilian bloodlines control the world.","Researchers and anti-hate groups note that these 'secret bloodline' stories echo older antisemitic conspiracy theories such as the Protocols of the Elders of Zion, a forgery exposed in the 1920s.","Every human genome sequenced so far is human. No non-human DNA has been found in any family.","Claims about who is or is not from an 'alien bloodline' cannot be checked, but they can be used to target real people."],
+  test:"Ask what result from a DNA test would show someone is from an 'alien bloodline', then ask why no such result has ever been published.",
+  note:"When a theory sorts people into secret bloodlines, look at who ends up cast as the villains. That usually tells you where it came from."}
+);
+
+/* Added: the Watchers */
+T.push(
+ {n:"The Watchers and the Nephilim were aliens",c:5,v:3,w:"Ancient text; alien reading from the 1960s",
+  m:[{"t":"svg","k":"giants","c":"Illustration: a 'giant skeleton' dig, the kind of image made for online photo-editing contests."}],
+  src:[{"t":"National Geographic: 'Skeleton of giant' is internet photo hoax (2007)","u":"https://www.nationalgeographic.com/history/article/skeleton-giant-photo-hoax"},{"t":"Snopes: Giant human skeleton photographs","u":"https://www.snopes.com/fact-check/giant-human-skeleton-photographs"},{"t":"Wikipedia: Nephilim","u":"https://en.wikipedia.org/wiki/Nephilim"},{"t":"Wikipedia: Watcher (angel)","u":"https://en.wikipedia.org/wiki/Watcher_(angel)"}],
+  claim:"The Watchers of the Book of Enoch were aliens who bred with humans, their giant children the Nephilim really existed, and photos of giant skeletons prove it.",
+  ev:["Genesis 6 briefly mentions the Nephilim, and the Book of Enoch expands the story: 200 Watchers descend, teach forbidden knowledge and father giants. Ancient astronaut writers from the 1960s onward recast the Watchers as aliens.","The famous 'giant skeleton' photos are digital fakes. Many began as entries in online Photoshop contests and have been shared as real since about 2004.","National Geographic reported in 2007 that it had never discovered ancient giant humans, despite stories using its name.","Bones that long would break under a giant's own weight, and no giant human skeleton has ever been found in any museum or dig."],
+  test:"Run a reverse image search on any viral 'giant skeleton' photo and look for the original contest entry.",
+  note:"For many believers the Watchers story is about spiritual rebellion, not spacecraft. The alien reading and the fake photos are modern additions."}
 );

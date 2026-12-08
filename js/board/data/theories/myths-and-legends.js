@@ -1,4 +1,4 @@
-/* Theme: Myths and legends (15 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Myths and legends (24 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Bakunawa and the seven moons",c:9,v:3,w:"Pre-colonial Philippines",
   m:[{"t":"svg","k":"bakunawa","c":"Illustration: the sea serpent Bakunawa rising to swallow the Moon, as told in Visayan myth."}],
@@ -109,4 +109,83 @@ T.push(
   ev:["Greek writers described Hyperborea, a land of eternal spring 'beyond the north wind', home to a happy people. It was a place of legend, never visited.","Gerardus Mercator's famous 1595 map of the Arctic shows four islands around a black magnetic rock at the pole, Rupes Nigra, based on a lost medieval travel book. It tried to explain why compasses point north.","The North Pole sits on a frozen ocean about 4 km deep. The submarine USS Nautilus passed beneath it in 1958, and Russia planted a flag on the seabed there in 2007.","Compasses point to the magnetic north pole because Earth's molten iron core acts like a giant magnet, not because of a mountain."],
   test:"Compare Mercator's 1595 Arctic map with a modern satellite image of the Arctic Ocean.",
   note:"Old maps filled unknown places with their best guesses. Mercator was honest about using a lost source; later legends forgot that part."}
+);
+
+/* Added: Adam and Eve */
+T.push(
+ {n:"Science found the real Adam and Eve",c:9,v:2,w:"Headlines since 1987",
+  m:[{"t":"svg","k":"mteve","c":"Diagram: many family lines from long ago, of which only one mother's and one father's line survive in everyone today."}],
+  src:[{"t":"Nature: Studies re-date 'Y-chromosome Adam' and 'mitochondrial Eve' (2013)","u":"https://www.nature.com/articles/nature.2013.13478"},{"t":"Stanford Medicine: Common genetic ancestors lived during roughly the same time period (2013)","u":"https://med.stanford.edu/news/all-news/2013/08/common-genetic-ancestors-lived-during-roughly-same-time-period-scientists-find.html"},{"t":"Wikipedia: Mitochondrial Eve","u":"https://en.wikipedia.org/wiki/Mitochondrial_Eve"},{"t":"Wikipedia: Y-chromosomal Adam","u":"https://en.wikipedia.org/wiki/Y-chromosomal_Adam"}],
+  claim:"Genetic studies have proven that all humans come from one first man and one first woman, a scientific Adam and Eve.",
+  ev:["Geneticists really do talk about 'mitochondrial Eve' and 'Y-chromosomal Adam'. In 1987 researchers first traced everyone's mitochondrial DNA, passed from mother to child, back to one woman in Africa.","She is not the first woman. She is the most recent woman whose mitochondrial line survives in everyone alive today. Other women of her time also have living descendants through other parts of their DNA.","The 'Adam' is the same idea for the Y chromosome, passed from father to son. He was not the only man alive either, and estimates of when the two lived have varied widely; studies in 2013 suggested they may have lived in roughly the same era, well over 100,000 years ago, though not as a couple.","The amount of genetic variety in humans today points to an ancestral population of thousands of people, not two."],
+  test:"Draw your own family tree back five generations and count how many great-great-great-grandparents you have: 32. Only one of them passed you your mitochondria.",
+  note:"For believers, Adam and Eve are a matter of faith, and many read Genesis in different ways. The scientific 'Adam and Eve' are a useful nickname, not a test of that faith either way."},
+ {n:"The Garden of Eden has been found",c:9,v:1,w:"Searched for over centuries",
+  m:[{"t":"svg","k":"eden","c":"Illustration: a garden where one river splits into four, as Genesis describes."}],
+  src:[{"t":"National Geographic: Where is the Garden of Eden?","u":"https://www.nationalgeographic.com/history/article/where-is-garden-of-eden-location"},{"t":"Bible and Interpretation: The Garden of Eden","u":"https://bibleinterp.arizona.edu/articles/2009/10/eden357918"},{"t":"Wikipedia: Juris Zarins","u":"https://en.wikipedia.org/wiki/Juris_Zarins"},{"t":"Wikipedia: Garden of Eden","u":"https://en.wikipedia.org/wiki/Garden_of_Eden"}],
+  claim:"The Garden of Eden was a real place on Earth, and researchers have finally located it: under the Persian Gulf, at Göbekli Tepe in Turkey, in Africa, or even at the North Pole.",
+  ev:["Genesis says one river flowed out of Eden and split into four: the Tigris, the Euphrates, the Pishon and the Gihon. The first two are well known; the other two have never been identified.","Archaeologist Juris Zarins argued that Eden lay at the head of the Persian Gulf, on land that was dry during the Ice Age and later flooded as sea levels rose.","Other proposals range from southern Turkey and Ethiopia to Missouri, and in 1885 one writer even placed Eden at the North Pole.","There is no independent text or object that confirms a single location, so each proposal fits some details and not others."],
+  test:"Take one proposed location and check it against all four rivers in Genesis 2. See how many it can actually match.",
+  note:"Most scholars place the story's setting in or around Mesopotamia, which fits the two rivers we know. Whether Eden was a real garden is a question for faith; where its story was told is a question for history."}
+);
+
+/* Added: race myths */
+T.push(
+ {n:"Human races were created separately",c:9,v:3,w:"1800s, still repeated",
+  m:[{"t":"svg","k":"onefamily","c":"Illustration: human faces of many colours linked by one shared family tree."}],
+  src:[{"t":"Wikipedia: Polygenism","u":"https://en.wikipedia.org/wiki/Polygenism"},{"t":"Wikipedia: Samuel George Morton","u":"https://en.wikipedia.org/wiki/Samuel_George_Morton"},{"t":"Wikipedia: Human genetic variation","u":"https://en.wikipedia.org/wiki/Human_genetic_variation"}],
+  claim:"The different human races were created separately, or are different species, rather than one human family.",
+  ev:["This idea, called polygenism, was popular with some 19th-century scientists, such as Samuel George Morton, who collected skulls to rank races.","It was used to defend slavery and colonial rule, and Morton's rankings reflected his assumptions more than his measurements.","Genetics shows all humans are one species, about 99.9% identical in DNA, with a recent shared origin in Africa. Human differences change gradually across the world rather than falling into separate boxes.","Most scientists today see race categories as social labels rather than distinct biological groups."],
+  test:"Compare a world map of skin colour with a map of other traits, such as blood types: the patterns do not line up into separate 'races'.",
+  note:"Myths and faiths about the first humans, from Adam and Eve to many creation stories, almost all tell of one shared human family. On that point, genetics agrees."}
+);
+
+/* Added: the Bible's 'missing' books */
+T.push(
+ {n:"The Book of Enoch was removed from the Bible",c:9,v:2,w:"Written about 300 to 100 BC",
+  m:[{"t":"svg","k":"enoch","c":"Illustration: an old scroll fragment, like the Aramaic pieces of Enoch found among the Dead Sea Scrolls."}],
+  src:[{"t":"Wikipedia: Book of Enoch","u":"https://en.wikipedia.org/wiki/Book_of_Enoch"},{"t":"Biblical Archaeology Society: Aramaic fragment of 1 Enoch from Qumran","u":"https://library.biblicalarchaeology.org/images/bsbr030201900ljpg/"},{"t":"EBSCO Research Starters: Book of Enoch","u":"https://www.ebsco.com/research-starters/literature-and-writing/book-enoch"}],
+  claim:"The Book of Enoch was a true book of the Bible that church leaders removed and hid because it reveals forbidden secrets about angels, giants and the heavens.",
+  ev:["The Book of Enoch, or 1 Enoch, is a real ancient Jewish text, a collection written by several authors over a few centuries before Jesus. It tells of the Watchers, angels who came down and fathered giants, and of Enoch's journeys through the heavens.","It was widely read: copies were found among the Dead Sea Scrolls, and the New Testament letter of Jude quotes it by name (Jude 1:14 to 15).","It was never part of the Jewish Bible, and most Christian churches did not include it. It was not hidden, though: the Ethiopian Orthodox Tewahedo Church kept it as scripture and preserved the full text in the Ge'ez language.","Anyone can read it today in many English translations. It is often included in collections called the Pseudepigrapha."],
+  test:"Read Jude 1:14 to 15 and then 1 Enoch 1:9 side by side to see the quotation for yourself.",
+  note:"The real story is not a cover-up but a debate: different communities made different choices about which books were scripture, and some still disagree today."},
+ {n:"The Council of Nicaea removed books from the Bible",c:9,v:3,w:"Myth spread from the 1700s; popular since 2003",
+  m:[{"t":"svg","k":"canon","c":"Illustration: a shelf of ancient books, where different churches keep slightly different collections."}],
+  src:[{"t":"Crossway: 5 myths about how we got the Bible","u":"https://crossway.org/articles/5-myths-about-how-we-got-the-bible"},{"t":"The Gospel Coalition: Did Nicaea create the canon?","u":"https://www.thegospelcoalition.org/article/nicaea-canon/"},{"t":"Wikipedia: Development of the Christian biblical canon","u":"https://en.wikipedia.org/wiki/Development_of_the_Christian_biblical_canon"},{"t":"Wikipedia: Nag Hammadi library","u":"https://en.wikipedia.org/wiki/Nag_Hammadi_library"}],
+  claim:"In 325 AD the Emperor Constantine and the Council of Nicaea chose which books went into the Bible and banned or burned the rest, including the most revealing ones.",
+  ev:["The Council of Nicaea debated the nature of Christ and produced the Nicene Creed. Its surviving records say nothing about which books belong in the Bible.","The myth is old: the writer Voltaire joked in the 1700s about bishops choosing books by seeing which fell off a table, and the novel The Da Vinci Code made it famous in 2003.","The list of books grew gradually through use over several centuries, and churches still differ: Catholic and Orthodox Bibles include books such as Tobit and the Maccabees that most Protestant Bibles leave out, and the 1611 King James Bible itself printed them in a separate section.","Texts that did not make it, such as the Gospel of Thomas found at Nag Hammadi in 1945, are published and widely studied today. As for 'explicit' passages, the sensual love poem the Song of Songs was never removed and is in every Bible."],
+  test:"Compare the table of contents of a Catholic, a Protestant and an Ethiopian Orthodox Bible. The differences show a long, open debate rather than one secret decision.",
+  note:"How the Bible came together is a fascinating story of communities, languages and centuries, and it is better documented than the myth suggests."}
+);
+
+/* Added: the great flood */
+T.push(
+ {n:"Noah's flood covered the whole Earth",c:9,v:3,w:"Genesis written about 600 to 400 BC",
+  m:[{"t":"svg","k":"ark","c":"Illustration: a lone ark on endless water, the picture of a world-wide flood."}],
+  src:[{"t":"Wikipedia: Genesis flood narrative","u":"https://en.wikipedia.org/wiki/Genesis_flood_narrative"},{"t":"Wikipedia: Flood geology","u":"https://en.wikipedia.org/wiki/Flood_geology"},{"t":"Wikipedia: Gilgamesh flood myth","u":"https://en.wikipedia.org/wiki/Gilgamesh_flood_myth"}],
+  claim:"A single flood once covered every mountain on Earth, and the rocks and fossils we see today were laid down by it.",
+  ev:["The story of Noah is told in Genesis, and a similar story appears in the Quran. An older version is in Mesopotamian writing: the Epic of Gilgamesh tells of Utnapishtim, who built a boat, saved the animals and sent out birds to find land.","In 1872 George Smith, a self-taught assistant at the British Museum, read that flood tablet and showed it was older than the written Genesis. The tablet copy dates to the 7th century BC and draws on the even older Atrahasis story.","Early geologists, many of them clergymen, expected to find the flood in the rocks. By the 1830s they concluded the layers had built up over immense spans of time, not in one year.","There is not enough water on Earth to cover Everest, and fossils sit in a clear order, layer by layer, which a single flood could not sort."],
+  test:"Look at a road cut or cliff with many rock layers. Count how many show ripples, dried mud cracks or old soils: each one needed dry land or calm water between floods.",
+  note:"For believers the story carries meaning about justice, mercy and new beginnings. Treating it as geology is a separate claim, and the rocks do not support it."},
+ {n:"Flood myths everywhere prove one real flood",c:9,v:2,w:"Told on every inhabited continent",
+  m:[{"t":"svg","k":"floodmyths","c":"Illustration: rising seas around many coasts, the real reason flood stories are everywhere."}],
+  src:[{"t":"Wikipedia: Flood myth","u":"https://en.wikipedia.org/wiki/Flood_myth"},{"t":"Wikipedia: Matsya (Manu and the flood)","u":"https://en.wikipedia.org/wiki/Matsya"},{"t":"Wikipedia: Great Flood (China)","u":"https://en.wikipedia.org/wiki/Great_Flood_(China)"},{"t":"Wikipedia: Early Holocene sea level rise","u":"https://en.wikipedia.org/wiki/Early_Holocene_sea_level_rise"}],
+  claim:"Because cultures all over the world tell of a great flood, there must have been one global flood that everyone remembers.",
+  ev:["Flood stories really are widespread: Noah, Utnapishtim, Manu warned by the fish Matsya in India, Deucalion in Greece, and Gun and Yu taming the waters in China.","The stories differ a great deal. Some are about a sinful world, some about taming rivers, some about a single valley.","Floods are the most common natural disaster, and most people have always lived beside rivers and coasts, so many separate flood stories are expected.","There was also a real, slow flood: as the ice age ended, sea level rose by more than 100 metres, drowning coastlines people had lived on. That took thousands of years, not forty days."],
+  test:"Compare three flood stories side by side. Note who survives, why the flood came and how it ends, and see how different they really are.",
+  note:"Shared stories can come from shared experiences, not one shared event. People everywhere lived through floods."},
+ {n:"Noah's Ark has been found on Mount Ararat",c:9,v:3,w:"Durupınar site spotted 1959",
+  m:[{"t":"svg","k":"arkrock","c":"Illustration: a boat-shaped mound of earth on a mountain slope."}],
+  src:[{"t":"Wikipedia: Durupınar site","u":"https://en.wikipedia.org/wiki/Durup%C4%B1nar_site"},{"t":"Wikipedia: Searches for Noah's Ark","u":"https://en.wikipedia.org/wiki/Searches_for_Noah%27s_Ark"}],
+  claim:"A boat-shaped formation near Mount Ararat in Turkey is the remains of Noah's Ark.",
+  ev:["The Durupınar site is a boat-shaped mound about 30 km from Mount Ararat. It was noticed on a Turkish air force photo in 1959 and promoted as the Ark by searchers such as Ron Wyatt.","Geologists, including one who had once believed in it, studied it and called it a natural rock formation shaped by mudflow and erosion. Even some creationist geologists agree.","A private team, Noah's Ark Scans, has been drilling and running radar there since 2024 and says it sees signs of a built structure. Its samples have not yet been published for independent checking.","Many other 'Ark sightings' on Ararat over the past century turned out to be rock, ice or hoaxes."],
+  test:"Watch for the results of the current drilling, and ask whether independent labs, not only the searchers, have tested the samples.",
+  note:"A shape can look like a boat without being one. The test is what it is made of, checked by people with no stake in the answer."},
+ {n:"The Black Sea flood was Noah's flood",c:9,v:0,w:"Proposed 1997; flood about 5600 BC",
+  m:[{"t":"svg","k":"blacksea","c":"Illustration: sea water pouring through a narrow strait into a lower lake."}],
+  src:[{"t":"Wikipedia: Black Sea deluge hypothesis","u":"https://en.wikipedia.org/wiki/Black_Sea_deluge_hypothesis"},{"t":"Woods Hole Oceanus: Noah's Not-so-big Flood (2009)","u":"https://www.whoi.edu/oceanus/feature/noahs-not-so-big-flood"}],
+  claim:"When the Mediterranean broke through into the Black Sea, a sudden flood drowned early farming villages and became the memory behind Noah and Gilgamesh.",
+  ev:["This is a real scientific proposal. Marine geologists William Ryan and Walter Pitman suggested in 1997 that seawater burst into a lower freshwater lake about 7,600 years ago.","Their evidence came from sediment cores and drowned shorelines on the sea floor showing a fast change from fresh to salt water.","Other researchers disagree about how big and fast it was. A 2009 study argued the lake was only about 30 metres lower, so the flood covered far less land than first thought.","Linking it to Noah or Gilgamesh is a guess. The geology can be tested; the link to the stories cannot."],
+  test:"Look at a map of the Bosporus and imagine the sea level 30 or 80 metres lower. Which coasts would have been dry land?",
+  note:"A good example of real science taking on a legend: the flood itself is debated with evidence, while the Noah connection stays an idea."}
 );

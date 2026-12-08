@@ -6,17 +6,23 @@ const ncount=n=>LINKS.filter(l=>l[0]===n||l[1]===n).length+NODES.filter(x=>x.to.
 function relate(a,b){/* explain how a and b connect, or '' */
  if(TI[a]!=null&&TI[b]!=null){const l=LINKS.find(l=>(l[0]===a&&l[1]===b)||(l[0]===b&&l[1]===a));return l?`<span class="lt" style="color:${LT[l[2]].c}">${LT[l[2]].n}</span> ${l[3]}`:''}
  const nd=NODES[NI[a]]||NODES[NI[b]],th=TI[a]!=null?a:b;
- if(nd&&TI[th]!=null&&nd.to.includes(th))return nd.k==='fig'?`<span class="lt" style="color:#ffd76a">${nd.rel||'Proposed or spread by'}</span> ${nd.n}: ${nd.d}`:`<span class="lt" style="color:#7fd8ff">Checked by</span> ${nd.n}: ${nd.d}`;
+ if(nd&&TI[th]!=null&&nd.to.includes(th))return nd.k==='rel'?`<span class="lt" style="color:#f6e7b8">In the cosmology of</span> ${nd.n}: ${nd.d}`:nd.k==='fig'?`<span class="lt" style="color:#ffd76a">${nd.rel||'Proposed or spread by'}</span> ${nd.n}: ${nd.d}`:`<span class="lt" style="color:#7fd8ff">Checked by</span> ${nd.n}: ${nd.d}`;
  return''}
-function conns(name){const ls=LINKS.filter(l=>l[0]===name||l[1]===name),fg=NODES.filter(x=>x.k==='fig'&&x.to.includes(name)),ck=NODES.filter(x=>x.k==='chk'&&x.to.includes(name));let h='';
+function conns(name){const ls=LINKS.filter(l=>l[0]===name||l[1]===name),fg=NODES.filter(x=>x.k==='fig'&&x.to.includes(name)),ck=NODES.filter(x=>x.k==='chk'&&x.to.includes(name)),rl=NODES.filter(x=>x.k==='rel'&&x.to.includes(name));let h='';
  if(fg.length)h+=`<h4>People involved</h4><div class="chips">${fg.map(x=>`<button class="jump fig" data-n="${x.n}">${x.n}</button>`).join('')}</div>`;
  if(ls.length)h+=`<h4>Connected theories</h4><ul class="cx">${ls.map(l=>{const o=l[0]===name?l[1]:l[0],ty=LT[l[2]];return`<li><button class="jump" data-t="${o}">${o}</button> <span class="lt" style="color:${ty.c}">${ty.n}</span><br>${l[3]}</li>`}).join('')}</ul>`;
+ if(rl.length)h+=`<h4>Related faith traditions</h4><div class="chips">${rl.map(x=>`<button class="jump rel" data-n="${x.n}">${x.n}</button>`).join('')}</div>`;
  if(ck.length)h+=`<h4>Who checked it</h4><div class="chips">${ck.map(x=>`<button class="jump chk" data-n="${x.n}">${x.n}</button>`).join('')}</div>`;
  if(!h)h='<h4>Connections</h4><p style="color:var(--dim)">No strong links to other theories on this map.</p>';return h}
-function showNode(j){const x=NODES[j],fig=x.k==='fig';
+function showNode(j){const x=NODES[j],fig=x.k==='fig';if(x.k==='rel')return showFaith(j);
  card.classList.add('open');card.innerHTML=`<button class="x" type="button" aria-label="Close case file">×</button><div class="meta"><span style="color:${fig?'#ffd76a':'#7fd8ff'};font-weight:600">${fig?'Person behind the idea':'Evidence checker'}</span><span>· ${x.w}</span></div><button class="share" type="button">Copy link</button><h3>${x.n}</h3><p>${x.d}</p>
  <h4>${fig?'Ideas they proposed or spread':'Theories this evidence tests'}</h4><ul class="cx">${x.to.map(n=>{const t=T[TI[n]];return`<li><button class="jump" data-t="${n}">${n}</button> <span class="pill" style="color:${V[t.v].c}">${V[t.v].n}</span></li>`}).join('')}</ul>
  <div class="try">${fig?'Follow the strings: tracing a claim back to the person who first made it often explains more than the claim itself.':'These are observations anyone can look up or repeat.'}</div>`;card.scrollTop=0}
+function showFaith(j){const x=NODES[j];
+ card.classList.add('open');card.innerHTML=`<button class="x" type="button" aria-label="Close case file">×</button><div class="meta"><span style="color:#f6e7b8;font-weight:600">Faith and the cosmos</span><span>· ${x.w}</span></div><button class="share" type="button">Copy link</button><h3>${x.n}</h3><span class="pill" style="color:#f6e7b8">Not rated</span>
+ <h4>How it pictures the universe</h4><p>${x.d}</p>${x.more?`<ul>${x.more.map(e=>`<li>${e}</li>`).join('')}</ul>`:''}
+ <h4>Linked pieces on the map</h4><ul class="cx">${x.to.map(n=>{const t=T[TI[n]];return`<li><button class="jump" data-t="${n}">${n}</button> <span class="pill" style="color:${V[t.v].c}">${V[t.v].n}</span></li>`}).join('')}</ul>
+ <div class="try">Faith traditions sit outside the rings on purpose. They are beliefs to understand, not claims to test. The strings show which theories, myths and legends borrow from or echo this tradition.</div>${x.src?`<h4>Sources</h4><ul class="srcs">${x.src.map(s=>`<li><a href="${s.u}" target="_blank" rel="noopener">${s.t}</a></li>`).join('')}</ul>`:''}`;card.scrollTop=0}
 function showTrail(k){const tr=TRAILS[k];
  card.classList.add('open');card.innerHTML=`<button class="x" type="button" aria-label="Close case file">×</button><div class="meta"><span style="color:var(--amber);font-weight:600">Investigation trail</span><span>· ${tr.steps.length} steps</span></div><button class="share" type="button">Copy link</button><h3>${tr.n}</h3><p style="color:var(--dim)">${tr.d}</p>
  <ol class="steps">${tr.steps.map((s,i)=>{let why='';for(let j=i-1;j>=0&&!why;j--)why=relate(tr.steps[j],s);const isT=TI[s]!=null,c=isT?'':NODES[NI[s]].k;
@@ -45,7 +51,7 @@ function show(i){const t=T[i],c=CATS[t.c],v=V[t.v];
 function intro(){card.classList.remove('open');card.innerHTML=`<div class="meta">${T.length} theories · ${CATS.length} themes · 4 rings</div><h3>How to read the map</h3>
  <p style="color:var(--dim)">Pieces closer to the centre are better supported by evidence. Inner rings hold real open questions; the outer ring holds claims that have failed checks you can repeat yourself.</p>
  <h4>Rings, inside out</h4><ul>${V.map(v=>`<li><b style="color:${v.c}">${v.n}</b>: ${v.d}</li>`).join('')}</ul>
- <h4>Investigation strings</h4><ul><li>Coloured strings link theories that feed, borrow from or get confused with each other.</li><li><b style="color:#ffd76a">Gold diamonds above</b> are the people who proposed or spread an idea. Their names appear when you open a case or zoom in.</li><li><b style="color:#7fd8ff">Blue boxes below</b> are the sources that checked it.</li></ul>
+ <h4>Investigation strings</h4><ul><li>Coloured strings link theories that feed, borrow from or get confused with each other.</li><li><b style="color:#ffd76a">Gold diamonds above</b> are the people who proposed or spread an idea. Their names appear when you open a case or zoom in.</li><li><b style="color:#7fd8ff">Blue boxes below</b> are the sources that checked it.</li><li><b style="color:#f6e7b8">Cream rings around the edge</b> are faith traditions. They are not rated: they show how each faith pictures the universe and which pieces borrow from it.</li></ul>
  <div class="try">Click any label to open its case file, or follow one of the trails under the map.</div>`}
 intro();
 {const b=document.getElementById('boot');window.__booted=()=>{if(b&&!b.classList.contains('done')){b.classList.add('done');setTimeout(()=>b.remove(),900)}};if(!window.THREE)window.__booted();setTimeout(window.__booted,6000)}
@@ -70,7 +76,7 @@ function runSearch(){const v=qIn.value.trim().toLowerCase();if(!v)return;
 qIn.addEventListener('change',runSearch);qIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runSearch()}});
 addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();qIn.focus()}});
 /* stats */
-document.getElementById('stats').innerHTML=[[T.length,'theories'],[NODES.filter(x=>x.k==='fig').length,'people'],[NODES.filter(x=>x.k==='chk').length,'checkers'],[LINKS.length,'connections'],[TRAILS.length,'trails']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+document.getElementById('stats').innerHTML=[[T.length,'theories'],[NODES.filter(x=>x.k==='fig').length,'people'],[NODES.filter(x=>x.k==='chk').length,'checkers'],[NODES.filter(x=>x.k==='rel').length,'faiths'],[LINKS.length,'connections'],[TRAILS.length,'trails']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
 /* panel toggle */
 let relayout=()=>{};
 {const app=document.getElementById('app'),pt=document.getElementById('ptog'),lab=pt.querySelector('span');
@@ -99,8 +105,8 @@ gvEl.innerHTML=`<button data-v="-1" aria-pressed="true">All</button>`+V.map((v,k
 function filterGrid(){const q=gq.value.trim().toLowerCase();let n=0;grid.querySelectorAll('.t').forEach(b=>{const t=T[+b.dataset.i];const ok=(gv<0||t.v===gv)&&(!q||(t.n+' '+t.claim).toLowerCase().includes(q));b.hidden=!ok;if(ok)n++});gc.textContent=`${n} of ${T.length}`}
 gq.addEventListener('input',filterGrid);gvEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gv=+b.dataset.v;gvEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));filterGrid()});filterGrid();
 document.getElementById('lg2').innerHTML=Object.values(LT).map(x=>`<span><i style="background:${x.c}"></i>${x.n}</span>`).join('')+
- `<span><i style="background:#ffd76a"></i>Proposed or spread by</span><span><i style="background:#7fd8ff"></i>Checked by</span>`+
- `<label><input type="checkbox" id="lyL" checked> Theory strings</label><label><input type="checkbox" id="lyF" checked> People</label><label><input type="checkbox" id="lyC" checked> Checkers</label>`;
+ `<span><i style="background:#ffd76a"></i>Proposed or spread by</span><span><i style="background:#7fd8ff"></i>Checked by</span><span><i style="background:#f6e7b8"></i>In the cosmology of</span>`+
+ `<label><input type="checkbox" id="lyL" checked> Theory strings</label><label><input type="checkbox" id="lyF" checked> People</label><label><input type="checkbox" id="lyC" checked> Checkers</label><label><input type="checkbox" id="lyR" checked> Faiths</label>`;
 const pressTrail=k=>{trSel.value=k<0?'':String(k)};
 
 /* connection finder: shortest chain between any two pieces */

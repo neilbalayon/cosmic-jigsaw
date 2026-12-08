@@ -232,3 +232,5 @@ body{background:#07090f}
 .band .wrap{position:relative}
 .about .stats>div,.legend>div,.cols>div,.gfilter{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 14px!important}.grid .t .frame{padding:5px}.grid .t h3{font-size:13px}.grid .t p{display:none}.mk-big{font-size:clamp(56px,19vw,90px)}}
+.k-rel{width:9px;height:9px;border:2px solid #f6e7b8;border-radius:50%;box-sizing:border-box}
+.card button.jump.rel{border-color:#f6e7b8;color:#f6e7b8}

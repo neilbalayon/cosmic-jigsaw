@@ -1,4 +1,4 @@
-/* Theme: Aliens and cover-ups (17 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Aliens and cover-ups (18 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Ancient astronauts",src:[{"t": "Wikipedia: Ancient astronauts", "u": "https://en.wikipedia.org/wiki/Ancient_astronauts"}, {"t": "Wikipedia: Diary of Merer", "u": "https://en.wikipedia.org/wiki/Diary_of_Merer"}, {"t": "Wikipedia: Giza pyramid complex", "u": "https://en.wikipedia.org/wiki/Giza_pyramid_complex"}],m:[{"t": "svg", "k": "pyramid", "c": "Illustration of how the Giza pyramids were built, based on archaeological finds."}],c:3,v:3,w:"Popular since the 1960s",
   claim:"Aliens built the pyramids and other ancient monuments.",
@@ -116,4 +116,15 @@ T.push(
   ev:["The claim went viral after physicist Hal Puthoff discussed alleged government recovery programs on The Diary of a CEO podcast, as the 2026 UFO files were being released.","Puthoff is a real figure in this history: he ran the CIA-funded remote viewing research in the 1970s and later worked on Pentagon UFO studies.","The released files themselves draw no such conclusion, and no specimen, body or document showing four species has been made public."],
   test:"When a podcast guest describes secret programs, ask what document or object they can point to that someone else can check.",
   note:"Long careers in secret programs give a speaker authority. They do not replace evidence the rest of us can see."}
+);
+
+/* Added: forbidden books */
+T.push(
+ {n:"The Vatican hides forbidden books",c:3,v:2,w:"Index of banned books 1559 to 1966",
+  m:[{"t":"svg","k":"vault","c":"Illustration: endless archive shelves, the 'secret' archive that is really a private one."}],
+  src:[{"t":"Wikipedia: Vatican Apostolic Archive","u":"https://en.wikipedia.org/wiki/Vatican_Apostolic_Archive"},{"t":"Reuters via The Jakarta Post: 'Secret' no more, Pope renames Vatican archives (2019)","u":"https://www.thejakartapost.com/life/2019/10/29/secret-no-more-pope-renames-historic-vatican-archives"},{"t":"Wikipedia: Index Librorum Prohibitorum","u":"https://en.wikipedia.org/wiki/Index_Librorum_Prohibitorum"}],
+  claim:"The Vatican's secret archive hides forbidden books proving aliens, lost civilisations or the truth about the universe.",
+  ev:["The Church really did ban books. Its Index of Forbidden Books ran from 1559 to 1966 and for a time included works by Copernicus and Galileo arguing that Earth moves around the Sun.","The 'Secret Archive' was named with a Latin word closer to 'private', and Pope Francis renamed it the Vatican Apostolic Archive in 2019.","It has been open to scholars since 1881, and more than a thousand researchers use it each year. Some recent papers stay closed, as in most government archives.","No researcher has ever reported finding alien or lost-civilisation records there."],
+  test:"Look up which famous science books were on the Index, and when they came off it. The real history is more interesting than the rumour.",
+  note:"Banning Galileo's book was a real mistake the Church has since acknowledged. Admitting that is different from hiding aliens."}
 );

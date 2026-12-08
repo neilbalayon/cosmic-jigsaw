@@ -1,4 +1,4 @@
-/* Theme: Spirits and the unseen (10 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Spirits and the unseen (17 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Ghosts and spirits",c:6,v:2,w:"In every culture; ghost hunting TV since the 2000s",
   m:[{"t":"svg","k":"ghost","c":"Illustration: a 'presence' in a room, next to what researchers measured in some hauntings: a fan putting out sound too low to hear."}],
@@ -74,4 +74,65 @@ T.push(
   ev:["The Global Consciousness Project, started in 1998 by Roger Nelson, runs a network of random number generators and looks for unusual output during major events.","Critics point out that researchers chose which events and time windows to analyse, which makes a pattern easy to find by chance.","Telepathy tests such as the Ganzfeld experiments have produced mixed results that shrink or vanish under stricter conditions, and a famous 2011 study of 'feeling the future' failed to replicate."],
   test:"Before the next big world event, write down exactly which time window and measure you will check. Then check only that.",
   note:"These studies pushed psychology to adopt better habits, such as registering methods in advance. That is a real contribution."}
+);
+
+/* Added: forbidden books */
+T.push(
+ {n:"The Necronomicon is a real ancient book",c:6,v:3,w:"Invented 1922; 'editions' from 1977",
+  m:[{"t":"svg","k":"necro","c":"Illustration: a leather-bound 'forbidden book', the kind of prop horror fiction made famous."}],
+  src:[{"t":"Wikipedia: Necronomicon","u":"https://en.wikipedia.org/wiki/Necronomicon"},{"t":"Wikipedia: The Hound","u":"https://en.wikipedia.org/wiki/The_Hound"},{"t":"NYU ISAW Library: The Necronomicon and the misappropriation of ancient texts","u":"https://isaw.nyu.edu/library/blog/necronomicon"}],
+  claim:"The Necronomicon is a real, ancient forbidden book of dark magic, written by a 'Mad Arab', that opens doors to other dimensions.",
+  ev:["The Necronomicon was invented by horror writer H. P. Lovecraft. It first appeared in his short story 'The Hound', written in 1922 and published in 1924.","Lovecraft gave it a fake history of lost originals and banned translations, and he often had to explain to readers that he had made it up.","Books now sold as the Necronomicon are modern creations. The best known, the 'Simon' Necronomicon, appeared in 1977 and mixes pieces of Mesopotamian myth with later occult ideas."],
+  test:"Read Lovecraft's 'The Hound', which is free online, and compare its description with the 1977 'Simon' edition.",
+  note:"The Necronomicon shows how good fiction, given a convincing fake history, can be mistaken for a real forbidden book."}
+);
+
+/* Added: the third eye */
+T.push(
+ {n:"The pineal gland is a hidden third eye",c:6,v:2,w:"Descartes 1600s; Theosophy 1888",
+  m:[{"t":"svg","k":"thirdeye","c":"Illustration: a glowing pine-cone shape deep in the centre of the brain, the gland behind the 'third eye' idea."}],
+  src:[{"t":"Stanford Encyclopedia of Philosophy: Descartes and the Pineal Gland","u":"https://plato.stanford.edu/entries/pineal-gland/"},{"t":"Wikipedia: Parietal eye","u":"https://en.wikipedia.org/wiki/Parietal_eye"},{"t":"Wikipedia: Third eye","u":"https://en.wikipedia.org/wiki/Third_eye"},{"t":"Discover: The Myths of the Pineal Gland","u":"https://www.discovermagazine.com/the-myths-of-the-pineal-gland-41859"}],
+  claim:"The pineal gland in the middle of the brain is a real third eye that, once 'activated', gives psychic sight and contact with higher realms.",
+  ev:["The 'third eye' is an old spiritual idea, such as the Ajna chakra between the brows in Hindu and yogic tradition. It was a symbol of inner insight, not an organ.","In the 1600s the philosopher René Descartes called the pea-sized pineal gland the main seat of the soul. In the 1800s Theosophists linked it to the Hindu third eye, and modern 'awakening' ideas grew from there.","Some animals really do have a third eye. Lizards, frogs and especially the tuatara of New Zealand have a parietal eye on top of the head that senses light and helps set daily rhythms.","In humans the pineal gland sits deep inside the skull and makes melatonin, the sleep hormone, using light signals passed on from our two normal eyes. It has no lens and cannot see.","Popular symbols said to show the pineal gland, like the Eye of Horus or the giant bronze pine cone at the Vatican, have their own separate histories."],
+  test:"Look up a picture of a tuatara's parietal eye, then a diagram of where the human pineal gland sits, and compare.",
+  note:"Meditation and inner focus can be valuable experiences. That is different from a gland that sees."},
+ {n:"Fluoride calcifies the third eye to keep us asleep",c:6,v:3,w:"Popular online since the 1990s",
+  m:[{"t":"svg","k":"fluoride","c":"Illustration: a glass of tap water beside a brain with a small white speck, the 'brain sand' that builds up with age."}],
+  src:[{"t":"Full Fact: Fluoride toothpaste and the pineal gland","u":"https://fullfact.org/health/fluoride-toothpaste-pineal-gland/"},{"t":"Science Feedback: Insufficient evidence fluoride in toothpaste harms the pineal gland","u":"https://science.feedback.org/review/insufficient-evidence-to-support-kanye-west-claim-fluoride-in-toothpaste-harms-pineal-gland-joe-rogan-experience/"},{"t":"Wikipedia: Water fluoridation controversy","u":"https://en.wikipedia.org/wiki/Water_fluoridation_controversy"}],
+  claim:"Governments put fluoride in water and toothpaste to calcify the pineal gland, shutting down people's spiritual awakening and making them obedient.",
+  ev:["Many pineal glands harden with age: tiny calcium deposits called 'brain sand' are so common that doctors use them as a landmark on X-rays.","The idea traces back to a small 2001 study by Jennifer Luke of 11 elderly cadavers, which found fluoride collected in pineal glands that already had calcium. It did not show fluoride caused the calcium or changed how the gland worked.","Fact-checkers and dental bodies say there is no evidence that normal fluoride levels in water or toothpaste harm the pineal gland.","The real, ongoing debate about fluoride is about safe doses, for example studies on high fluoride and children's development. That is a health question, not a plot against awakening."],
+  test:"Compare how common pineal calcification is in places with and without fluoridated water. Studies find it in both.",
+  note:"A real chemical finding was stretched into a story about mind control. The health debate deserves to be judged on its own evidence."},
+ {n:"The pineal gland releases DMT, the spirit molecule",c:6,v:1,w:"Book 2000; rat studies 2013 and 2019",
+  m:[{"t":"svg","k":"dmt","c":"Illustration: a molecule diagram glowing inside a brain."}],
+  src:[{"t":"Michigan Medicine: Mystical psychedelic compound found in normal brains (2019)","u":"https://www.michiganmedicine.org/lab-report/mystical-psychedelic-compound-found-normal-brains"},{"t":"Wikipedia: N,N-Dimethyltryptamine","u":"https://en.wikipedia.org/wiki/N,N-Dimethyltryptamine"},{"t":"Wikipedia: DMT: The Spirit Molecule","u":"https://en.wikipedia.org/wiki/DMT:_The_Spirit_Molecule"}],
+  claim:"The pineal gland floods the brain with the psychedelic DMT at birth, in dreams and at death, opening a doorway to other realms.",
+  ev:["DMT is a powerful psychedelic found in many plants, and it is the active ingredient in ayahuasca.","Psychiatrist Rick Strassman gave volunteers DMT in the 1990s and, in his 2000 book DMT: The Spirit Molecule, speculated that the pineal gland makes it.","Later rat studies, which Strassman co-authored, found DMT in pineal fluid (2013) and found brain cells able to make it, including outside the pineal gland, in areas for learning and memory (2019).","Nobody has shown that a human pineal gland releases enough DMT to cause visions, at death or any other time. The researchers say they do not yet know what it does in the brain."],
+  test:"Note what was measured (rats, small amounts) and what is claimed (humans, visions, other realms), and ask what experiment would connect the two.",
+  note:"Finding a molecule in the brain is real science. The doorway to other realms is the untestable part."}
+);
+
+/* Added: ghosts as energy and recordings */
+T.push(
+ {n:"Places record the past: the Stone Tape theory",c:6,v:2,w:"Idea 1961; named by a 1972 BBC play",
+  m:[{"t":"svg","k":"stonetape","c":"Illustration: an old stone wall with a faint figure replaying in front of it, the 'residual haunting' idea."}],
+  src:[{"t":"Wikipedia: Stone Tape theory","u":"https://en.wikipedia.org/wiki/Stone_Tape_theory"},{"t":"Wikipedia: The Stone Tape","u":"https://en.wikipedia.org/wiki/The_Stone_Tape"},{"t":"The Quietus: The Stone Tape at 50","u":"https://thequietus.com/?p=32479"}],
+  claim:"Ghosts are not spirits but recordings: strong emotions or traumatic events are stored as energy in stone, walls or quartz and replay later as 'residual hauntings'.",
+  ev:["The idea grew from older notions of 'place memory' and psychometry, the belief that touching an object reveals its history. In his 1961 book Ghost and Ghoul, archaeologist turned parapsychologist T. C. Lethbridge suggested places could hold records of past events.","The name comes from fiction: Nigel Kneale's TV play The Stone Tape, shown on BBC Two on Christmas Day 1972, about scientists trying to play back a scream stored in a room's stones.","Real recording needs a material that can be written in an orderly way, like magnetic tape, and a device to read it back. No one has found such a record in stone or measured how emotions could write one.","Ghost hunters adopted the term after the play, and it is now widely used for repeating 'residual' sightings."],
+  test:"Ask what experiment could show a wall holding a recording, and what result would prove the idea wrong.",
+  note:"The Stone Tape is a great ghost story. Its 'science' came from the story, not the other way round."},
+ {n:"Ghosts are energy, and energy can't be destroyed",c:6,v:2,w:"Common on ghost-hunting sites",
+  m:[{"t":"svg","k":"energyghost","c":"Illustration: where a body's energy really goes: heat into the air and food for other living things."}],
+  src:[{"t":"Live Science: Do Einstein's laws prove ghosts exist?","u":"https://www.livescience.com/16951-einstein-physics-ghosts-proof.html"},{"t":"Wikipedia: Conservation of energy","u":"https://en.wikipedia.org/wiki/Conservation_of_energy"}],
+  claim:"The law of conservation of energy proves ghosts: our life energy can't be destroyed, so after death it must linger as a ghost or spirit energy.",
+  ev:["The law is real: in a closed system energy is never created or destroyed, only changed from one form to another. Ghost books often credit it to Einstein, but it was worked out in the 1840s.","The law says nothing about energy staying together in the shape of a person. A living body is constantly taking in energy as food and giving it off as heat.","After death that energy goes where everything's energy goes: heat into the surroundings, and food for bacteria, worms, plants and animals.","Physicist Brian Cox has argued that if ghosts were any kind of energy interacting with the world, particle physics experiments would have detected it."],
+  test:"Use a kitchen thermometer to see a cup of hot water cool. Where did its energy go, and did it keep the shape of the cup?",
+  note:"Energy is a precise quantity measured in joules, not a word for life or spirit. Using the physics word does not bring the physics along."},
+ {n:"Ghost hunters detect spirits with EMF meters",c:6,v:3,w:"Ghost-hunting TV from about 2004",
+  m:[{"t":"svg","k":"emf","c":"Illustration: an EMF meter lighting up next to a wall socket, the most common source of a 'spike'."}],
+  src:[{"t":"Wikipedia: God helmet","u":"https://en.wikipedia.org/wiki/God_helmet"},{"t":"Nature News: 'God helmet' study fails to replicate (2004)","u":"https://www.nature.com/news/2004/041206/full/news041206-10.html"},{"t":"Wikipedia: Ghost hunting","u":"https://en.wikipedia.org/wiki/Ghost_hunting"}],
+  claim:"Spirits give off electromagnetic energy, so a spike on an EMF meter shows a ghost is present, and magnetic fields in haunted places let us sense them.",
+  ev:["EMF meters were made to check electrical wiring and appliances. Wires, phones, fuse boxes and the meters' own movement all set them off.","Neuroscientist Michael Persinger claimed weak magnetic fields over the temples, delivered by his 'God helmet', made people sense a presence. A 2005 Swedish double-blind repeat found the feelings were predicted by how suggestible people were, not by whether the field was on.","When a 2009 Goldsmiths team built a 'haunted room' with hidden magnetic fields and infrasound, people reported odd feelings whether or not the fields were switched on.","No experiment has linked a reading to a ghost rather than to an ordinary electrical source."],
+  test:"Walk an EMF meter, or a phone app, past a wall socket, a fridge and a phone charger, then try it in an empty field.",
+  note:"A meter that responds to everything tells you about wiring, not the dead."}
 );
