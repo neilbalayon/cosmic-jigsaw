@@ -1,4 +1,4 @@
-/* Theme: Nature of the cosmos (12 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Nature of the cosmos (13 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"JWST disproved the Big Bang",src:[{"t": "Wikipedia: Big Bang", "u": "https://en.wikipedia.org/wiki/Big_Bang"}, {"t": "Physics World: the Hubble tension debate", "u": "https://physicsworld.com/a/cosmic-conflict-continues-new-data-fuel-the-hubble-tension-debate/"}],m:[{"t": "img", "s": "https://images-assets.nasa.gov/image/webb_first_deep_field/webb_first_deep_field~medium.jpg", "c": "Webb's First Deep Field (galaxy cluster SMACS 0723), July 2022. Credit: NASA, ESA, CSA, STScI"}],c:4,v:2,w:"Spread widely since 2022",
   claim:"Webb found galaxies too early and too mature, so the Big Bang is wrong and scientists are hiding it.",
@@ -80,5 +80,12 @@ T.push(
   claim:"A shooting star is a star falling from the sky.",
   ev:["Shooting stars are meteors: bits of space dust, most no bigger than a grain of sand, burning up as they hit the atmosphere at tens of kilometres per second.","Meteor showers happen when Earth passes through dust left by a comet, such as the Perseids in August from comet Swift-Tuttle and the Geminids in December.","Real stars are suns, many far bigger than ours, light-years away. One could not fall to Earth."],
   test:"Watch the Geminid meteor shower around 13 to 14 December from a dark place, and count how many you see in an hour.",
-  note:"Making a wish on a shooting star still works perfectly well."}
+  note:"Making a wish on a shooting star still works perfectly well."},
+ {n:"Wormholes are alien highways",c:4,v:2,w:"Physics idea from 1935; alien-travel claims since the 1980s",
+  m:[{"t":"svg","k":"wormhole","c":"Illustration: the textbook picture of a wormhole as a tunnel joining two folds of a bent sheet of spacetime, with a note on the exotic matter it would need."}],
+  src:[{"t":"Wikipedia: Wormhole","u":"https://en.wikipedia.org/wiki/Wormhole"},{"t":"Wikipedia: Exotic matter","u":"https://en.wikipedia.org/wiki/Exotic_matter"},{"t":"Wikipedia: Fermi paradox","u":"https://en.wikipedia.org/wiki/Fermi_paradox"}],
+  claim:"Wormholes, tunnels through space and time, are real, and aliens (or secret government programs) use them to cross the galaxy and reach Earth quickly.",
+  ev:["Wormholes are real mathematics. Einstein and Nathan Rosen found a bridge-like solution to the equations of general relativity in 1935.","That original bridge would pinch shut too fast for anything, even light, to get through.","In 1988 Kip Thorne and Michael Morris worked out what a wormhole you could travel through would need: large amounts of 'exotic' matter with negative energy, which nobody knows how to make or gather in bulk.","No wormhole has ever been detected. A 2022 experiment billed as a 'wormhole' on a Google quantum computer was a small simulation of a mathematical model, not a tunnel in space.","Physicists study wormholes because they test the limits of relativity and quantum theory, not because there is any sign aliens use them."],
+  test:"Read what the 2022 'quantum computer wormhole' experiment actually did, and compare it with how the headlines described it.",
+  note:"The science of wormholes is real, open and fascinating. The jump from 'the equations allow it' to 'aliens use them' is where it gets misread."}
 );
