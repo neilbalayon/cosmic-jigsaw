@@ -43,9 +43,11 @@ function renderNode(j){const x=NODES[j],[kn,kc]=KIND[x.k]||['Entry','#a3a1b8'];
  <ul class="cx">${cases.map(n=>`<li><button class="jump" data-t="${n}">${n}</button> <span class="cp-dim">${CATS[T[TI[n]].c].n} · ${V[T[TI[n]].v].n}</span></li>`).join('')}</ul></div></div>`;
  nav.hidden=true;pos.textContent='';mapBtn.hidden=false;document.title=x.n+' · The Cosmic Jigsaw'}
 
-function open(kind,idx,{push=true}={}){
- if(el.hidden){lastTile=document.activeElement;el.hidden=false;lock(true)}
- cur=[kind,idx];kind==='t'?renderCase(idx):renderNode(idx);el.scrollTop=0;
+let origin='cases';
+const BACK={cases:'&larr; <span class="cp-long">All </span>cases',map:'&larr; Back<span class="cp-long"> to the map</span>'};
+function open(kind,idx,{push=true,from}={}){
+ if(el.hidden){lastTile=document.activeElement;el.hidden=false;lock(true);origin=from==='map'?'map':'cases';el.querySelector('.cp-back').innerHTML=BACK[origin]}
+ cur=[kind,idx];kind==='t'?renderCase(idx):renderNode(idx);if(origin==='map')mapBtn.hidden=true;el.scrollTop=0;
  const h='#view/'+slug(kind==='t'?T[idx].n:NODES[idx].n);
  try{if(push){history.pushState({cp:1},'',h);pushed=true}else history.replaceState(history.state,'',h)}catch(e){}
  el.querySelector('.cp-back').focus({preventScroll:true})}
@@ -57,7 +59,8 @@ function close({fromHistory=false}={}){if(el.hidden)return;el.hidden=true;lock(f
 function step(d){if(!cur||cur[0]!=='t')return;const o=order(),k=o.indexOf(cur[1]);if(k<0)return;const n=o[k+d];if(n!=null)open('t',n,{push:false})}
 
 /* tile clicks open the page (ui.js calls window.openCasePage) */
-window.openCasePage=i=>open('t',i);
+window.openCasePage=(i,from)=>open('t',i,{from});
+window.openNodePage=(j,from)=>open('n',j,{from});
 
 el.addEventListener('click',ev=>{
  if(ev.target.closest('.cp-back')){close();return}
