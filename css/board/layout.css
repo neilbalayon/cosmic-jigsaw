@@ -221,6 +221,7 @@ body{background:#07090f}
 @media (prefers-reduced-motion:reduce){.tk-in{animation:none}.boot-in i{animation:none}}
 .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))!important;gap:34px 24px!important}
 .grid .t{background:none!important;border:0!important;padding:0!important;border-radius:0!important;overflow:visible!important}
+.grid .t:not([hidden]){display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;height:100%}
 .grid .t .frame{display:block;background:#f3f1ec;padding:8px;border-radius:3px;box-shadow:0 14px 34px #0009,0 0 0 1px #ffffff14;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
 .grid .t .frame .th{display:block;width:100%!important;height:auto!important;aspect-ratio:1;margin:0!important;border-radius:1px!important;object-fit:cover;background:#0b0b14}
 .grid .t:hover{transform:none!important}
