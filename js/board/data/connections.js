@@ -357,5 +357,19 @@ const LINKS=[
 ["The Maya calendar came from aliens or a lost civilisation", "Ancient astronauts", "feeds", "The same books that credit aliens with the pyramids credit them with Maya astronomy."],
 ["The Maya calendar came from aliens or a lost civilisation", "Aliens carved the Kailasa temple", "same", "Both say a real human achievement was too advanced for the people who made it."],
 ["The Maya calendar came from aliens or a lost civilisation", "Astrology and the zodiac", "confused", "Maya calendars mixed careful astronomy with ritual and omens, as many ancient sky traditions did."],
-["The Maya calendar came from aliens or a lost civilisation", "Atlantis and Lemuria", "lore", "Lost-civilisation writers often name Atlantis as the source of Maya knowledge."]
+["The Maya calendar came from aliens or a lost civilisation", "Atlantis and Lemuria", "lore", "Lost-civilisation writers often name Atlantis as the source of Maya knowledge."],
+["Chromosome 2 proves aliens engineered humans", "Adam and Eve were engineered by the Anunnaki", "same", "Both say humans were genetically made by outside beings; chromosome 2 is offered as the proof."],
+["Chromosome 2 proves aliens engineered humans", "Alien bloodlines among humans", "lore", "Both claim hidden alien DNA inside people."],
+["Chromosome 2 proves aliens engineered humans", "If we came from monkeys, why are there still monkeys?", "real", "The same chromosome fusion is part of the evidence that humans and chimps share an ancestor."],
+["Chromosome 2 proves aliens engineered humans", "Anunnaki", "feeds", "The engineering story usually credits Sitchin's Anunnaki."],
+["If we came from monkeys, why are there still monkeys?", "Science found the real Adam and Eve", "real", "Both are about what genetics really says about human origins."],
+["If we came from monkeys, why are there still monkeys?", "Human races were created separately", "confused", "Both misunderstand how human lineages branch and mix."],
+["If we came from monkeys, why are there still monkeys?", "Dinosaurs never existed", "lore", "Both are common objections to an old Earth and evolution."],
+["The stoned ape theory", "The pineal gland releases DMT, the spirit molecule", "lore", "Both credit psychedelic chemistry with unlocking the human mind."],
+["The stoned ape theory", "If we came from monkeys, why are there still monkeys?", "lore", "A fringe answer to the real question of how the human mind evolved."],
+["The stoned ape theory", "The pineal gland is a hidden third eye", "lore", "Both link altered states to a hidden human potential."],
+["The golden ratio is everywhere", "The pyramids were power plants", "lore", "Both read hidden design into the Great Pyramid's measurements."],
+["The golden ratio is everywhere", "Orion correlation theory", "same", "Both find a striking pattern by choosing which measurements to compare."],
+["The golden ratio is everywhere", "Astrology and the zodiac", "lore", "Both say a hidden cosmic order shapes people and things."],
+["The golden ratio is everywhere", "Simulation hypothesis", "lore", "Both treat a mathematical pattern as a sign of a designed universe."]
 ];
