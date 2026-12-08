@@ -14,11 +14,11 @@ function conns(name){const ls=LINKS.filter(l=>l[0]===name||l[1]===name),fg=NODES
  if(ck.length)h+=`<h4>Who checked it</h4><div class="chips">${ck.map(x=>`<button class="jump chk" data-n="${x.n}">${x.n}</button>`).join('')}</div>`;
  if(!h)h='<h4>Connections</h4><p style="color:var(--dim)">No strong links to other theories on this map.</p>';return h}
 function showNode(j){const x=NODES[j],fig=x.k==='fig';
- card.classList.add('open');card.innerHTML=`<button class="x" type="button" aria-label="Close case file">×</button><div class="meta"><span style="color:${fig?'#ffd76a':'#7fd8ff'};font-weight:600">${fig?'Person behind the idea':'Evidence checker'}</span><span>· ${x.w}</span></div><h3>${x.n}</h3><p>${x.d}</p>
+ card.classList.add('open');card.innerHTML=`<button class="x" type="button" aria-label="Close case file">×</button><div class="meta"><span style="color:${fig?'#ffd76a':'#7fd8ff'};font-weight:600">${fig?'Person behind the idea':'Evidence checker'}</span><span>· ${x.w}</span></div><button class="share" type="button">Copy link</button><h3>${x.n}</h3><p>${x.d}</p>
  <h4>${fig?'Ideas they proposed or spread':'Theories this evidence tests'}</h4><ul class="cx">${x.to.map(n=>{const t=T[TI[n]];return`<li><button class="jump" data-t="${n}">${n}</button> <span class="pill" style="color:${V[t.v].c}">${V[t.v].n}</span></li>`}).join('')}</ul>
  <div class="try">${fig?'Follow the strings: tracing a claim back to the person who first made it often explains more than the claim itself.':'These are observations anyone can look up or repeat.'}</div>`;card.scrollTop=0}
 function showTrail(k){const tr=TRAILS[k];
- card.classList.add('open');card.innerHTML=`<button class="x" type="button" aria-label="Close case file">×</button><div class="meta"><span style="color:var(--amber);font-weight:600">Investigation trail</span><span>· ${tr.steps.length} steps</span></div><h3>${tr.n}</h3><p style="color:var(--dim)">${tr.d}</p>
+ card.classList.add('open');card.innerHTML=`<button class="x" type="button" aria-label="Close case file">×</button><div class="meta"><span style="color:var(--amber);font-weight:600">Investigation trail</span><span>· ${tr.steps.length} steps</span></div><button class="share" type="button">Copy link</button><h3>${tr.n}</h3><p style="color:var(--dim)">${tr.d}</p>
  <ol class="steps">${tr.steps.map((s,i)=>{let why='';for(let j=i-1;j>=0&&!why;j--)why=relate(tr.steps[j],s);const isT=TI[s]!=null,c=isT?'':NODES[NI[s]].k;
   return`<li><button class="jump ${c}" ${isT?`data-t="${s}"`:`data-n="${s}"`}>${s}</button>${why?`<br>${why}`:''}</li>`}).join('')}</ol>
  <div class="try">Click any step to open its case file. Press Escape to clear the trail.</div>`;card.scrollTop=0}
@@ -37,7 +37,7 @@ function media(t){if(!t.m)return'';return'<div class="media">'+t.m.map(x=>x.t===
  :`<figure><a href="${x.s}" target="_blank" rel="noopener"><img loading="lazy" src="${x.s}" alt="${x.c.split('. Credit')[0]}" onerror="this.closest('figure').remove()"></a><figcaption>${x.c}${nasa(x.s)}</figcaption></figure>`).join('')+'</div>'}
 function nasa(u){const m=/images-assets\.nasa\.gov\/(?:image|video)\/([^/]+)\//.exec(u||'');return m?` <a href="https://images.nasa.gov/details/${m[1]}" target="_blank" rel="noopener">Source</a>`:''}
 function show(i){const t=T[i],c=CATS[t.c],v=V[t.v];
- card.classList.add('open');card.innerHTML=`<button class="x" type="button" aria-label="Close case file">×</button><div class="meta"><span style="color:${c.c};font-weight:600">${c.n}</span><span>· ${t.w}</span></div>
+ card.classList.add('open');card.innerHTML=`<button class="x" type="button" aria-label="Close case file">×</button><div class="meta"><span style="color:${c.c};font-weight:600">${c.n}</span><span>· ${t.w}</span></div><button class="share" type="button">Copy link</button>
  <h3>${t.n}</h3><span class="pill" style="color:${v.c}">${v.n}</span>${media(t)}
  <h4>The claim</h4><p>${t.claim}</p>
  <h4>What the evidence shows</h4><ul>${t.ev.map(e=>`<li>${e}</li>`).join('')}</ul>
@@ -51,7 +51,9 @@ intro();
 
 let go=i=>show(i),goNode=j=>showNode(j),goTrail=k=>showTrail(k);
 grid.addEventListener('click',ev=>{const b=ev.target.closest('.t');if(!b)return;go(+b.dataset.i);scrollTo({top:0,behavior:'smooth'})});
-card.addEventListener('click',ev=>{if(ev.target.closest('.x')){resetFn();return}const b=ev.target.closest('.jump');if(!b)return;if(b.dataset.t!=null&&TI[b.dataset.t]!=null)go(TI[b.dataset.t]);else if(b.dataset.n!=null&&NI[b.dataset.n]!=null)goNode(NI[b.dataset.n])});
+card.addEventListener('click',ev=>{if(ev.target.closest('.x')){resetFn();return}
+ const sh=ev.target.closest('.share');if(sh){const u=location.href,done=()=>{sh.textContent='Link copied';setTimeout(()=>sh.textContent='Copy link',1800)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,()=>prompt('Copy this link:',u));else prompt('Copy this link:',u);return}const b=ev.target.closest('.jump');if(!b)return;if(b.dataset.t!=null&&TI[b.dataset.t]!=null)go(TI[b.dataset.t]);else if(b.dataset.n!=null&&NI[b.dataset.n]!=null)goNode(NI[b.dataset.n])});
 const trSel=document.getElementById('trailSel');
 trSel.insertAdjacentHTML('beforeend',TRAILS.map((t,k)=>`<option value="${k}">${t.n} · ${t.steps.length} steps</option>`).join(''));
 let resetFn=()=>intro();
@@ -99,3 +101,24 @@ document.getElementById('lg2').innerHTML=Object.values(LT).map(x=>`<span><i styl
  `<span><i style="background:#ffd76a"></i>Proposed or spread by</span><span><i style="background:#7fd8ff"></i>Checked by</span>`+
  `<label><input type="checkbox" id="lyL" checked> Theory strings</label><label><input type="checkbox" id="lyF" checked> People</label><label><input type="checkbox" id="lyC" checked> Checkers</label>`;
 const pressTrail=k=>{trSel.value=k<0?'':String(k)};
+
+/* connection finder: shortest chain between any two pieces */
+const ADJ={};const addE=(a,b)=>{(ADJ[a]??=new Set()).add(b);(ADJ[b]??=new Set()).add(a)};
+LINKS.forEach(l=>addE(l[0],l[1]));NODES.forEach(x=>x.to.forEach(n=>addE(x.n,n)));
+function findPath(a,b){if(!ADJ[a]||!ADJ[b])return null;if(a===b)return[a];const prev={[a]:null},q=[a];
+ while(q.length){const v=q.shift();for(const w of ADJ[v]){if(w in prev)continue;prev[w]=v;if(w===b){const p=[b];let c=v;while(c!=null){p.unshift(c);c=prev[c]}return p}q.push(w)}}return null}
+function resolveName(v){v=(v||'').trim().toLowerCase();if(!v)return null;const all=[...T.map(t=>t.n),...NODES.map(x=>x.n)];
+ return all.find(n=>n.toLowerCase()===v)||all.find(n=>n.toLowerCase().startsWith(v))||all.find(n=>n.toLowerCase().includes(v))||null}
+function showPath(steps){const a=steps[0],b=steps[steps.length-1];
+ card.classList.add('open');card.innerHTML=`<button class="x" type="button" aria-label="Close case file">×</button><div class="meta"><span style="color:var(--teal);font-weight:600">Connection found</span><span>· ${steps.length-1} step${steps.length>2?'s':''}</span></div>${'<button class="share" type="button">Copy link</button>'}<h3>${a} → ${b}</h3>
+ <ol class="steps">${steps.map((s,i)=>{const why=i?relate(steps[i-1],s):'';const isT=TI[s]!=null,c=isT?'':NODES[NI[s]].k;
+  return`<li><button class="jump ${c}" ${isT?`data-t="${s}"`:`data-n="${s}"`}>${s}</button>${why?`<br>${why}`:''}</li>`}).join('')}</ol>
+ <div class="try">Every piece on this map connects to every other. This is the shortest chain of strings between these two. Click any step to open its case file.</div>`;card.scrollTop=0}
+let goPath=steps=>showPath(steps);
+function noPath(msg){card.classList.add('open');card.innerHTML=`<button class="x" type="button" aria-label="Close">×</button><h3>Connection finder</h3><p style="color:var(--dim)">${msg}</p>`}
+{const A=document.getElementById('cfA'),B=document.getElementById('cfB');
+ const run=()=>{const a=resolveName(A.value),b=resolveName(B.value);if(!a||!b){noPath('Type or pick two pieces from the list, for example "Bakunawa" and "Area 51".');return}
+  A.value=a;B.value=b;const p=findPath(a,b);if(!p){noPath('These two are not connected yet.');return}goPath(p);if(scrollY>40)scrollTo({top:0,behavior:'smooth'})};
+ document.getElementById('cfGo').addEventListener('click',run);[A,B].forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run()}}));
+ document.getElementById('cfRand').addEventListener('click',()=>{let a,b,p;for(let k=0;k<20;k++){a=T[Math.floor(Math.random()*T.length)].n;b=T[Math.floor(Math.random()*T.length)].n;if(a===b)continue;p=findPath(a,b);if(p&&p.length>=4)break}A.value=a;B.value=b;run()})}
+

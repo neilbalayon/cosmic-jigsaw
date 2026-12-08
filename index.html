@@ -3,10 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Cosmic Jigsaw: Conspiracy Theories of the Universe in 3D</title>
+<title>The Cosmic Jigsaw: Conspiracy Theories, Myths and Legends of the Universe in 3D</title>
 <meta name="description" content="An interactive 3D map of over 100 conspiracy theories, myths and legends about the universe, each placed by how well the evidence supports it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta name="theme-color" content="#07090f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Cosmic Jigsaw">
+<meta property="og:title" content="The Cosmic Jigsaw: theories, myths and legends of the universe in 3D">
+<meta property="og:description" content="An interactive 3D map of over 100 conspiracy theories, myths and legends about the universe, how they connect, and what the evidence shows.">
+<meta property="og:url" content="https://neilbalayon.github.io/cosmic-jigsaw/">
+<meta property="og:image" content="https://neilbalayon.github.io/cosmic-jigsaw/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Cosmic Jigsaw">
+<meta name="twitter:description" content="An interactive 3D map of over 100 conspiracy theories, myths and legends about the universe.">
+<meta name="twitter:image" content="https://neilbalayon.github.io/cosmic-jigsaw/og.png">
 <link rel="stylesheet" href="css/board/base.css">
 <link rel="stylesheet" href="css/board/layout.css">
 </head>
@@ -16,14 +30,14 @@
 
 
 <div class="app" id="app">
-<section class="stagewrap" aria-label="3D map of conspiracy theories">
+<section class="stagewrap" aria-label="3D map of conspiracy theories, myths and legends">
 <div class="stage" id="stage"><div class="loading" id="loading">Plotting the claims…</div></div>
 </section>
 
 <aside class="side glass" id="side" aria-label="Board controls">
 <div class="side-head"><h1 class="tb-title">The Cosmic Jigsaw</h1><span class="eyebrow"><i></i><span id="caseCount">38</span>&nbsp;cases</span>
 <button class="side-x" id="sideX" type="button" aria-label="Close controls">×</button></div>
-<p class="side-sub">How conspiracy theories about the universe connect, who spread them, and who checked them.</p>
+<p class="side-sub">How conspiracy theories, myths and legends about the universe connect, who spread them, and who checked them.</p>
 <dl class="sstats">
 <div><dt>Theories</dt><dd id="hsT" style="color:#22d3d0">0</dd></div>
 <div><dt>Connections</dt><dd id="hsL" style="color:#a98bff">0</dd></div>
@@ -42,6 +56,13 @@
 <details class="sec" open><summary>Investigation trails</summary>
 <select id="trailSel" aria-label="Follow an investigation trail"><option value="">Follow a trail…</option></select>
 <button id="resetBtn" class="ghost wide" type="button">Reset view</button>
+</details>
+<details class="sec" open><summary>Connection finder</summary>
+<p class="cf-hint">Pick any two pieces to see how they connect.</p>
+<input id="cfA" class="cf-in" type="search" list="qlist" autocomplete="off" placeholder="From, e.g. Bakunawa" aria-label="Connection finder: from">
+<input id="cfB" class="cf-in" type="search" list="qlist" autocomplete="off" placeholder="To, e.g. Area 51" aria-label="Connection finder: to">
+<button id="cfGo" class="ghost wide" type="button">Find the connection</button>
+<button id="cfRand" class="ghost wide" type="button">Surprise me</button>
 </details>
 <details class="sec" open><summary>Filters</summary>
 <p class="sl">Themes</p><div class="ctl" id="ctl" aria-label="Filter by theme"></div>
@@ -71,26 +92,27 @@
 <div class="wbox glass">
 <span class="eyebrow"><i></i>Investigation board</span>
 <h2 id="wt">Welcome to <span class="grad">The Cosmic Jigsaw</span></h2>
-<p>This is a 3D jigsaw of conspiracy theories about the universe, built to find how every piece connects. Each theory sits on a ring set by how well it holds up against the evidence, from open science near the centre to debunked on the outside.</p>
+<p>This is a 3D jigsaw of conspiracy theories, myths and legends about the universe, built to find how every piece connects. Each piece sits on a ring set by how well it holds up against the evidence, from open science near the centre to debunked on the outside.</p>
 <p>Strings show how theories feed into each other. Gold diamonds are the people who proposed or spread them, and blue boxes are the sources that checked them. Every case file lists its sources so you can verify it yourself.</p>
 <div class="how"><b>How to use</b><ul>
 <li>Search for a theory, person or checker in the sidebar</li>
 <li>Click any node to open its case file and see its connections</li>
 <li>Follow an investigation trail to walk through a chain step by step</li>
+<li>Use the connection finder to link any two pieces</li>
 <li>Filter by theme or ring, and press H to hide the panels</li></ul></div>
 <button class="cta" id="wgo" type="button">Get started →</button>
 </div></div>
 
 <section class="band about" id="about"><div class="wrap">
 <span class="eyebrow"><i></i>About the Cosmic Jigsaw</span>
-<h2>Conspiracy theories about the universe, <span class="grad">mapped against the evidence</span></h2>
-<p>Every shape is a theory. The closer it sits to the centre, the better the evidence supports it. Strings show how theories feed each other, gold diamonds are the people behind them, and blue boxes are the sources that checked them.</p>
+<h2>Theories, myths and legends of the universe, <span class="grad">mapped against the evidence</span></h2>
+<p>Every pin is a piece of the puzzle: a conspiracy theory, a myth, a legend or a popular belief about space. The closer it sits to the centre, the better the evidence supports it. Strings show how theories feed each other, gold diamonds are the people behind them, and blue boxes are the sources that checked them.</p>
 <div class="stats" id="stats"></div>
 </div></section>
 
 <section class="band all" id="cases"><div class="wrap">
-<h2>All the theories <span class="grad">at a glance</span></h2>
-<p class="lead">Four rings, from inside out. A theory's ring reflects the strongest evidence available today, not how many people believe it.</p>
+<h2>Every piece <span class="grad">at a glance</span></h2>
+<p class="lead">Four rings, from inside out. A piece's ring reflects the strongest evidence available today, not how many people believe it.</p>
 <div class="legend" id="legend"></div>
 <div class="gfilter"><input id="gq" type="search" placeholder="Filter the list" aria-label="Filter the list of theories"><div class="vchips" id="gv"></div><span id="gcount" aria-live="polite"></span></div>
 <div class="grid" id="grid"></div>
@@ -100,33 +122,29 @@
 <h2>Why these ideas are so sticky</h2>
 <div class="cols">
 <div><h3>Space is far away</h3><p>Almost nobody can check the Moon or a galaxy in person, so the claim comes down to who you trust. That gap is where most of these theories live.</p></div>
-<div><h3>Real science looks messy</h3><p>Open debates like the Hubble tension or evolving dark energy get reported as "scientists were wrong", which can sound like proof of a cover-up. In fact, arguing in public is how science fixes itself.</p></div>
+<div><h3>Stories travel well</h3><p>Myths and legends explained the sky long before telescopes, and many modern theories reuse them: the Seven Sisters became the Pleiadians, and Ezekiel's wheel became a spacecraft. A good story spreads faster than a correction.</p></div>
 <div><h3>The test is checkability</h3><p>A good question to ask any claim: what observation would prove it wrong, and has anyone made it? Every theory on the outer ring has failed a test you can repeat yourself.</p></div>
 </div>
 </div></section>
 
 <footer class="band src"><div class="wrap">
 <div class="foot-top"><a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span><span class="bt">The Cosmic <em>Jigsaw</em></span></a><div class="links"><a href="#about">About</a><a href="#cases">All cases</a></div></div>
-<strong style="color:var(--ink)">Sources</strong>
+<strong style="color:var(--ink)">Key sources</strong>
 <ul>
+<li>Every case file lists its own sources at the bottom. These are the main references used across the map.</li>
 <li><a href="https://www.npr.org/2024/03/08/1237100622/pentagon-ufo-report-no-evidence-alien-technology">NPR: Pentagon's AARO finds no evidence of alien technology (1945 to 2023 review)</a></li>
-<li><a href="https://thedebrief.org/uap/pentagon-uap-report-says-no-evidence-u-s-has-collected-exotic-technology-kept-programs-hidden-from-congress">The Debrief: AARO links Roswell debris to Project Mogul</a></li>
-<li><a href="https://www.skyatnightmagazine.com/news/3i-atlas-not-aliens">BBC Sky at Night: the evidence that 3I/ATLAS is a natural comet</a></li>
-<li><a href="https://www.npr.org/2025/11/17/nx-s1-5607111/comet-3i-atlas-doesnt-need-to-be-alien-to-deserve-a-closer-look-scientists-say">NPR: 3I/ATLAS doesn't need to be alien to deserve a closer look</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Southern_Television_broadcast_interruption">Wikipedia: Southern Television broadcast interruption (1977)</a></li>
 <li><a href="https://odni.gov/files/ODNI/documents/assessments/DOD-AARO-Consolidated-Annual-Report-on-UAP-Nov2024.pdf">AARO FY2024 Consolidated Annual Report on UAP (PDF)</a></li>
 <li><a href="https://documents2.theblackvault.com/documents/osd/AARO_FY2025_Consolidated_Annual_Report_on_UAP.pdf">AARO FY2025 Consolidated Annual Report on UAP (PDF)</a></li>
-<li><a href="https://www.universetoday.com/169326/pentagon-ufo-hotspots/">Universe Today: orb sightings and AARO case statistics</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Ashtar_(extraterrestrial_being)">Wikipedia: Ashtar (UFO contactee movement)</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Ra%C3%ABlism">Wikipedia: Raëlism</a></li>
+<li><a href="https://www.politifact.com/">PolitiFact: fact-checks of viral claims, including the 2026 missing scientists theory</a></li>
+<li><a href="https://science.nasa.gov/">NASA Science: the Moon, Mars, eclipses, comets and meteors</a></li>
+<li><a href="https://home.cern/news/press-release/cern/cern-reiterates-safety-lhc-eve-first-beam">CERN: why the LHC is safe</a></li>
+<li><a href="https://www.nature.com/articles/318419a0">Carlson (1985), Nature: a double-blind test of astrology</a></li>
+<li><a href="https://psi-encyclopedia.spr.ac.uk/articles/aware-nde-study">AWARE near-death studies</a></li>
 <li><a href="https://images.nasa.gov/">NASA Image and Video Library: all photos and video on this page</a></li>
-<li>Each theory card lists its own sources at the bottom.</li>
-<li><a href="https://newscenter.lbl.gov/2025/03/19/new-desi-results-strengthen-hints-that-dark-energy-may-evolve/">Berkeley Lab: DESI hints dark energy may evolve</a></li>
-<li><a href="https://physicsworld.com/a/cosmic-conflict-continues-new-data-fuel-the-hubble-tension-debate/">Physics World: the Hubble tension debate</a></li>
 </ul>
 <p>Images and video: NASA Image and Video Library (images.nasa.gov). NASA media is generally not copyrighted; some images are co-credited to ESA, CSA and STScI as noted in each caption. Click an image to open it full size. Drawings marked as illustrations are original artwork made for this page, not photographs.</p>
 <p>The map is a schematic. Ring placement is an editorial judgement based on the published evidence summarised in each card.</p>
-<p class="credit">Created by Neil Christian P. Balayon. Built with three.js.</p>
+<p class="credit">Created by Neil Christian P. Balayon, MSc, using Claude Cowork. Built with three.js.</p>
 </div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -147,5 +165,6 @@
 <script src="js/board/data/trails.js"></script>
 <script src="js/board/ui.js"></script>
 <script src="js/board/scene3d.js"></script>
+<script src="js/board/links.js"></script>
 </body>
 </html>

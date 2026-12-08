@@ -30,6 +30,8 @@ It works like an investigation board:
 - **Strings** connect theories that are built on each other, share the same lore, get confused with each other, have the same explanation, or have a real-science counterpart.
 - **People** who proposed or spread each idea float above the map as gold diamonds. The **sources that checked them** sit below as blue boxes.
 - **Investigation trails** walk you through a chain step by step, such as how one 1976 book fed the Anunnaki, Reptilian and Nibiru theories, or how one physicist links psychic spying to the 2026 UFO claims.
+- **The connection finder** links any two pieces with the shortest chain of strings, explaining each step. Try "Surprise me" for a random pair.
+- **Share links**: every case, person, trail and connection has its own address, such as `#bakunawa-and-the-seven-moons` or `#connect/flat-earth/the-dark-forest-theory`, and each case file has a Copy link button.
 - **Case files** show the claim, what the evidence shows, a way to check it yourself, real NASA images or an original illustration, and source links.
 
 ### Controls
@@ -57,6 +59,9 @@ js/
   board/art.js              Original SVG illustrations
   board/ui.js               Panels, case file, search, filters, list view
   board/scene3d.js          The 3D target map, labels and camera
+  board/links.js            Share links for cases, trails and connections
+icon.svg                    Browser tab icon
+og.png                      Preview image shown when the link is shared
 ```
 
 ### Adding a piece to the jigsaw

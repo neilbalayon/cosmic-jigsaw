@@ -85,13 +85,14 @@ function place(){cam.position.set(tgt.x+dist*Math.sin(ph)*Math.sin(th),tgt.y+dis
 function size(){const w=stage.clientWidth,h=stage.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;if(w>900&&!document.getElementById('app').classList.contains('clean')){const sw=document.getElementById('side').offsetWidth,cw=Math.min(card.offsetWidth+32,w*.45);cam.setViewOffset(w,h,(cw-sw)/2,0,w,h)}else cam.clearViewOffset();cam.updateProjectionMatrix();if(sel<0&&selN<0&&!focus)want.dist=far()}
 new ResizeObserver(size).observe(stage);size();relayout=size;window.__refit=()=>{if(sel<0&&selN<0&&!focus)want.dist=far()};
 
-const touches=e=>focus.mode==='trail'||(focus.mode==='t'?(e.a===focus.id||(e.kind==='L'&&e.b===focus.id)):(e.kind!=='L'&&e.n===focus.id));
+const ekey=e=>e.kind==='L'?Math.min(e.a,e.b)+'|'+Math.max(e.a,e.b):'n'+e.n+'|'+e.a;
+const touches=e=>focus.mode==='path'?focus.pairs.has(ekey(e)):focus.mode==='trail'||(focus.mode==='t'?(e.a===focus.id||(e.kind==='L'&&e.b===focus.id)):(e.kind!=='L'&&e.n===focus.id));
 function refresh(){const tv=i=>shown[T[i].c]&&ringOn[T[i].v];
  objs.forEach((o,i)=>{o.pivot.visible=tv(i)});
  NM.forEach(x=>{x.vis=(x.fig?lay.F:lay.C)&&x.nd.to.some(n=>TI[n]!=null&&tv(TI[n]));x.g.visible=x.vis});
  edges.forEach(e=>{let vis=tv(e.a)&&(e.kind==='L'?lay.L&&tv(e.b):NM[e.n].vis);e.ln.visible=vis;
-  let op=(e.kind==='L'?.3:.16)*bright;
-  if(!focus&&(hov>=0||hovN>=0)){const t=hov>=0?(e.a===hov||(e.kind==='L'&&e.b===hov)):(e.kind!=='L'&&e.n===hovN);op=t?.95:op*.3}
+  let op=(e.kind==='L'?.14:.07)*bright;
+  if(!focus&&(hov>=0||hovN>=0)){const t=hov>=0?(e.a===hov||(e.kind==='L'&&e.b===hov)):(e.kind!=='L'&&e.n===hovN);op=t?.95:op*.35}
   if(focus){const inA=focus.t.has(e.a),inB=e.kind==='L'?focus.t.has(e.b):focus.n.has(e.n);op=inA&&inB&&touches(e)?.95:.03}
   e.ln.material.opacity=op});
  objs.forEach((o,i)=>{const f=!focus||focus.t.has(i);o.el.classList.toggle('dim',!f);o.el.classList.toggle('hov',i===hov);o.m.material.opacity=f?1:.18;o.stem.material.opacity=f?.55:.08;o.body.children[2].material.opacity=f?.6:.08});
@@ -107,6 +108,12 @@ go=i=>{hideTip();window.__closeSide&&window.__closeSide();window.__showPanels&&w
 goNode=j=>{hideTip();window.__closeSide&&window.__closeSide();window.__showPanels&&window.__showPanels();pressTrail(-1);sel=-1;selN=j;showNode(j);mark(-1);
  const x=NM[j];if(x.fig&&!lay.F){lay.F=true;document.getElementById('lyF').checked=true}if(!x.fig&&!lay.C){lay.C=true;document.getElementById('lyC').checked=true}
  const t=new Set(x.nd.to.map(n=>TI[n]).filter(v=>v!=null));focus={mode:'n',id:j,t,n:new Set([j])};ensureShown(t);refresh();fit()};
+goPath=steps=>{hideTip();window.__closeSide&&window.__closeSide();window.__showPanels&&window.__showPanels();pressTrail(-1);sel=-1;selN=-1;showPath(steps);mark(-1);
+ const t=new Set(),n=new Set(),pairs=new Set(),id=s=>TI[s]!=null?['t',TI[s]]:['n',NI[s]];
+ steps.forEach(s=>{const[k,v]=id(s);(k==='t'?t:n).add(v)});
+ for(let i=1;i<steps.length;i++){const[ka,va]=id(steps[i-1]),[kb,vb]=id(steps[i]);if(ka==='t'&&kb==='t')pairs.add(Math.min(va,vb)+'|'+Math.max(va,vb));else if(ka==='n')pairs.add('n'+va+'|'+vb);else pairs.add('n'+vb+'|'+va)}
+ lay.F=lay.C=lay.L=true;['lyL','lyF','lyC'].forEach(id=>document.getElementById(id).checked=true);
+ focus={mode:'path',t,n,pairs};ensureShown(t);refresh();fit()};
 goTrail=k=>{hideTip();window.__closeSide&&window.__closeSide();window.__showPanels&&window.__showPanels();sel=-1;selN=-1;showTrail(k);mark(-1);pressTrail(k);
  const t=new Set(),n=new Set();TRAILS[k].steps.forEach(s=>{if(TI[s]!=null)t.add(TI[s]);else if(NI[s]!=null)n.add(NI[s])});
  lay.F=lay.C=lay.L=true;['lyL','lyF','lyC'].forEach(id=>document.getElementById(id).checked=true);
@@ -116,7 +123,7 @@ function reset(){sel=-1;selN=-1;focus=null;intro();want.dist=far();mark(-1);pres
 ctl.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const c=+b.dataset.c;shown[c]=!shown[c];b.setAttribute('aria-pressed',shown[c]);
  if(sel>=0&&T[sel].c===c&&!shown[c])reset();else refresh()});
 [['lyL','L'],['lyF','F'],['lyC','C']].forEach(([id,k])=>document.getElementById(id).onchange=e=>{lay[k]=e.target.checked;if(selN>=0&&!lay[NM[selN].fig?'F':'C'])reset();else refresh()});
-document.getElementById('zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const z=b.dataset.z;if(z==='home')reset();else want.dist=Math.min(Math.max(want.dist*(z==='in'?.78:1.28),4),70)});
+document.getElementById('zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const z=b.dataset.z;if(z==='home')resetFn();else want.dist=Math.min(Math.max(want.dist*(z==='in'?.78:1.28),4),70)});
 const narrow=()=>stage.clientWidth<600;const toCard=()=>{};
 document.getElementById('ringf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=+b.dataset.r;ringOn[r]=!ringOn[r];b.setAttribute('aria-pressed',ringOn[r]);if(sel>=0&&T[sel].v===r&&!ringOn[r])reset();else refresh()});
 const deg=T.map(t=>ncount(t.n));const sizeNodes=on=>objs.forEach((o,i)=>o.body.scale.setScalar(on?.7+Math.min(deg[i],10)*.1:1));
@@ -142,7 +149,7 @@ const up=ev=>{if(ptrs.size===1&&moved<6){const r=stage.getBoundingClientRect();n
  ptrs.delete(ev.pointerId);pinch0=0};
 stage.addEventListener('pointerup',up);stage.addEventListener('pointerleave',()=>setHover(-1,-1));stage.addEventListener('pointercancel',ev=>{ptrs.delete(ev.pointerId);pinch0=0});
 stage.addEventListener('wheel',ev=>{ev.preventDefault();want.dist=Math.min(Math.max(want.dist*(1+ev.deltaY*.001),4),70)},{passive:false});
-addEventListener('keydown',ev=>{if(ev.key==='Escape'&&(sel>=0||selN>=0||focus))reset()});
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&(sel>=0||selN>=0||focus))resetFn()});
 
 const v=new E.Vector3(),wp=new E.Vector3(),zero=new E.Vector3();
 function lab(el,p,dy=0){v.copy(p);v.y+=dy;v.project(cam);const w=stage.clientWidth,h=stage.clientHeight,vis=v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05;
@@ -157,7 +164,7 @@ function frame(){requestAnimationFrame(frame);
  tgt.lerp(goal,.07);dist+=(want.dist-dist)*.06;place();ren.render(scene,cam);
  placeLabels()}
 
-const prio=T.map((t,i)=>i).sort((a,b)=>ncount(T[b].n)-ncount(T[a].n));
+const prio=T.map((t,i)=>i).sort((a,b)=>ncount(T[b].n)-ncount(T[a].n));const rank=[];prio.forEach((i,k)=>rank[i]=k);
 const lp=new E.Vector3();
 function scr(p,dy){lp.copy(p);lp.y+=dy;lp.project(cam);if(lp.z>1||Math.abs(lp.x)>1.05||Math.abs(lp.y)>1.05)return null;return[(lp.x*.5+.5)*stage.clientWidth,(-lp.y*.5+.5)*stage.clientHeight]}
 function placeLabels(){const placed=[];const W=stage.clientWidth;
@@ -170,6 +177,7 @@ function placeLabels(){const placed=[];const W=stage.clientWidth;
  const order=[...prio].sort((a,b)=>(forcedT(b)?1:0)-(forcedT(a)?1:0)||(focus?(focus.t.has(b)?1:0)-(focus.t.has(a)?1:0):0));
  order.forEach(i=>{const o=objs[i];if(!o.pivot.visible){o.el.style.display='none';return}
   if(focus&&!focus.t.has(i)&&!allLabels){o.el.style.display='none';return}
+  if(!focus&&!allLabels&&!forcedT(i)&&rank[i]>=(W<600?14:W<1100?36:60)){o.el.style.display='none';return}
   put(o.el,scr(o.body.getWorldPosition(wp),.62),forcedT(i))});
  NM.forEach(x=>{const show=x.vis&&(allLabels||x.j===hovN||(focus?focus.n.has(x.j):dist<22));if(!show){x.el.style.display='none';return}
   put(x.el,scr(x.g.getWorldPosition(wp),x.fig?.6:-.6),x.j===hovN||x.j===selN)});
