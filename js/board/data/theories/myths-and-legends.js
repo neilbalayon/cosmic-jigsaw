@@ -1,4 +1,4 @@
-/* Theme: Myths and legends (14 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Myths and legends (15 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Bakunawa and the seven moons",c:9,v:3,w:"Pre-colonial Philippines",
   m:[{"t":"svg","k":"bakunawa","c":"Illustration: the sea serpent Bakunawa rising to swallow the Moon, as told in Visayan myth."}],
@@ -98,4 +98,15 @@ T.push(
   ev:["Two Italian brothers, the Judica-Cordiglia brothers, said in the 1960s that they had recorded radio calls from doomed cosmonauts. Experts found the recordings did not match real Soviet spaceflight radio.","Soviet secrecy was real. Trainee cosmonaut Valentin Bondarenko died in a fire during training in 1961, weeks before Gagarin's flight, and the death was hidden until 1986.","After the Soviet archives opened in the 1990s, historians found no record of any cosmonaut dying in space before Gagarin."],
   test:"Read about how the Bondarenko case was hidden and then revealed, and compare it with the evidence for the 'lost cosmonauts'.",
   note:"Real cover-ups make rumours believable. The way to tell them apart is the same: when the records open, which one shows up?"}
+);
+
+/* Added: beyond the ice */
+T.push(
+ {n:"Hidden lands at the North Pole",c:9,v:3,w:"Greek myth to Mercator's 1595 map",
+  m:[{"t":"svg","k":"polarmap","c":"Illustration based on Mercator's 1595 map: four islands around a black magnetic rock at the North Pole."}],
+  src:[{"t":"Wikipedia: Hyperborea","u":"https://en.wikipedia.org/wiki/Hyperborea"},{"t":"Wikipedia: Rupes Nigra","u":"https://en.wikipedia.org/wiki/Rupes_Nigra"},{"t":"Wikipedia: USS Nautilus (SSN-571)","u":"https://en.wikipedia.org/wiki/USS_Nautilus_(SSN-571)"}],
+  claim:"A warm, hidden land lies at the top of the world: Hyperborea, the paradise beyond the north wind, or the four islands and black magnetic mountain shown on old maps.",
+  ev:["Greek writers described Hyperborea, a land of eternal spring 'beyond the north wind', home to a happy people. It was a place of legend, never visited.","Gerardus Mercator's famous 1595 map of the Arctic shows four islands around a black magnetic rock at the pole, Rupes Nigra, based on a lost medieval travel book. It tried to explain why compasses point north.","The North Pole sits on a frozen ocean about 4 km deep. The submarine USS Nautilus passed beneath it in 1958, and Russia planted a flag on the seabed there in 2007.","Compasses point to the magnetic north pole because Earth's molten iron core acts like a giant magnet, not because of a mountain."],
+  test:"Compare Mercator's 1595 Arctic map with a modern satellite image of the Arctic Ocean.",
+  note:"Old maps filled unknown places with their best guesses. Mercator was honest about using a lost source; later legends forgot that part."}
 );

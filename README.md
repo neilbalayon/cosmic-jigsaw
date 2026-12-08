@@ -6,7 +6,7 @@ An interactive 3D map of the conspiracy theories, myths and legends about the un
 
 ## What it is
 
-A 3D target map of 98 conspiracy theories, myths and legends about the universe, from flat Earth, Area 51 and the Anunnaki to ghosts, the multiverse, the dark forest theory and Bakunawa, the Filipino serpent that swallows the Moon. The centre is the evidence, and each theory sits on one of four rings depending on how well it holds up: open science, untestable, misread science or debunked.
+A 3D target map of over 100 conspiracy theories, myths and legends about the universe, from flat Earth, Area 51 and the Anunnaki to ghosts, the multiverse, the dark forest theory and Bakunawa, the Filipino serpent that swallows the Moon. Each theory sits on one of four rings depending on how well the evidence supports it: open science (closest to the centre), untestable, misread science or debunked.
 
 ## How it works
 
@@ -14,7 +14,7 @@ The map is split into 10 coloured slices, one per theme:
 
 | Theme | Examples |
 |---|---|
-| Shape of the world | Flat Earth, Hollow Earth, Geocentrism |
+| Shape of the world | Flat Earth, Hollow Earth, Geocentrism, lands beyond the Antarctic ice wall |
 | Space travel hoaxes | Moon landing hoax, Space is fake |
 | Hidden objects and doom | Nibiru, Planet Nine, Moon far-side bases, 2012 |
 | Aliens and cover-ups | Roswell, Area 51, Grusch's claims, the 2026 UFO files |
@@ -22,7 +22,7 @@ The map is split into 10 coloured slices, one per theme:
 | Alien beings | Anunnaki, Greys, Reptilians, Starseeds, the dark forest theory |
 | Spirits and the unseen | Ghosts, demons, consciousness, remote viewing, Mothman |
 | Secret projects and tech | HAARP, chemtrails, CERN portals, Project Blue Beam |
-| Lost worlds | Atlantis, Agartha, Nazca, Orion correlation, Tartaria |
+| Lost worlds | Atlantis, Agartha, Admiral Byrd's land beyond the pole, Nazca, Tartaria |
 | Myths and legends | Bakunawa, Atlas, Yggdrasil, the Seven Sisters, Tunguska, the lost cosmonauts |
 
 It works like an investigation board:

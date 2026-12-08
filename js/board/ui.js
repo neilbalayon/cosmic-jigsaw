@@ -43,7 +43,7 @@ function show(i){const t=T[i],c=CATS[t.c],v=V[t.v];
  <h4>What the evidence shows</h4><ul>${t.ev.map(e=>`<li>${e}</li>`).join('')}</ul>
  <div class="try">${t.test}</div>${t.note?`<div class="note">${t.note}</div>`:''}${conns(t.n)}${t.src?`<h4>Sources</h4><ul class="srcs">${t.src.map(x=>`<li><a href="${x.u}"${x.u.startsWith('http')?' target="_blank" rel="noopener"':''}>${x.t}</a></li>`).join('')}</ul>`:''}`;card.scrollTop=0}
 function intro(){card.classList.remove('open');card.innerHTML=`<div class="meta">${T.length} theories · ${CATS.length} themes · 4 rings</div><h3>How to read the map</h3>
- <p style="color:var(--dim)">The centre is the evidence. Inner rings hold real open questions; the outer ring holds claims that have failed checks you can repeat yourself.</p>
+ <p style="color:var(--dim)">Pieces closer to the centre are better supported by evidence. Inner rings hold real open questions; the outer ring holds claims that have failed checks you can repeat yourself.</p>
  <h4>Rings, inside out</h4><ul>${V.map(v=>`<li><b style="color:${v.c}">${v.n}</b>: ${v.d}</li>`).join('')}</ul>
  <h4>Investigation strings</h4><ul><li>Coloured strings link theories that feed, borrow from or get confused with each other.</li><li><b style="color:#ffd76a">Gold diamonds above</b> are the people who proposed or spread an idea. Their names appear when you open a case or zoom in.</li><li><b style="color:#7fd8ff">Blue boxes below</b> are the sources that checked it.</li></ul>
  <div class="try">Click any label to open its case file, or follow one of the trails under the map.</div>`}

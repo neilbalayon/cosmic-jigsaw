@@ -2,6 +2,18 @@
 /* investigation layer: relationships, people, checkers, trails */
 const LT={feeds:{n:'Built on',c:'#ffb36b'},lore:{n:'Shared lore',c:'#a98bff'},confused:{n:'Often confused',c:'#ff4f8b'},same:{n:'Same explanation',c:'#2fd6c3'},real:{n:'Real-science counterpart',c:'#9be15d'}};
 const LINKS=[
+["Lands beyond the Antarctic ice wall","Flat Earth","feeds","The ice wall is the edge of the flat-Earth map; 'lands beyond' extend it."],
+["Lands beyond the Antarctic ice wall","Nazi UFOs and the Antarctic base","lore","Both claim Antarctica is guarded to hide what is there."],
+["Lands beyond the Antarctic ice wall","Hollow Earth","lore","Both put hidden worlds past the poles."],
+["Lands beyond the Antarctic ice wall","Admiral Byrd's land beyond the pole","feeds","Byrd's alleged quote is the favourite 'proof' of lands beyond the ice."],
+["Admiral Byrd's land beyond the pole","Hollow Earth","feeds","The 'secret diary' describes flying into the hollow Earth."],
+["Admiral Byrd's land beyond the pole","Agartha, the inner world","feeds","The diary's inner civilisation matches Agartha legends."],
+["Admiral Byrd's land beyond the pole","Nazi UFOs and the Antarctic base","lore","Operation Highjump, where Byrd really was, is the core of the Nazi base legend."],
+["Hidden lands at the North Pole","Hollow Earth","feeds","Polar openings in hollow-Earth maps echo the old warm lands at the pole."],
+["Hidden lands at the North Pole","Atlantis and Lemuria","same","Lost lands first described by Greek writers."],
+["Hidden lands at the North Pole","Admiral Byrd's land beyond the pole","lore","A warm green land past the polar ice: the same old dream."],
+["Hidden lands at the North Pole","Agartha, the inner world","lore","Esoteric writers merged Hyperborea with inner-Earth kingdoms."],
+["Hidden lands at the North Pole","Tartaria and the mud flood","lore","Both lean on old maps of little-known northern lands."],
 ["Bakunawa and the seven moons","Flat Earth","real","Lunar eclipses show Earth's round shadow on the Moon, one of the oldest proofs Earth is a globe."],
 ["Bakunawa and the seven moons","Blood moon prophecies","same","Both read a lunar eclipse as a sign; both are explained by Earth's shadow."],
 ["Bakunawa and the seven moons","Hollow or artificial Moon","lore","Both tell stories about what the Moon really is."],

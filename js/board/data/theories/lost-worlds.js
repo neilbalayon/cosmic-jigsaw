@@ -1,4 +1,4 @@
-/* Theme: Lost worlds and ancient mysteries (6 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Lost worlds and ancient mysteries (7 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Atlantis and Lemuria",c:8,v:3,w:"Plato, about 360 BC; Lemuria from 1864",
   m:[{"t":"svg","k":"atlantis","c":"Illustration of a sunken city of legend, with the mapped ocean floor beneath it."}],
@@ -42,4 +42,15 @@ T.push(
   ev:["The name was coined by writer Vincent Gaddis in a 1964 magazine article. Larry Kusche's 1975 research found many famous cases were exaggerated, happened elsewhere or never happened.","It is one of the busiest stretches of sea in the world, with sudden storms and the strong Gulf Stream, so it has accidents in line with its traffic.","The US Coast Guard and the insurer Lloyd's of London have said losses there are not unusually high."],
   test:"Compare the number of losses in the triangle with the number of ships and planes crossing it each year.",
   note:"A named area makes every accident inside it feel connected. Without the name, the pattern disappears."}
+);
+
+/* Added: Byrd's land beyond the pole */
+T.push(
+ {n:"Admiral Byrd's land beyond the pole",c:8,v:3,w:"Quote from 1947; 'diary' from decades later",
+  m:[{"t":"svg","k":"byrdplane","c":"Illustration: a 1940s Navy plane over polar ice, and the green land the legend says lay beyond."}],
+  src:[{"t":"Wikipedia: Richard E. Byrd","u":"https://en.wikipedia.org/wiki/Richard_E._Byrd"},{"t":"Wikipedia: Operation Highjump","u":"https://en.wikipedia.org/wiki/Operation_Highjump"},{"t":"Logically Facts: Operation Highjump double-check","u":"https://www.logicallyfacts.com/en/analysis/double-check-operation-highjump"},{"t":"University of Alaska Fairbanks: The hollow Earth theory","u":"https://www.gi.alaska.edu/alaska-science-forum/hollow-earth-theory"}],
+  claim:"Admiral Richard Byrd flew beyond the North Pole in February 1947 into an opening in the Earth, found a warm green land with an advanced civilisation, and recorded it in a secret diary.",
+  ev:["Byrd was a real polar explorer who led several expeditions to Antarctica. The famous quote, 'I'd like to see that land beyond the Pole', is repeated in many books, but no recording or original source has been produced.","In February 1947, when the diary says he flew over the North Pole, Byrd was at the other end of the world, leading the US Navy's Operation Highjump in Antarctica.","The 'secret diary' surfaced decades after Byrd died in 1957, published by paranormal book publishers. It describes a crystal city and 'Masters' inside the Earth, in the style of earlier hollow-Earth fiction.","The 'land beyond the pole' idea was spread by Amadeo Giannini's 1959 book Worlds Beyond the Poles and Raymond Bernard's 1964 book The Hollow Earth."],
+  test:"Check where Byrd was on 19 February 1947, the date in the diary, using records of Operation Highjump.",
+  note:"Byrd's real expeditions mapped huge areas of Antarctica. His actual journals tell stories of courage in extreme cold that need no invention."}
 );

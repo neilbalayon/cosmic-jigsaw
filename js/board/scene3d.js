@@ -16,10 +16,6 @@ const glow=(col,s,op=1)=>{const m=new E.Sprite(new E.SpriteMaterial({map:tex,col
  const geo=new E.BufferGeometry();geo.setAttribute('position',new E.Float32BufferAttribute(P,3));geo.setAttribute('color',new E.Float32BufferAttribute(C,3));
  scene.add(new E.Points(geo,new E.PointsMaterial({size:.35,map:tex,vertexColors:true,transparent:true,depthWrite:false,blending:E.AdditiveBlending})))}
 
-/* evidence core */
-const core=new E.Group();scene.add(core);
-core.add(glow(0xffffff,3.2));core.add(glow(0x2fd6c3,6,.35));
-const coreMesh=new E.Mesh(new E.IcosahedronGeometry(.55,2),new E.MeshBasicMaterial({color:0xeafcff,wireframe:true,transparent:true,opacity:.5}));core.add(coreMesh);
 
 /* ---- the floor: evidence rings as bands, themes as slices ---- */
 const ringLbls=[],sliceLbls=[];
@@ -156,7 +152,6 @@ function frame(){requestAnimationFrame(frame);
  if(hud&&(hk++%6===0)){const az=((th*180/Math.PI)%360+360)%360,el=90-ph*180/Math.PI;hud.innerHTML=`AZ <b>${az.toFixed(1).padStart(5,'0')}°</b> · EL <b>${el.toFixed(1)}°</b> · RNG <b>${dist.toFixed(1)}</b> · UTC <b>${new Date().toISOString().slice(11,19)}</b>`}
  if(spin&&!ptrs.size)world.rotation.y-=.00025;
  NM.forEach(x=>{x.m.rotation.y+=.004;x.g.children[1].rotation.y-=.0025});
- coreMesh.rotation.y+=.003;
  if(spin&&!ptrs.size&&sel<0&&selN<0)th+=.0002;
  const goal=focus&&focus.c?wp.copy(focus.c).applyMatrix4(world.matrixWorld):zero;
  tgt.lerp(goal,.07);dist+=(want.dist-dist)*.06;place();ren.render(scene,cam);
@@ -171,7 +166,6 @@ function placeLabels(){const placed=[];const W=stage.clientWidth;
   const w=el._w,h=el._h,x0=xy[0]-w/2-2,y0=xy[1]-h/2-2,x1=x0+w+4,y1=y0+h+4;
   if(!force&&!allLabels&&placed.some(r=>x0<r[2]&&x1>r[0]&&y0<r[3]&&y1>r[1])){el.style.display='none';return}
   placed.push([x0,y0,x1,y1]);el.style.display='';el.style.left=xy[0]+'px';el.style.top=xy[1]+'px'};
- put(coreEl,scr(zero,-1.4),true);
  const forcedT=i=>i===hov||i===sel||(focus&&focus.mode!=='t'&&focus.t.has(i));
  const order=[...prio].sort((a,b)=>(forcedT(b)?1:0)-(forcedT(a)?1:0)||(focus?(focus.t.has(b)?1:0)-(focus.t.has(a)?1:0):0));
  order.forEach(i=>{const o=objs[i];if(!o.pivot.visible){o.el.style.display='none';return}
@@ -181,6 +175,5 @@ function placeLabels(){const placed=[];const W=stage.clientWidth;
   put(x.el,scr(x.g.getWorldPosition(wp),x.fig?.6:-.6),x.j===hovN||x.j===selN)});
  sliceLbls.forEach(sl=>{const vis=shown[sl.c];if(!vis){sl.el.style.display='none';return}put(sl.el,scr(world.localToWorld(lp.copy(sl.p)).clone(),0),false)});
  ringLbls.forEach(r=>put(r.el,scr(world.localToWorld(lp.copy(r.p)).clone(),0),false))}
-const coreEl=document.createElement('div');coreEl.className='core';coreEl.textContent='The evidence';stage.appendChild(coreEl);
 refresh();requestAnimationFrame(frame);
 }

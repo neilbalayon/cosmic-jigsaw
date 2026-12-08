@@ -1,4 +1,4 @@
-/* Theme: Shape of the world (3 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Shape of the world (4 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Flat Earth",src:[{"t": "Wikipedia: Modern flat Earth beliefs", "u": "https://en.wikipedia.org/wiki/Modern_flat_Earth_beliefs"}, {"t": "Wikipedia: Eratosthenes", "u": "https://en.wikipedia.org/wiki/Eratosthenes"}, {"t": "Wikipedia: Lunar eclipse", "u": "https://en.wikipedia.org/wiki/Lunar_eclipse"}],m:[{"t": "img", "s": "https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~medium.jpg", "c": "Earth photographed by the Apollo 17 crew on the way to the Moon, 1972. Credit: NASA"}, {"t": "img", "s": "https://images-assets.nasa.gov/image/MAF_20260827_LunarEclipse_05/MAF_20260827_LunarEclipse_05~large.jpg", "c": "Total lunar eclipse over Louisiana, August 2026. Earth's shadow on the Moon is always curved. Credit: NASA/Michoud"}, {"t": "vid", "s": "https://images-assets.nasa.gov/video/GSFC_20150420_Orbit_m11858_2014/GSFC_20150420_Orbit_m11858_2014~medium.mp4", "p": "https://images-assets.nasa.gov/video/GSFC_20150420_Orbit_m11858_2014/GSFC_20150420_Orbit_m11858_2014~large.jpg", "c": "Earth from Orbit 2014: a year of satellite and space station views of our planet. Credit: NASA Goddard"}],c:0,v:3,w:"Revived online since the 2010s",
   claim:"Earth is a flat disc ringed by an Antarctic ice wall under a solid dome, and every globe photo is faked.",
@@ -12,4 +12,15 @@ T.push(
   claim:"Earth sits still at the centre and everything else circles it.",
   ev:["Friedrich Bessel measured stellar parallax in 1838, the tiny shift caused by Earth orbiting the Sun.","The Gaia spacecraft has measured parallaxes for over a billion stars.","A Foucault pendulum slowly turns its swing plane because Earth rotates.","Every interplanetary probe is navigated with Sun-centred orbital mechanics."],
   test:"Many science museums run a Foucault pendulum. Watch it for an hour."}
+);
+
+/* Added: beyond the ice */
+T.push(
+ {n:"Lands beyond the Antarctic ice wall",c:0,v:3,w:"Online since the 2010s",
+  m:[{"t":"svg","k":"icewall","c":"Illustration: the flat-Earth picture of an ice wall ringing the world, with 'other lands' beyond it."}],
+  src:[{"t":"Wikipedia: Antarctica","u":"https://en.wikipedia.org/wiki/Antarctica"},{"t":"Wikipedia: Antarctic Treaty System","u":"https://en.wikipedia.org/wiki/Antarctic_Treaty_System"},{"t":"Wikipedia: Commonwealth Trans-Antarctic Expedition","u":"https://en.wikipedia.org/wiki/Commonwealth_Trans-Antarctic_Expedition"},{"t":"IAATO: Antarctic tourism statistics","u":"https://iaato.org/information-resources/data-statistics/"}],
+  claim:"Antarctica is not a continent but a giant ice wall ringing a flat Earth. Beyond it lie other lands and worlds, and the Antarctic Treaty exists to stop anyone from finding them.",
+  ev:["Antarctica is a continent of about 14 million square kilometres, surrounded by the Southern Ocean. Ships have sailed all the way around it since the 1820s.","People cross it. The Commonwealth Trans-Antarctic Expedition drove across the whole continent in 1957 and 1958, and the US has kept a station at the South Pole itself since 1956.","The 1959 Antarctic Treaty bans military bases, weapons tests and mining, but it encourages science and visits. Over 100,000 tourists now visit each season.","Satellites in polar orbits photograph both poles every day, and flights between Australia, South America and Africa cross southern skies a flat-Earth map cannot explain."],
+  test:"Look up a live webcam from an Antarctic research station, or the route of a cruise that sails right around the continent.",
+  note:"The real Antarctica is strange enough: lakes buried under kilometres of ice, and ice that holds a record of Earth's air going back 800,000 years."}
 );

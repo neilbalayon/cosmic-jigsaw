@@ -1,6 +1,6 @@
 /* Conspiracy board: base styles (colours, type, nav, toolbar, list, footer) */
 /* VOICE: curious and fair, a science communicator who takes the question seriously and then shows the evidence.
-   IDEA: an orrery of claims. "The evidence" sits at the centre; every theory orbits at a distance set by how far it is from that evidence.
+   IDEA: a target map of claims. Every theory sits at a distance from the centre set by how well the evidence supports it.
    PICTURE: glowing shapes on four rings (open science, untestable, misread science, debunked), grouped in sectors by theme.
    COLOUR and TYPE: same family as the companion science page; Sora + Instrument Sans. */
 :root{color-scheme:dark;--bg:#07070d;--panel:#11111c;--line:#262638;--ink:#eceaf5;--dim:#a3a1b8;--ember:#ff8a3d;--star:#bcd4ff;--teal:#2fd6c3;--rose:#ff4f8b;--vio:#a98bff;--gold:#e8d27a;--amber:#ffb36b}
