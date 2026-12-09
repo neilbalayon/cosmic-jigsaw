@@ -1,4 +1,4 @@
-/* Theme: Secret projects and tech (15 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Secret projects and tech (17 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Secret space program",c:7,v:1,w:"Since the 2000s",
   m:[{"t":"svg","k":"fleet","c":"Illustration: a fleet of ships beyond the Moon that no telescope has recorded."}],
@@ -104,5 +104,19 @@ T.push(
   claim:"The US military once planned fake terror attacks against its own people and blamed them on Cuba to justify a war.",
   ev:["This is confirmed. In 1962 the US Joint Chiefs of Staff proposed Operation Northwoods, a set of 'pretexts' for invading Cuba.","Ideas included staging attacks, sinking a boat of Cuban refugees, and faking the shooting down of a civilian airliner, to be blamed on Cuba.","Secretary of Defense Robert McNamara and President John F. Kennedy rejected the plan, and it was never carried out.","The document was declassified in 1997 through a review of records about Kennedy's assassination.","It is often cited by people who believe later events were staged, but Northwoods itself shows only that such a plan was proposed and turned down."],
   test:"Read the original memo at the National Security Archive. Notice what it proposed, and who said no.",
-  note:"Marked 'Confirmed true' as a proposal. It is a real warning about how governments can consider deception, and about the value of open records."}
+  note:"Marked 'Confirmed true' as a proposal. It is a real warning about how governments can consider deception, and about the value of open records."},
+ {n:"Vaccines cause autism",c:7,v:3,w:"From a 1998 study, retracted in 2010",
+  m:[{"t":"svg","k":"vaccine","c":"Illustration of a journal page stamped RETRACTED, next to a chart showing autism rates the same in vaccinated and unvaccinated children."}],
+  src:[{"t":"Wikipedia: Wakefield MMR-autism fraud","u":"https://en.wikipedia.org/wiki/Wakefield_MMR-autism_fraud"},{"t":"Wikipedia: MMR vaccine and autism","u":"https://en.wikipedia.org/wiki/MMR_vaccine_and_autism"},{"t":"Wikipedia: Andrew Wakefield","u":"https://en.wikipedia.org/wiki/Andrew_Wakefield"}],
+  claim:"Childhood vaccines, especially the measles, mumps and rubella (MMR) vaccine, cause autism, and health authorities are hiding it.",
+  ev:["The claim spread from a 1998 paper by Andrew Wakefield in The Lancet that described 12 children.","Investigative journalist Brian Deer found the data had been altered and that Wakefield had undisclosed financial interests. The Lancet retracted the paper in 2010 and Wakefield lost his licence to practise medicine in the UK.","Large studies of millions of children, including a Danish study of over 650,000, found no link between the MMR vaccine and autism.","Signs of autism often become noticeable around the age when vaccines are given, which makes a link seem plausible but is a coincidence of timing.","Falling vaccination rates have led to real outbreaks of measles, a disease that can kill or disable children."],
+  test:"Look at the size of the original 1998 study and the size of the studies since.",
+  note:"Parents asking questions about vaccines is reasonable. The answers, from very large studies, are clear."},
+ {n:"Denver Airport hides a secret bunker",c:7,v:3,w:"Since the airport opened in 1995",
+  m:[{"t":"svg","k":"denver","c":"Illustration of an airport with peaked white tent roofs like snowy mountains, and a gargoyle statue peeking out of a suitcase."}],
+  src:[{"t":"Wikipedia: Denver International Airport","u":"https://en.wikipedia.org/wiki/Denver_International_Airport"}],
+  claim:"Denver International Airport hides a huge underground bunker for the global elite, and its murals, statues and odd design are coded messages from the Illuminati or the New World Order.",
+  ev:["The airport opened in 1995, 16 months late and far over budget, with a famously failed automated baggage system, which fed suspicions.","Its tunnels are real: they carry trains and once held the failed baggage system.","The theories focus on its murals, a large blue horse statue nicknamed Blucifer, and a capstone with Masonic symbols, which honour local groups that helped build it.","The airport embraced the theories as a joke, putting up a 'Conspiracy Theories Uncovered' exhibit in 2016 and a talking gargoyle in 2019.","No evidence of a secret elite bunker has ever been produced."],
+  test:"Find out who designed the murals and what the artist said they mean.",
+  note:"A playful case: the airport turned its own conspiracy theories into a tourist attraction."}
 );

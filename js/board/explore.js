@@ -1,0 +1,70 @@
+/* Case of the day, the timeline of when each idea began, and site stats */
+(function(){
+const openCase=i=>{if(window.openCasePage)window.openCasePage(i);else{go(i);scrollTo({top:0,behavior:'smooth'})}};
+
+/* ---------- Case of the day: the same case for everyone on a given date ---------- */
+const cod=document.getElementById('cod');
+if(cod){const d=new Date(),key=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+ let h=key;h=((h>>>16)^h)*0x45d9f3b;h=((h>>>16)^h)*0x45d9f3b;h=(h>>>16)^h;
+ const i=Math.abs(h)%T.length,t=T[i],v=VOF(t),c=CATS[t.c];
+ const day=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+ cod.innerHTML=`<div class="cod-k">Case of the day · ${day}</div><h3>${t.n}</h3><p>${t.claim}</p><div class="cod-m"><span style="color:${c.c}">${c.n}</span> · <b style="color:${v.c}">${v.n}</b></div><button type="button" class="cod-go">Read the case &rarr;</button>`;
+ cod.hidden=false;cod.querySelector('.cod-go').addEventListener('click',()=>openCase(i))}
+
+/* ---------- When each idea began ---------- */
+function year(t){const w=String(t.w||'');let m;
+ if(m=w.match(/(\d[\d,]*)\s*(BC|BCE)\b/i))return -parseInt(m[1].replace(/,/g,''));
+ /* 'about 2,500 years ago' is rounded to the nearest century so it does not look falsely exact */
+ const ago=n=>Math.round((new Date().getFullYear()-n)/100)*100;
+ if(m=w.match(/about ([\d,]+) years ago/i))return ago(parseInt(m[1].replace(/,/g,'')));
+ if(m=w.match(/over ([\d,]+) years old/i))return ago(parseInt(m[1].replace(/,/g,'')));
+ if(m=w.match(/(\d{1,2})(st|nd|rd|th) century/i))return (parseInt(m[1])-1)*100+50;
+ if(m=w.match(/\b(1[0-9]{3}|20[0-9]{2})s?\b/))return parseInt(m[1]);
+ if(m=w.match(/\b(\d{3,4}) AD\b|\bAD (\d{3,4})\b/))return parseInt(m[1]||m[2]);
+ if(/Ancient Egypt/i.test(w))return -2500;if(/ancient Greek|Ancient Greece/i.test(w))return -500;
+ if(/Ancient Rome/i.test(w))return -100;if(/Darwin/i.test(w))return 1859;if(/WWII/i.test(w))return 1944;
+ return null}
+const ERAS=[[-1e9,-1000,'Before 1000 BC'],[-1000,1000,'1000 BC to AD 1000'],[1000,1800,'1000 to 1799'],[1800,1900,'The 1800s'],[1900,1946,'1900 to 1945'],[1946,1980,'1946 to 1979'],[1980,2000,'1980 to 1999'],[2000,2016,'2000 to 2015'],[2016,1e9,'2016 to today']];
+const fmt=y=>y<0?`${-y} BC`:String(y);
+
+/* ---------- Shared overlay ---------- */
+const el=document.createElement('div');el.className='qz xp';el.hidden=true;
+el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+el.innerHTML='<div class="qz-box xp-box"><div class="qz-top"><span class="qz-pos"></span><button class="qz-x" type="button" aria-label="Close">&times;</button></div><div class="xp-body"></div></div>';
+document.body.appendChild(el);
+const body=el.querySelector('.xp-body'),top=el.querySelector('.qz-pos');let lastFocus=null;
+function show(title,html){lastFocus=document.activeElement;top.textContent=title;el.setAttribute('aria-label',title);body.innerHTML=html;el.hidden=false;
+ document.documentElement.classList.add('cp-lock');el.querySelector('.qz-box').scrollTop=0;el.querySelector('.qz-x').focus({preventScroll:true})}
+function close(){el.hidden=true;document.documentElement.classList.remove('cp-lock');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+el.addEventListener('click',e=>{if(e.target===el||e.target.closest('.qz-x')){close();return}
+ const b=e.target.closest('[data-i]');if(b){close();openCase(+b.dataset.i)}});
+addEventListener('keydown',e=>{if(!el.hidden&&e.key==='Escape'){e.stopPropagation();close()}},true);
+const item=(i,lab)=>{const t=T[i],v=VOF(t);return`<button type="button" class="xp-it" data-i="${i}"><span class="xp-y">${lab}</span><span class="xp-n">${t.n}</span><b style="color:${v.c}">${v.n}</b></button>`};
+
+function timeline(){const rows=T.map((t,i)=>({i,y:year(t)}));const dated=rows.filter(r=>r.y!==null).sort((a,b)=>a.y-b.y),und=rows.filter(r=>r.y===null);
+ let h=`<h2 class="xp-h">When each idea began</h2><p class="xp-sub">${dated.length} cases placed by the year the idea first appeared, from ancient sky-watchers to this year's headlines. Tap any case to read it.</p>`;
+ for(const [a,b,lab] of ERAS){const g=dated.filter(r=>r.y>=a&&r.y<b);if(!g.length)continue;
+  h+=`<section class="xp-era"><h3>${lab} <span>${g.length}</span></h3>${g.map(r=>item(r.i,fmt(r.y))).join('')}</section>`}
+ if(und.length)h+=`<section class="xp-era"><h3>Folklore and undated <span>${und.length}</span></h3>${und.map(r=>item(r.i,'Undated')).join('')}</section>`;
+ show('Timeline',h)}
+
+function stats(){const n=T.length,links=LINKS.length,trails=(typeof TRAILS!=='undefined'?TRAILS.length:0);
+ const ring=[...V.map((v,k)=>({v,c:T.filter(t=>!t.real&&t.v===k).length})),{v:REAL,c:T.filter(t=>t.real).length}];
+ const theme=CATS.map((c,k)=>({c,n:T.filter(t=>t.c===k).length})).sort((a,b)=>b.n-a.n);
+ const deg={};LINKS.forEach(l=>{deg[l[0]]=(deg[l[0]]||0)+1;deg[l[1]]=(deg[l[1]]||0)+1});
+ const top=T.map((t,i)=>({i,d:deg[t.n]||0})).sort((a,b)=>b.d-a.d).slice(0,10);
+ const mx=Math.max(...ring.map(r=>r.c)),mt=theme[0].n;
+ const bar=(lab,val,max,col)=>`<div class="xp-bar"><span class="xp-bl">${lab}</span><span class="xp-bt"><i style="width:${Math.max(2,val/max*100)}%;background:${col}"></i></span><span class="xp-bv">${val}</span></div>`;
+ const ph=T.filter(t=>t.tl).length;
+ show('Stats',`<h2 class="xp-h">The map in numbers</h2>
+ <div class="xp-tot"><div><b>${n}</b>cases</div><div><b>${links}</b>connections</div><div><b>${NODES.length}</b>people and checkers</div><div><b>${trails}</b>trails</div><div><b>${ph}</b>in Filipino</div></div>
+ <h3 class="xp-s">By verdict</h3>${ring.map(r=>bar(r.v.n,r.c,mx,r.v.c)).join('')}
+ <h3 class="xp-s">By theme</h3>${theme.map(r=>bar(r.c.n,r.n,mt,r.c.c)).join('')}
+ <h3 class="xp-s">Most connected cases</h3>${top.map((r,k)=>item(r.i,`#${k+1} · ${r.d} links`)).join('')}`)}
+
+const tb=document.getElementById('timego'),sb=document.getElementById('statsgo');
+if(tb)tb.addEventListener('click',timeline);if(sb)sb.addEventListener('click',stats);
+})();
+
+/* Offline support: once the site has loaded over https, it keeps working without internet */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}

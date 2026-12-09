@@ -1,4 +1,4 @@
-/* Theme: Spirits and the unseen (28 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Spirits and the unseen (31 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Ghosts and spirits",c:6,v:2,w:"In every culture; ghost hunting TV since the 2000s",
   m:[{"t":"svg","k":"ghost","c":"Illustration: a 'presence' in a room, next to what researchers measured in some hauntings: a fan putting out sound too low to hear."}],
@@ -212,5 +212,27 @@ T.push(
   claim:"Hypnosis can bring back buried memories with perfect accuracy, including of past lives or alien abductions.",
   ev:["Hypnosis is a real state of focused attention and heightened suggestibility, used in some therapy for pain and anxiety.","Experiments show that hypnosis increases confidence in recalled memories but does not make them more accurate, and can add false details.","Many alien abduction stories, starting with Barney and Betty Hill in the 1960s, were 'recovered' under hypnosis, often with a hypnotist asking leading questions.","In the 1980s and 1990s, recovered-memory therapy led to false accusations, and professional bodies now warn against using hypnosis to recover memories.","Many courts limit or refuse testimony that was produced under hypnosis."],
   test:"Look at how the questions were asked in a hypnosis session. Leading questions can plant the answers they expect.",
-  note:"Hypnosis can help some people relax or manage pain. It is not a truth machine."}
+  note:"Hypnosis can help some people relax or manage pain. It is not a truth machine."},
+ {n:"The White Lady of Balete Drive",c:6,v:1,w:"Quezon City urban legend, from the 1950s",
+  tl:{"n":"Ang White Lady ng Balete Drive","claim":"Isang multong babaeng nakaputi ang nagpapakita sa mga motorista sa Balete Drive sa Quezon City tuwing gabi, minsan sa likurang upuan o sa salamin, at sinasabing siya ay biktima ng isang trahedya roon."},
+  m:[{"t":"svg","k":"whitelady","c":"Illustration of a dark street lined with huge balete trees at night, a car's headlights, and a faint pale figure by the road."}],
+  src:[{"t":"Wikipedia: Balete Drive","u":"https://en.wikipedia.org/wiki/Balete_Drive"},{"t":"Wikipedia: White Lady (ghost)","u":"https://en.wikipedia.org/wiki/White_Lady_(ghost)"}],
+  claim:"A ghostly woman in white appears to drivers on Balete Drive in Quezon City at night, sometimes in the back seat or the rear-view mirror, the spirit of a woman who died there.",
+  ev:["Balete Drive is a real street in New Manila, Quezon City, named after the large balete trees that once lined it. Balete trees are linked to spirits in Philippine belief.","Versions of the story disagree on who she was: a girl killed in an accident, a victim of crime, or a woman from the Spanish or Japanese period.","White lady ghosts appear in many countries, from Europe to Southeast Asia, often tied to tragedy and lonely roads.","The legend spread through radio, films and taxi drivers' stories, and late-night drives there became a dare for students.","No verified photo or record ties a specific death to the story."],
+  test:"Collect different versions of the story from people who heard it, and notice how the details change.",
+  note:"A classic urban legend that shows how place, trees and retelling create a ghost story."},
+ {n:"Blood type decides your personality",c:6,v:3,w:"Popular in Japan since the 1970s",
+  m:[{"t":"svg","k":"bloodtype","c":"Illustration of four blood bags labelled A, B, AB and O, each with a personality label, crossed out over a flat chart."}],
+  src:[{"t":"Wikipedia: Blood type personality theory","u":"https://en.wikipedia.org/wiki/Blood_type_personality_theory"},{"t":"Wikipedia: ABO blood group system","u":"https://en.wikipedia.org/wiki/ABO_blood_group_system"}],
+  claim:"Your blood type decides your personality: type A is careful, type B is creative and selfish, O is confident, and AB is complicated. It also tells you who to date or hire.",
+  ev:["The belief, called ketsueki-gata in Japan, became popular through books by Masahiko Nomi in the 1970s and is also common in South Korea and Taiwan.","Its roots go back to earlier racial theories, including a German scientist's claim that type B people were inferior.","Large studies, including surveys of over 10,000 people in Japan and the US, found no meaningful link between blood type and personality.","Where small links appear, they may come from people who know the stereotypes acting them out.","The belief has caused real harm, such as bullying and job discrimination, known in Japan as bura-hara, blood-type harassment."],
+  test:"Take a personality test without knowing anyone's blood type, then compare. Do the groups really differ?",
+  note:"Blood types are real and vital for transfusions. They just do not sort people into personalities."},
+ {n:"Sugar makes kids hyper",c:6,v:3,w:"Popular since the 1970s",
+  m:[{"t":"svg","k":"sugar","c":"Illustration of a birthday party with cake and balloons, and a graph showing kids' behaviour the same whether they ate sugar or a sugar-free sweetener."}],
+  src:[{"t":"JAMA: The effect of sugar on behavior or cognition in children, a meta-analysis (Wolraich et al., 1995)","u":"https://jamanetwork.com/journals/jama/fullarticle/391812"},{"t":"Wikipedia: List of common misconceptions about science, technology, and mathematics","u":"https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics"}],
+  claim:"Eating sugar makes children hyperactive, which is why they go wild at birthday parties.",
+  ev:["A 1995 meta-analysis in JAMA looked at 23 double-blind studies and found no effect of sugar on children's behaviour or thinking.","In those studies neither the children, the parents nor the researchers knew who had sugar and who had a sugar-free sweetener.","In one experiment, parents who were told their child had eaten sugar rated them as more hyperactive, even though the child had had none.","Parties and holidays are exciting, crowded and late, which explains a lot of the energy.","Too much sugar does have real health effects, on teeth and weight, so cutting down is still wise."],
+  test:"Ask someone to give a child a drink with or without sugar without telling you which, and rate the child's behaviour.",
+  note:"A great example of how expectations shape what we think we see."}
 );

@@ -1,4 +1,4 @@
-/* Theme: Lost worlds and ancient mysteries (30 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Lost worlds and ancient mysteries (33 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Atlantis and Lemuria",c:8,v:3,w:"Plato, about 360 BC; Lemuria from 1864",
   m:[{"t":"svg","k":"atlantis","c":"Illustration of a sunken city of legend, with the mapped ocean floor beneath it."}],
@@ -225,5 +225,27 @@ T.push(
   claim:"Somewhere in the jungles of South America lies El Dorado, a lost city made of gold, still waiting to be found.",
   ev:["El Dorado means 'the golden one' and first referred to a man, not a city.","The Muisca people of present-day Colombia held a ceremony in which a new ruler was covered in gold dust and floated on a raft on Lake Guatavita, offering gold to the water.","In 1969 a small gold model of this raft, the Muisca raft, was found in a cave, matching the descriptions.","Spanish and other explorers turned the story into a golden city and kingdom and launched many deadly expeditions, including attempts to drain Lake Guatavita.","No golden city has ever been found."],
   test:"Look up the Muisca raft in Bogotá's Gold Museum and compare it with early Spanish accounts.",
-  note:"Placed on the 'misread' ring: a real gold ceremony grew into a legend of a city that never existed."}
+  note:"Placed on the 'misread' ring: a real gold ceremony grew into a legend of a city that never existed."},
+ {n:"Aliens or magic moved Easter Island's statues",c:8,v:3,w:"Popular since the 1960s",
+  m:[{"t":"svg","k":"moai","c":"Illustration of a moai statue being 'walked' upright with ropes pulled from both sides, rocking it forward."}],
+  src:[{"t":"Wikipedia: Moai","u":"https://en.wikipedia.org/wiki/Moai"},{"t":"Wikipedia: Easter Island","u":"https://en.wikipedia.org/wiki/Easter_Island"}],
+  claim:"The giant moai of Easter Island were too heavy for the islanders to move, so aliens or magical power must have done it.",
+  ev:["The moai were carved by the Rapa Nui people from volcanic rock at the Rano Raraku quarry, mostly between about 1250 and 1500.","Rapa Nui oral tradition says the statues 'walked' to their places, moved by mana, spiritual power.","In 2012 researchers Terry Hunt and Carl Lipo showed that a team of about 18 people with ropes could make a 4-ton replica moai 'walk' upright by rocking it side to side.","The ancient roads and the shapes of statues abandoned along them match this walking method.","No evidence points to outside help. The achievement belongs to the Rapa Nui people."],
+  test:"Watch the walking moai experiment videos and compare them with the oral tradition.",
+  note:"A favourite case: the islanders' own tradition was closer to the truth than the alien theories."},
+ {n:"Merlin or giants built Stonehenge",c:8,v:3,w:"Geoffrey of Monmouth, about 1136",
+  m:[{"t":"svg","k":"stonehenge","c":"Illustration of Stonehenge at sunset, with sledges and ropes moving a large stone across the plain."}],
+  src:[{"t":"Wikipedia: Stonehenge","u":"https://en.wikipedia.org/wiki/Stonehenge"},{"t":"Wikipedia: Geoffrey of Monmouth","u":"https://en.wikipedia.org/wiki/Geoffrey_of_Monmouth"}],
+  claim:"Stonehenge was raised by the wizard Merlin, who brought the stones from Ireland, or by giants, because ordinary people could not have done it.",
+  ev:["In the 12th century, Geoffrey of Monmouth wrote that Merlin brought the stones from Ireland, where giants had first set them up as healing stones.","Archaeology shows Stonehenge was built in stages between about 3000 and 2000 BC by Neolithic farmers.","The large sarsen stones came from about 25 km away. The smaller bluestones came from the Preseli Hills in Wales, over 200 km away, and in 2024 the Altar Stone was traced to northern Scotland.","Experiments show stones of this size can be moved with sledges, ropes, timber tracks and large teams.","Its alignment with the midsummer sunrise and midwinter sunset shows careful planning by its builders."],
+  test:"Compare the Merlin legend with what geologists found about where the stones came from.",
+  note:"The real story, stones hauled hundreds of kilometres by Stone Age people, is more remarkable than the legend."},
+ {n:"The Tallano gold",c:8,v:3,w:"Spread online since the 2010s",
+  tl:{"n":"Ang ginto ng Tallano","claim":"Bago dumating ang mga Espanyol, isang pamilyang maharlikang Tallano ang nagmay-ari ng halos buong Pilipinas at ng napakaraming ginto, na ibinayad daw kay dating Pangulong Ferdinand Marcos at maaaring ipamahagi sa mga Pilipino."},
+  m:[{"t":"svg","k":"tallano","c":"Illustration of a stack of gold bars made of paper, with a magnifying glass showing a FAKE watermark on a certificate."}],
+  src:[{"t":"Wikipedia: Tallano gold","u":"https://en.wikipedia.org/wiki/Tallano_gold"}],
+  claim:"Before Spanish colonisation, a royal Tallano family owned most of the Philippines and a vast hoard of gold. Part of it was paid to former President Ferdinand Marcos, and it could one day be shared with Filipinos.",
+  ev:["The story says a Tagean Tallano family ruled the islands before the Spanish and owned enormous amounts of gold, which some versions link to the Marcos family's wealth.","Historians have found no record of a Tallano royal family ruling the Philippines. Pre-colonial societies were made up of many separate communities, not one kingdom.","Offshoot stories claim José Rizal passed the gold to Marcos, or that the gold founded the World Bank or funded the Vatican.","Fact-checkers have repeatedly rated these claims false, and the story has been used in scams that sell fake certificates or promise shares of the gold.","Claims of 400,000 tonnes of gold would be about twice all the gold ever mined in human history."],
+  test:"Compare the claimed amount of Tallano gold with the total gold ever mined, about 215,000 tonnes.",
+  note:"Be careful with anyone offering a share of hidden gold. Like Yamashita's gold, the legend has often been used to take people's money."}
 );

@@ -1,4 +1,4 @@
-/* Theme: Aliens and cover-ups (25 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Aliens and cover-ups (27 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Ancient astronauts",src:[{"t": "Wikipedia: Ancient astronauts", "u": "https://en.wikipedia.org/wiki/Ancient_astronauts"}, {"t": "Wikipedia: Diary of Merer", "u": "https://en.wikipedia.org/wiki/Diary_of_Merer"}, {"t": "Wikipedia: Giza pyramid complex", "u": "https://en.wikipedia.org/wiki/Giza_pyramid_complex"}],m:[{"t": "svg", "k": "pyramid", "c": "Illustration of how the Giza pyramids were built, based on archaeological finds."}],c:3,v:3,w:"Popular since the 1960s",
   claim:"Aliens built the pyramids and other ancient monuments.",
@@ -175,5 +175,19 @@ T.push(
   claim:"Nine Soviet hikers who died at Dyatlov Pass in 1959 were killed by aliens, a yeti, or a secret weapons test, and the truth was covered up.",
   ev:["Nine experienced hikers died in the northern Urals in early February 1959. They had cut their way out of their tent and fled into temperatures near -40 °C, poorly dressed.","Six died of hypothermia and three of serious injuries, including skull and chest fractures, which fuelled decades of theories.","In 2019 Russian prosecutors reopened the case and in 2020 concluded that an avalanche, possibly a small slab avalanche, drove the group from the tent.","A 2021 study by Johan Gaume and Alexander Puzrin used snow models, and car-crash data, to show how a small slab avalanche could have caused the injuries.","Some questions remain, but no evidence points to aliens, a yeti or weapons."],
   test:"Read how the slab avalanche study explains the timing and the injuries, and what questions it leaves open.",
-  note:"This was a real tragedy for nine young people. Careful science has brought it closer to an answer."}
+  note:"This was a real tragedy for nine young people. Careful science has brought it closer to an answer."},
+ {n:"Paul McCartney died in 1966 and was replaced",c:3,v:3,w:"Spread in 1969",
+  m:[{"t":"svg","k":"pauldead","c":"Illustration of a spinning vinyl record and a 1969 newspaper headline asking whether a famous musician is dead."}],
+  src:[{"t":"Wikipedia: Paul is dead","u":"https://en.wikipedia.org/wiki/Paul_is_dead"}],
+  claim:"Beatle Paul McCartney died in a car crash in 1966 and was secretly replaced by a lookalike, and the band hid clues in their album covers and songs.",
+  ev:["The rumour took off in 1969 after US college newspapers and a Detroit radio DJ discussed it.","Fans pointed to supposed clues, such as McCartney walking barefoot on the Abbey Road cover, and lyrics played backwards.","McCartney himself gave an interview to Life magazine in November 1969, saying he was alive and well.","He went on to a long career with Wings and as a solo artist, and is still performing.","The story shows how people can find 'clues' in almost anything once they start looking."],
+  test:"Pick any album cover and try to find 'clues' that a band member died. Notice how easy it is.",
+  note:"One of the first viral conspiracy theories of the modern media age."},
+ {n:"Bielefeld (or Finland) doesn't exist",c:3,v:3,w:"Internet joke since 1994",
+  m:[{"t":"svg","k":"bielefeld","c":"Illustration of a map of Europe with a dotted outline where a city should be, and a sign reading 'Does it exist?'"}],
+  src:[{"t":"Wikipedia: Bielefeld conspiracy","u":"https://en.wikipedia.org/wiki/Bielefeld_conspiracy"}],
+  claim:"The German city of Bielefeld does not exist, and neither does Finland. They are inventions kept alive by a conspiracy.",
+  ev:["The Bielefeld conspiracy began as a joke on a German Usenet group in 1994, written by Achim Held.","It asked three questions: do you know anyone from Bielefeld, have you ever been there, and do you know anyone who has? Most people say no, which 'proves' the point.","The city played along. For the joke's 25th anniversary in 2019, it offered 1 million euros to anyone who could prove it does not exist, then declared the conspiracy over.","A similar online joke since 2015 claims Finland was invented by Japan and Russia to control fishing in the Baltic Sea.","Bielefeld has over 300,000 people, a university and a football club."],
+  test:"Spot how the joke uses the same reasoning as real conspiracy theories: absence of personal experience treated as proof.",
+  note:"Included as a mirror, like Birds Aren't Real: a harmless joke that shows how conspiracy logic works."}
 );

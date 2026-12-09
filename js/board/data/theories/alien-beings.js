@@ -1,4 +1,4 @@
-/* Theme: Alien beings (32 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Alien beings (34 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Interdimensional beings",c:5,v:1,w:"From 1947; popular since the 1970s",
   m:[{"t":"svg","k":"idim","c":"Illustration: the claim of beings stepping in from another dimension, next to how physics uses the word: extra dimensions, if they exist, are tiny and hidden."}],
@@ -209,5 +209,19 @@ T.push(
   claim:"An advanced civilisation would surround its star with energy collectors, a Dyson sphere or swarm, and we could find one by the waste heat it gives off.",
   ev:["The idea appeared in Olaf Stapledon's 1937 novel Star Maker and was turned into a search method by physicist Freeman Dyson in 1960.","Such a structure would block some starlight and glow in infrared as it shed heat, so astronomers look for stars with unusual infrared excess.","In 2024 Project Hephaistos searched about 5 million stars and reported seven candidate stars worth a closer look.","Other astronomers soon found that at least some candidates line up with dusty background galaxies, which can fake the same signal.","No Dyson sphere has been confirmed. The search continues as a real, if long-shot, part of looking for alien technology."],
   test:"Look up how astronomers rule out natural causes such as dust discs and background galaxies before calling a star a candidate.",
-  note:"Placed on the 'open' ring: a real scientific search, with healthy scepticism built in."}
+  note:"Placed on the 'open' ring: a real scientific search, with healthy scepticism built in."},
+ {n:"There may be life in the clouds of Venus",c:5,v:0,w:"Phosphine reported in 2020; debated since",
+  m:[{"t":"svg","k":"venus","c":"Illustration of Venus with thick yellow clouds, and a temperate cloud layer high above its scorching surface where microbes might survive."}],
+  src:[{"t":"Wikipedia: Life on Venus","u":"https://en.wikipedia.org/wiki/Life_on_Venus"},{"t":"Wikipedia: Phosphine","u":"https://en.wikipedia.org/wiki/Phosphine"}],
+  claim:"Microbes might be living high in Venus's clouds, and the gas phosphine detected there in 2020 could be a sign of them.",
+  ev:["Venus's surface is about 460 °C with crushing pressure, far too hostile for life as we know it.","About 50 km up, the clouds have Earth-like temperatures and pressures, though they are made of concentrated sulfuric acid.","In 2020 a team led by Jane Greaves reported phosphine in Venus's clouds, a gas that on Earth is mostly made by living things.","Other teams re-analysed the data and found lower amounts or none, and some suggested sulfur dioxide or volcanoes as alternative explanations.","New missions, such as NASA's DAVINCI and ESA's EnVision, are planned to study Venus's atmosphere directly."],
+  test:"Follow how the phosphine claim was checked and debated. That back-and-forth is how science works.",
+  note:"Placed on the 'open' ring: a real, unsettled question that scientists are actively testing."},
+ {n:"Life on Earth came from space",c:5,v:0,w:"Panspermia; ideas since the 1900s",
+  m:[{"t":"svg","k":"panspermia","c":"Illustration of a meteorite streaking toward a young Earth, carrying icy grains with the building blocks of life."}],
+  src:[{"t":"Wikipedia: Panspermia","u":"https://en.wikipedia.org/wiki/Panspermia"},{"t":"Wikipedia: ALH84001","u":"https://en.wikipedia.org/wiki/ALH84001"},{"t":"Wikipedia: Abiogenesis","u":"https://en.wikipedia.org/wiki/Abiogenesis"}],
+  claim:"Life did not begin on Earth but arrived from space, carried on comets or meteorites, or was even sent on purpose by aliens.",
+  ev:["Meteorites and samples from asteroids such as Ryugu and Bennu contain amino acids and other building blocks of life, showing these form naturally in space.","Some bacteria and tiny animals called tardigrades can survive vacuum and radiation for a time, which makes transport between planets imaginable.","Rocks do travel between planets: some meteorites found on Earth came from Mars.","In 1996 scientists suggested the Martian meteorite ALH84001 held fossil microbes, but most researchers now think the features formed without life.","There is still no direct evidence that living things reached Earth from elsewhere, and the 'sent on purpose by aliens' version has no evidence at all."],
+  test:"Look up what was found in the Bennu sample returned by NASA's OSIRIS-REx in 2023.",
+  note:"Placed on the 'open' ring: the ingredients of life clearly came from space, but whether life itself did is still an open question."}
 );
