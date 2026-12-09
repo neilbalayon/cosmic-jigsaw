@@ -68,3 +68,22 @@ if(tb)tb.addEventListener('click',timeline);if(sb)sb.addEventListener('click',st
 
 /* Offline support: once the site has loaded over https, it keeps working without internet */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+
+/* "I've read this" ticks: remembered on this device only */
+(function(){const KEY='cj-read';let read=new Set();try{read=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...read]))}catch(e){}};
+ const prog=document.createElement('span');prog.className='readprog';
+ const gc=document.getElementById('gcount');if(gc&&gc.parentNode)gc.parentNode.insertBefore(prog,gc.nextSibling);
+ function paint(){document.querySelectorAll('.grid .t[data-i]').forEach(b=>{const t=T[+b.dataset.i];b.classList.toggle('seen',!!t&&read.has(t.n))});
+  const n=T.filter(t=>read.has(t.n)).length;prog.innerHTML=n?`You've read <b>${n}</b> of ${T.length}`+(n?` <button type="button" class="readreset">Reset</button>`:''):'';}
+ window.__markRead=name=>{if(!read.has(name)){read.add(name);save();paint()}};
+ prog.addEventListener('click',e=>{if(e.target.closest('.readreset')&&confirm('Clear your reading progress on this device?')){read=new Set();save();paint()}});
+ paint();
+})();
+
+/* Night sky mode: hide labels and panels on the 3D view for a clean picture */
+(function(){const b=document.getElementById('nightsky'),w=document.getElementById('app')||document.querySelector('.stagewrap');if(!b||!w)return;
+ const set=on=>{w.classList.toggle('night',on);b.setAttribute('aria-pressed',on);b.title=on?'Show labels (N)':'Night sky mode (N)'};
+ b.addEventListener('click',()=>set(!w.classList.contains('night')));
+ addEventListener('keydown',e=>{if((e.key==='n'||e.key==='N')&&!e.target.closest('input,textarea,select')&&document.getElementById('casepage').hidden&&!e.ctrlKey&&!e.metaKey)set(!w.classList.contains('night'))});
+})();

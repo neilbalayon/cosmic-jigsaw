@@ -42,7 +42,7 @@ function media(t){if(!t.m)return'';return'<div class="media">'+t.m.map(x=>x.t===
  ?`<figure><video controls preload="none" playsinline poster="${x.p}" src="${x.s}"></video><figcaption>${x.c}${nasa(x.s)}</figcaption></figure>`
  :`<figure><a href="${x.s}" target="_blank" rel="noopener"><img loading="lazy" src="${x.s}" alt="${x.c.split('. Credit')[0]}" onerror="this.closest('figure').remove()"></a><figcaption>${x.c}${nasa(x.s)}</figcaption></figure>`).join('')+'</div>'}
 function nasa(u){const m=/images-assets\.nasa\.gov\/(?:image|video)\/([^/]+)\//.exec(u||'');return m?` <a href="https://images.nasa.gov/details/${m[1]}" target="_blank" rel="noopener">Source</a>`:''}
-function show(i){const t=T[i],c=CATS[t.c],v=VOF(t);
+function show(i){const t=T[i],c=CATS[t.c],v=VOF(t);window.__markRead&&window.__markRead(t.n);
  card.classList.add('open');card.innerHTML=`<button class="x" type="button" aria-label="Close case file">×</button><div class="meta"><span style="color:${c.c};font-weight:600">${c.n}</span><span>· ${t.w}</span></div><button class="share" type="button">Copy link</button>
  <h3>${t.n}</h3><span class="pill" style="color:${v.c}">${v.n}</span>${media(t)}
  <h4>The claim</h4><p>${t.claim}</p>

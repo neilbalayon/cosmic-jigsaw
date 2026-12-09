@@ -21,10 +21,12 @@ const order=()=>[...document.querySelectorAll('#grid .t:not([hidden])')].map(b=>
 const lock=on=>{document.documentElement.classList.toggle('cp-lock',on)};
 
 let lang='en';
+const FIND='<div class="cp-find"><label for="cpq">Jump to another case</label><input id="cpq" type="search" list="cpql" placeholder="Type a name" autocomplete="off"><datalist id="cpql"></datalist></div>';
 const pageUrl=name=>location.href.split('#')[0]+'#view/'+slug(name);
 function renderCase(i){const t=T[i],c=CATS[t.c],v=VOF(t),n=LINKS.filter(l=>l[0]===t.n||l[1]===t.n).length;
  const L=lang==='tl'&&t.tl?t.tl:null,tla=L?' lang="tl"':'';
- const acts=`<div class="cp-acts"><button class="cp-share" type="button">Share</button>${t.tl?`<button class="cp-lang" type="button" aria-pressed="${!!L}">${L?'Read in English':'Basahin sa Filipino'}</button>`:''}</div>`;
+ window.__markRead&&window.__markRead(t.n);
+ const acts=`<div class="cp-acts"><button class="cp-share" type="button">Share</button><button class="cp-print" type="button">Print / PDF</button>${t.tl?`<button class="cp-lang" type="button" aria-pressed="${!!L}">${L?'Read in English':'Basahin sa Filipino'}</button>`:''}</div>`+FIND;
  body.innerHTML=`<header class="cp-head"><div class="cp-kicker"><span style="color:${c.c}">${c.n}</span><span>${t.w}</span></div>
  <h1${tla}>${L?L.n:t.n}</h1>${L?`<p class="cp-orig">${t.n}</p>`:''}<div class="cp-tags"><span class="cp-pill" style="color:${v.c}">${v.n}</span><span class="cp-dim">${n} connection${n===1?'':'s'}</span></div>${acts}</header>
  ${media(t)}
@@ -41,7 +43,7 @@ function renderCase(i){const t=T[i],c=CATS[t.c],v=VOF(t),n=LINKS.filter(l=>l[0]=
 
 function renderNode(j){const x=NODES[j],[kn,kc]=KIND[x.k]||['Entry','#a3a1b8'];
  const cases=x.to.filter(n=>TI[n]!=null);
- body.innerHTML=`<header class="cp-head"><div class="cp-kicker"><span style="color:${kc}">${kn}</span>${x.w?`<span>${x.w}</span>`:''}</div><h1>${x.n}</h1><div class="cp-acts"><button class="cp-share" type="button">Share</button></div></header>
+ body.innerHTML=`<header class="cp-head"><div class="cp-kicker"><span style="color:${kc}">${kn}</span>${x.w?`<span>${x.w}</span>`:''}</div><h1>${x.n}</h1><div class="cp-acts"><button class="cp-share" type="button">Share</button><button class="cp-print" type="button">Print / PDF</button></div>${FIND}</header>
  <div class="cp-cols"><div class="cp-main"><p class="cp-claim">${x.d||''}</p>
  <h2>${x.k==='chk'?'Cases they checked':x.k==='rel'?'Pieces that borrow from or echo it':'Cases they are linked to'}</h2>
  <ul class="cx">${cases.map(n=>`<li><button class="jump" data-t="${n}">${n}</button> <span class="cp-dim">${CATS[T[TI[n]].c].n} · ${VOF(T[TI[n]]).n}</span></li>`).join('')}</ul></div></div>`;
@@ -67,9 +69,11 @@ function step(d){if(!cur||cur[0]!=='t')return;const o=order(),k=o.indexOf(cur[1]
 /* tile clicks open the page (ui.js calls window.openCasePage) */
 window.openCasePage=(i,from)=>open('t',i,{from});
 window.openNodePage=(j,from)=>open('n',j,{from});
+window.__cpJump=(k,i)=>open(k,i,{push:false});
 
 el.addEventListener('click',ev=>{
  if(ev.target.closest('.cp-back')){close();return}
+ if(ev.target.closest('.cp-print')){window.print();return}
  if(ev.target.closest('.cp-lang')){lang=lang==='tl'?'en':'tl';if(cur&&cur[0]==='t')renderCase(cur[1]);const b=el.querySelector('.cp-lang');if(b)b.focus({preventScroll:true});return}
  const sh=ev.target.closest('.cp-share');if(sh&&cur){const name=cur[0]==='t'?T[cur[1]].n:NODES[cur[1]].n,u=pageUrl(name);
   const done=()=>{sh.textContent='Link copied';setTimeout(()=>{sh.textContent='Share'},1800)};
@@ -92,4 +96,15 @@ const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));
  return false};
 addEventListener('popstate',()=>{if(!fromHash())close({fromHistory:true})});
 if(location.hash.startsWith('#view/')&&fromHash()){const w=document.getElementById('welcome');if(w)w.hidden=true}
+})();
+
+/* Jump box: suggestions for every case and person, opened on pick or Enter */
+(function(){const names=[...T.map((t,i)=>['t',i,t.n]),...NODES.map((x,j)=>['n',j,x.n])];
+ const fill=()=>{const dl=document.getElementById('cpql');if(dl&&!dl.childElementCount)dl.innerHTML=names.map(n=>`<option value="${n[2].replace(/"/g,'&quot;')}">`).join('')};
+ const go=v=>{v=(v||'').trim().toLowerCase();if(!v)return false;let m=names.find(n=>n[2].toLowerCase()===v)||names.find(n=>n[2].toLowerCase().startsWith(v))||names.find(n=>n[2].toLowerCase().includes(v));
+  if(!m)return false;window.__cpJump(m[0],m[1]);return true};
+ const root=document.getElementById('casepage');
+ root.addEventListener('focusin',e=>{if(e.target.id==='cpq')fill()});
+ root.addEventListener('change',e=>{if(e.target.id==='cpq')go(e.target.value)});
+ root.addEventListener('keydown',e=>{if(e.target.id==='cpq'){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();if(!go(e.target.value)){e.target.setCustomValidity('No case found');e.target.reportValidity();setTimeout(()=>e.target.setCustomValidity(''),1500)}}}},true);
 })();

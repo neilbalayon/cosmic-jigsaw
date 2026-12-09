@@ -102,3 +102,20 @@ html.cp-lock,html.cp-lock body{overflow:hidden}
 .xp-bt{height:12px;background:#14142a;border-radius:6px;overflow:hidden}.xp-bt i{display:block;height:100%;border-radius:6px}
 .xp-bv{text-align:right;font:600 12px var(--mono)}
 @media(max-width:560px){.xp-it{grid-template-columns:76px 1fr;font-size:14px}.xp-it b{grid-column:2}.xp-bar{grid-template-columns:110px 1fr 32px;font-size:12px}}
+/* Jump box */
+.cp-find{margin-top:14px;display:flex;flex-direction:column;gap:6px;max-width:420px}
+.cp-find label{font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.cp-find input{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:#0e0e1c;color:var(--ink);font-size:15px}
+.cp-find input:focus{outline:none;border-color:var(--teal)}
+/* Print or save as PDF: only the open case, on white paper */
+@media print{
+ body>*:not(#casepage){display:none!important}
+ html.cp-lock,html.cp-lock body{overflow:visible!important;height:auto!important}
+ #casepage{position:static!important;inset:auto!important;overflow:visible!important;background:#fff!important;color:#111!important}
+ #casepage .cp-bar,#casepage .cp-acts,#casepage .cp-find,#casepage .cp-side .cp-jumps{display:none!important}
+ #casepage *{color:#111!important;background:transparent!important;box-shadow:none!important;border-color:#bbb!important}
+ #casepage .cp-cols{display:block!important}
+ #casepage a{text-decoration:underline}
+ #casepage a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;word-break:break-all}
+ #casepage figure,#casepage svg,#casepage img{break-inside:avoid;max-width:100%}
+}

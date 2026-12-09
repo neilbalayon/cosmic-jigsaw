@@ -1,4 +1,4 @@
-/* Theme: Nature of the cosmos (23 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Nature of the cosmos (24 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"JWST disproved the Big Bang",src:[{"t": "Wikipedia: Big Bang", "u": "https://en.wikipedia.org/wiki/Big_Bang"}, {"t": "Physics World: the Hubble tension debate", "u": "https://physicsworld.com/a/cosmic-conflict-continues-new-data-fuel-the-hubble-tension-debate/"}],m:[{"t": "img", "s": "https://images-assets.nasa.gov/image/webb_first_deep_field/webb_first_deep_field~medium.jpg", "c": "Webb's First Deep Field (galaxy cluster SMACS 0723), July 2022. Credit: NASA, ESA, CSA, STScI"}],c:4,v:2,w:"Spread widely since 2022",
   claim:"Webb found galaxies too early and too mature, so the Big Bang is wrong and scientists are hiding it.",
@@ -158,5 +158,12 @@ T.push(
   claim:"We could soon terraform Mars, warming it and thickening its air so people could live there without spacesuits, for example by nuking its poles.",
   ev:["Mars has a very thin atmosphere, about 1 percent of Earth's surface pressure, no global magnetic field and surface radiation far higher than on Earth.","A 2018 NASA-funded study by Bruce Jakosky and Christopher Edwards found that all the carbon dioxide that could be released on Mars would raise the pressure only to a few percent of Earth's, far too little to warm the planet.","Mars also lost much of its early atmosphere to the solar wind, measured by NASA's MAVEN spacecraft.","Other ideas, such as importing gases from comets or building giant shields, are far beyond current technology and would take centuries or longer.","People may well live on Mars, but in sealed habitats, not in the open air."],
   test:"Compare the air pressure on Mars with the pressure at the top of Mount Everest.",
-  note:"Placed on the 'misread' ring: terraforming is a real research question, stretched into a near-term plan that the numbers do not support."}
+  note:"Placed on the 'misread' ring: terraforming is a real research question, stretched into a near-term plan that the numbers do not support."},
+ {n:"Earthquake lights are UFOs or omens",c:4,v:2,w:"Reported for centuries; filmed often since the 2000s",
+  m:[{"t":"svg","k":"eqlights","c":"Illustration of strange blue-white glows above a city skyline at night, just before an earthquake."}],
+  src:[{"t":"Wikipedia: Earthquake light","u":"https://en.wikipedia.org/wiki/Earthquake_light"},{"t":"Wikipedia: Ball lightning","u":"https://en.wikipedia.org/wiki/Ball_lightning"}],
+  claim:"The strange glowing lights people film before or during earthquakes are UFOs, secret weapons or signs from heaven.",
+  ev:["Earthquake lights are a real, though rare, phenomenon reported for centuries, and filmed in places like Peru in 2007 and Mexico in 2017.","They have been seen as glowing balls, flashes or sheets of light, sometimes seconds or even days before a quake.","Scientists are still studying the cause. Ideas include electric charges released when stressed rocks crack, and gases escaping from the ground.","Some videos turn out to be exploding electrical transformers or arcing power lines shaken by the quake.","No evidence links them to aliens or weapons."],
+  test:"Look at videos of 'earthquake lights' and check whether power lines or transformers are nearby.",
+  note:"Placed on the 'misread' ring: a real geophysical mystery, reinterpreted as UFOs or omens."}
 );

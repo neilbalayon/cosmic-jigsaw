@@ -1,4 +1,4 @@
-/* Theme: Spirits and the unseen (31 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Spirits and the unseen (35 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Ghosts and spirits",c:6,v:2,w:"In every culture; ghost hunting TV since the 2000s",
   m:[{"t":"svg","k":"ghost","c":"Illustration: a 'presence' in a room, next to what researchers measured in some hauntings: a fan putting out sound too low to hear."}],
@@ -234,5 +234,33 @@ T.push(
   claim:"Eating sugar makes children hyperactive, which is why they go wild at birthday parties.",
   ev:["A 1995 meta-analysis in JAMA looked at 23 double-blind studies and found no effect of sugar on children's behaviour or thinking.","In those studies neither the children, the parents nor the researchers knew who had sugar and who had a sugar-free sweetener.","In one experiment, parents who were told their child had eaten sugar rated them as more hyperactive, even though the child had had none.","Parties and holidays are exciting, crowded and late, which explains a lot of the energy.","Too much sugar does have real health effects, on teeth and weight, so cutting down is still wise."],
   test:"Ask someone to give a child a drink with or without sugar without telling you which, and rate the child's behaviour.",
-  note:"A great example of how expectations shape what we think we see."}
+  note:"A great example of how expectations shape what we think we see."},
+ {n:"Psychics help police solve crimes",c:6,v:3,w:"Popular since the 1970s",
+  m:[{"t":"svg","k":"psychic","c":"Illustration of a crystal ball on a desk next to a police case file marked 'Unsolved'."}],
+  src:[{"t":"Wikipedia: Psychic detective","u":"https://en.wikipedia.org/wiki/Psychic_detective"},{"t":"Wikipedia: Cold reading","u":"https://en.wikipedia.org/wiki/Cold_reading"}],
+  claim:"Psychics use visions or contact with the dead to help police find missing people and solve murders.",
+  ev:["Psychics often claim to have helped police, but police departments rarely confirm it, and many have said they do not find psychics useful.","Studies comparing psychics with ordinary volunteers on real case details found the psychics did no better.","In 2004 a famous TV psychic told the mother of a missing girl that her daughter was dead. The girl was found alive in 2013.","Psychic 'hits' are often vague statements, such as 'near water' or 'a name with M', that fit many outcomes. This technique is known as cold reading.","False tips can waste police time and cause great pain to families."],
+  test:"Look up a case where a psychic was said to help, and check whether police records confirm it.",
+  note:"Families of missing people deserve real help. Investigators, forensic science and public tips are what solve cases."},
+ {n:"Tarot and numerology predict your future",c:6,v:3,w:"Tarot reading from the 1700s; numerology from Pythagoras",
+  m:[{"t":"svg","k":"tarot","c":"Illustration of three face-down cards and a scattering of numbers, with a question mark above them."}],
+  src:[{"t":"Wikipedia: Tarot card reading","u":"https://en.wikipedia.org/wiki/Tarot_card_reading"},{"t":"Wikipedia: Numerology","u":"https://en.wikipedia.org/wiki/Numerology"},{"t":"Wikipedia: Barnum effect","u":"https://en.wikipedia.org/wiki/Barnum_effect"}],
+  claim:"Tarot cards and the numbers in your name and birth date reveal your personality and predict your future.",
+  ev:["Tarot cards began as a card game in 15th-century Italy. Using them for fortune-telling came later, in 18th-century France.","Numerology claims mystical meaning in numbers. Its roots are often linked to Pythagoras, though modern numerology dates mostly from the 1900s.","Readings use broad statements that fit almost anyone, the Barnum effect, and readers adjust to the client's reactions, a technique called cold reading.","Controlled tests have not found tarot or numerology readings to be more accurate than chance.","Many people use tarot as a tool for reflection rather than prediction, which is a different, untested claim."],
+  test:"Get two readings for the same question from different readers without telling them anything, and compare.",
+  note:"Tarot art and history are fascinating. As a forecasting method, tests have not supported it."},
+ {n:"Cursed objects: Tutankhamun and the Hope Diamond",c:6,v:3,w:"Tutankhamun's tomb opened in 1922",
+  m:[{"t":"svg","k":"curse","c":"Illustration of a golden pharaoh's mask beside a large blue diamond, both glowing in a dark museum case."}],
+  src:[{"t":"Wikipedia: Curse of the pharaohs","u":"https://en.wikipedia.org/wiki/Curse_of_the_pharaohs"},{"t":"Wikipedia: Hope Diamond","u":"https://en.wikipedia.org/wiki/Hope_Diamond"}],
+  claim:"Opening Tutankhamun's tomb unleashed a deadly curse, and the Hope Diamond brings disaster to whoever owns it.",
+  ev:["After Lord Carnarvon, who funded the Tutankhamun excavation, died in 1923 from an infected mosquito bite, newspapers spread the idea of a pharaoh's curse.","A study of 44 Westerners present at the tomb's opening found that those exposed lived on average just as long as others. Howard Carter, who led the dig, lived until 1939.","The Hope Diamond's curse story was largely promoted by jewellers, including Pierre Cartier, to make it more attractive to buyers.","It has been held safely by the Smithsonian Institution since 1958, where millions have seen it.","Stories of curses grow because people remember the misfortunes and forget everyone who was fine."],
+  test:"List everyone who entered Tutankhamun's tomb and look up how long each lived.",
+  note:"The real treasures are history and craft. The curses were good for newspaper sales."},
+ {n:"Animals can predict earthquakes",c:6,v:0,w:"Reported since ancient Greece; studied today",
+  m:[{"t":"svg","k":"animalquake","c":"Illustration of a dog, a cow and a goat wearing small tracking collars on a farm, with a seismograph line below."}],
+  src:[{"t":"Wikipedia: Earthquake prediction","u":"https://en.wikipedia.org/wiki/Earthquake_prediction"},{"t":"Max Planck Institute: Can animals predict earthquakes? (2020)","u":"https://www.mpg.de/15126191/earthquakes-animals"}],
+  claim:"Animals sense earthquakes before they happen and could warn us hours or days in advance.",
+  ev:["Stories of animals behaving strangely before earthquakes go back to ancient Greece.","Some animals clearly react a few seconds before strong shaking, because they sense the faster, weaker P waves that arrive first. Earthquake early-warning systems use the same physics.","A 2018 review of studies covering over 130 species found not enough evidence that animals warn of quakes hours, days or weeks ahead.","Some reported behaviour may be a response to small foreshocks before a big quake.","In 2016 and 2017 researchers fitted six cows, five sheep and two dogs on an Italian farm with motion sensors, and in 2020 reported that the animals' combined activity rose before some earthquakes, more strongly the closer the quake. Larger studies are needed to test this."],
+  test:"Follow new animal-tagging studies, and check whether they predict quakes before they happen rather than explaining them afterwards.",
+  note:"Placed on the 'open' ring: seconds of warning are real, longer warnings are still being tested."}
 );

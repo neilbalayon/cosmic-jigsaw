@@ -1,4 +1,4 @@
-/* Theme: Secret projects and tech (17 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Secret projects and tech (21 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Secret space program",c:7,v:1,w:"Since the 2000s",
   m:[{"t":"svg","k":"fleet","c":"Illustration: a fleet of ships beyond the Moon that no telescope has recorded."}],
@@ -118,5 +118,33 @@ T.push(
   claim:"Denver International Airport hides a huge underground bunker for the global elite, and its murals, statues and odd design are coded messages from the Illuminati or the New World Order.",
   ev:["The airport opened in 1995, 16 months late and far over budget, with a famously failed automated baggage system, which fed suspicions.","Its tunnels are real: they carry trains and once held the failed baggage system.","The theories focus on its murals, a large blue horse statue nicknamed Blucifer, and a capstone with Masonic symbols, which honour local groups that helped build it.","The airport embraced the theories as a joke, putting up a 'Conspiracy Theories Uncovered' exhibit in 2016 and a talking gargoyle in 2019.","No evidence of a secret elite bunker has ever been produced."],
   test:"Find out who designed the murals and what the artist said they mean.",
-  note:"A playful case: the airport turned its own conspiracy theories into a tourist attraction."}
+  note:"A playful case: the airport turned its own conspiracy theories into a tourist attraction."},
+ {n:"The ozone hole was a hoax",c:7,v:3,w:"Claimed since the 1990s",
+  m:[{"t":"svg","k":"ozone","c":"Illustration of Antarctica seen from space with the ozone hole shrinking over the years, beside a chart of falling CFC levels."}],
+  src:[{"t":"Wikipedia: Ozone depletion","u":"https://en.wikipedia.org/wiki/Ozone_depletion"},{"t":"Wikipedia: Montreal Protocol","u":"https://en.wikipedia.org/wiki/Montreal_Protocol"}],
+  claim:"The ozone hole was invented or exaggerated to sell new chemicals and control industry, and the ban on CFCs was unnecessary.",
+  ev:["The ozone layer high in the atmosphere blocks much of the Sun's harmful ultraviolet light.","In 1985, British Antarctic Survey scientists reported a deep seasonal 'hole' in ozone over Antarctica, confirmed by satellite data.","Lab and field studies linked it to CFCs, chemicals then used in sprays and fridges. The chemists who showed this won the 1995 Nobel Prize in Chemistry.","The 1987 Montreal Protocol phased out CFCs and was ratified by every country in the United Nations.","Measurements now show the ozone layer slowly healing, with recovery expected around the middle of this century."],
+  test:"Look up NASA's yearly ozone hole images since 1979 and see how its size has changed since the ban.",
+  note:"One of the clearest success stories in environmental science: a real problem, found, understood and fixed by global agreement."},
+ {n:"AI is already secretly conscious",c:7,v:1,w:"In the news since 2022",
+  m:[{"t":"svg","k":"aimind","c":"Illustration of a chat window on a screen, with a faint question mark glowing behind the text."}],
+  src:[{"t":"Wikipedia: LaMDA","u":"https://en.wikipedia.org/wiki/LaMDA"},{"t":"Wikipedia: Artificial consciousness","u":"https://en.wikipedia.org/wiki/Artificial_consciousness"}],
+  claim:"Today's AI chatbots are already conscious and have feelings, and tech companies are hiding it, or AI is already secretly running the world.",
+  ev:["In 2022 Google engineer Blake Lemoine said the company's LaMDA chatbot was sentient. Google disagreed and later dismissed him.","Large language models produce fluent, human-like text by learning patterns from huge amounts of writing, which can make them seem to have inner lives.","There is no agreed scientific test for consciousness, even for animals, so whether any AI could be conscious is an open philosophical and scientific question.","Researchers and companies discuss the question openly, and some study possible signs of AI wellbeing.","Claims that AI is secretly running governments or the world have no evidence behind them."],
+  test:"Look up what tests scientists have proposed for consciousness, and why none is accepted yet.",
+  note:"Placed on the 'untestable' ring: a serious question that science cannot yet answer. The secret-takeover version is a different, unsupported claim."},
+ {n:"Vaccines contain microchips to track people",c:7,v:3,w:"Spread widely in 2020",
+  m:[{"t":"svg","k":"microchip","c":"Illustration of a vaccine needle next to a phone-sized chip and an antenna, showing they could never fit through it."}],
+  src:[{"t":"Wikipedia: Vaccine misinformation","u":"https://en.wikipedia.org/wiki/Vaccine_misinformation"},{"t":"Wikipedia: Big Pharma conspiracy theories","u":"https://en.wikipedia.org/wiki/Big_Pharma_conspiracy_theories"},{"t":"Wikipedia: ID2020","u":"https://en.wikipedia.org/wiki/ID2020"}],
+  claim:"Vaccines, especially COVID-19 vaccines, contain microchips that let Bill Gates or governments track and control people.",
+  ev:["The claim spread in 2020 after misreadings of a Gates Foundation-funded study on storing vaccination records in an invisible skin dye, and of the ID2020 digital identity project.","Neither project involved tracking chips, and the dye study was never used in any vaccine.","A tracking chip needs a power source and an antenna large enough to send signals, far bigger than anything that fits through a vaccine needle.","Vaccine ingredients are published, and independent labs around the world have tested vials without finding chips.","Phones already share far more location data than any hidden chip could."],
+  test:"Compare the size of a vaccine needle's opening with the smallest GPS tracker on sale.",
+  note:"Worries about privacy and tracking are reasonable, and are best aimed at the apps and phones that actually collect data."},
+ {n:"Famous people have been secretly cloned or replaced",c:7,v:3,w:"Popular online since the 2000s",
+  m:[{"t":"svg","k":"clones","c":"Illustration of two identical silhouettes facing each other with a question mark between them, and Dolly the sheep in the corner."}],
+  src:[{"t":"Wikipedia: Human cloning","u":"https://en.wikipedia.org/wiki/Human_cloning"},{"t":"Wikipedia: Dolly (sheep)","u":"https://en.wikipedia.org/wiki/Dolly_(sheep)"},{"t":"Wikipedia: Avril Lavigne","u":"https://en.wikipedia.org/wiki/Avril_Lavigne"}],
+  claim:"Celebrities and world leaders have been secretly cloned or replaced by body doubles, and you can tell from changes in their faces and voices.",
+  ev:["Dolly the sheep, born in 1996, was the first mammal cloned from an adult cell. It took 277 attempts.","No human has been confirmed as cloned. A 2002 claim by the group Clonaid was never backed by any evidence.","A clone would be born as a baby and grow up decades later, not appear as an adult copy.","The rumour that singer Avril Lavigne died in 2003 and was replaced began as a joke on a Brazilian blog. She has laughed it off in interviews.","People's looks change with age, weight, lighting, make-up and camera lenses, which explains most 'proof' photos."],
+  test:"Find 'before and after' photos used as proof, and check the years, lighting and lenses.",
+  note:"Like 'Paul is dead', these stories show how easily changes in a familiar face can spark a conspiracy."}
 );

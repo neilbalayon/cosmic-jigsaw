@@ -1,4 +1,4 @@
-/* Theme: Hidden objects and doom (16 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Hidden objects and doom (19 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Nibiru doomsday",src:[{"t": "Wikipedia: Nibiru cataclysm", "u": "https://en.wikipedia.org/wiki/Nibiru_cataclysm"}],m:[{"t": "svg", "k": "nibiru", "c": "Illustration of the claim. Not to scale."}],c:2,v:3,w:"Predicted for 2003, 2012, 2017 and more",
   claim:"A hidden planet is on a path to hit or sweep past Earth, and agencies are hiding it.",
@@ -104,5 +104,26 @@ T.push(
   claim:"Supermoons and full moons trigger big earthquakes, so we can predict quakes from the Moon's phase.",
   ev:["A supermoon is a full or new Moon near its closest point to Earth. It looks a little bigger and causes slightly higher tides.","The Moon and Sun do stretch the solid Earth a little, which adds a tiny stress to faults.","In 2016 Satoshi Ide and colleagues studied over 10,000 earthquakes and found that quakes starting during high tidal stress were slightly more likely to grow very large.","But most earthquakes, including most large ones, happen at all phases of the Moon, and the effect is far too small to predict quakes.","Scientists say tides might give a small nudge to a fault that is already about to break, not cause the quake."],
   test:"Look up the dates of the ten largest earthquakes of the past century and check the Moon's phase on each day.",
-  note:"Placed on the 'misread' ring: a small, real tidal effect stretched into a forecasting tool it cannot be."}
+  note:"Placed on the 'misread' ring: a small, real tidal effect stretched into a forecasting tool it cannot be."},
+ {n:"Halley's Comet would poison the world in 1910",c:2,v:3,w:"May 1910",
+  m:[{"t":"svg","k":"halley","c":"Illustration of Halley's Comet over a 1910 town, with a newspaper advert for 'anti-comet pills' and a gas mask."}],
+  src:[{"t":"Wikipedia: Halley's Comet","u":"https://en.wikipedia.org/wiki/Halley%27s_Comet"},{"t":"Wikipedia: Cyanogen","u":"https://en.wikipedia.org/wiki/Cyanogen"}],
+  claim:"When Earth passed through the tail of Halley's Comet in May 1910, the poison gas in it would kill everyone, so people needed gas masks and anti-comet pills.",
+  ev:["Astronomers using spectroscopy found cyanogen, a toxic gas, in the comet's tail, and newspapers ran with the idea that life on Earth could be endangered.","Scientists explained that the gas in the tail was spread so thin that it could do no harm.","People still panic-bought gas masks, and swindlers sold 'anti-comet pills'.","Earth passed through the tail on 18 to 19 May 1910 and nothing happened.","Halley's Comet returns about every 76 years. Its next visit is in 2061."],
+  test:"Compare how thin a comet's tail is with the air you breathe. A comet's tail is closer to a vacuum than to a gas cloud.",
+  note:"A classic case of a real scientific finding being turned into a panic, and of people selling 'cures' for it."},
+ {n:"Y2K would bring civilisation crashing down",c:2,v:2,w:"1999 to 2000",
+  m:[{"t":"svg","k":"y2k","c":"Illustration of a computer screen showing a date rolling from 31.12.99 to 01.01.00, with programmers fixing code behind it."}],
+  src:[{"t":"Wikipedia: Year 2000 problem","u":"https://en.wikipedia.org/wiki/Year_2000_problem"},{"t":"Wikipedia: Year 2038 problem","u":"https://en.wikipedia.org/wiki/Year_2038_problem"}],
+  claim:"At midnight on 1 January 2000, computers would think it was 1900, and planes would fall, banks would collapse and power grids would fail, ending modern civilisation.",
+  ev:["The bug was real. Many older programs stored years as two digits, so 2000 could be read as 1900, breaking date calculations.","Governments and companies spent an estimated hundreds of billions of dollars worldwide checking and fixing code in the late 1990s.","When the date changed, problems were minor and scattered, such as some wrong dates on receipts and websites.","Some people concluded the whole thing was a hoax, but most engineers say the quiet result shows the fixes worked.","A similar problem is due in 2038 for some older computer systems, and work is already under way to fix it."],
+  test:"Ask anyone who worked in IT in 1999 what they spent that year doing.",
+  note:"Placed on the 'misread' ring: a real bug, a real fix, and a doomsday that never came because people did the work. The best-prevented disasters are the ones nobody sees."},
+ {n:"Nostradamus predicted it all",c:2,v:3,w:"Les Prophéties, 1555",
+  m:[{"t":"svg","k":"nostradamus","c":"Illustration of an old book of four-line verses by candlelight, with a magnifying glass showing how vague the words are."}],
+  src:[{"t":"Wikipedia: Nostradamus","u":"https://en.wikipedia.org/wiki/Nostradamus"},{"t":"Wikipedia: Precognition","u":"https://en.wikipedia.org/wiki/Precognition"}],
+  claim:"The French seer Nostradamus accurately predicted Napoleon, Hitler, 9/11 and events still to come in his 1555 book of verses.",
+  ev:["Nostradamus published Les Prophéties in 1555, a collection of nearly 1,000 four-line verses called quatrains.","The verses are vague, poetic and mostly undated, so they can be fitted to many different events after the fact.","Famous 'hits' often rely on loose translations or misspellings. 'Hister', said to mean Hitler, was the Latin name for the River Danube.","Claimed predictions of 9/11 circulated online in 2001 using verses that Nostradamus never wrote.","No one has used the quatrains to predict a specific event before it happened."],
+  test:"Pick a random quatrain and try to match it to a news event this year. Notice how easy it is.",
+  note:"Nostradamus was a real Renaissance physician and astrologer. His fame grows each time an event is matched to his verses after the fact."}
 );

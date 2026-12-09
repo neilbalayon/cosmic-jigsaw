@@ -1,4 +1,4 @@
-/* Theme: Aliens and cover-ups (27 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Aliens and cover-ups (28 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Ancient astronauts",src:[{"t": "Wikipedia: Ancient astronauts", "u": "https://en.wikipedia.org/wiki/Ancient_astronauts"}, {"t": "Wikipedia: Diary of Merer", "u": "https://en.wikipedia.org/wiki/Diary_of_Merer"}, {"t": "Wikipedia: Giza pyramid complex", "u": "https://en.wikipedia.org/wiki/Giza_pyramid_complex"}],m:[{"t": "svg", "k": "pyramid", "c": "Illustration of how the Giza pyramids were built, based on archaeological finds."}],c:3,v:3,w:"Popular since the 1960s",
   claim:"Aliens built the pyramids and other ancient monuments.",
@@ -189,5 +189,12 @@ T.push(
   claim:"The German city of Bielefeld does not exist, and neither does Finland. They are inventions kept alive by a conspiracy.",
   ev:["The Bielefeld conspiracy began as a joke on a German Usenet group in 1994, written by Achim Held.","It asked three questions: do you know anyone from Bielefeld, have you ever been there, and do you know anyone who has? Most people say no, which 'proves' the point.","The city played along. For the joke's 25th anniversary in 2019, it offered 1 million euros to anyone who could prove it does not exist, then declared the conspiracy over.","A similar online joke since 2015 claims Finland was invented by Japan and Russia to control fishing in the Baltic Sea.","Bielefeld has over 300,000 people, a university and a football club."],
   test:"Spot how the joke uses the same reasoning as real conspiracy theories: absence of personal experience treated as proof.",
-  note:"Included as a mirror, like Birds Aren't Real: a harmless joke that shows how conspiracy logic works."}
+  note:"Included as a mirror, like Birds Aren't Real: a harmless joke that shows how conspiracy logic works."},
+ {n:"Aliens make crop circles",c:3,v:3,w:"England, from the 1970s",
+  m:[{"t":"svg","k":"cropcircle","c":"Illustration of a large geometric crop circle in a wheat field at dawn, with a wooden plank and rope left at the edge."}],
+  src:[{"t":"Wikipedia: Crop circle","u":"https://en.wikipedia.org/wiki/Crop_circle"}],
+  claim:"Crop circles, the complex patterns that appear overnight in fields, are messages from aliens or marks left by their spacecraft.",
+  ev:["In 1991, Doug Bower and Dave Chorley revealed that they had made over 200 crop circles in England since 1976, using planks, rope and a cap with a wire sight.","They showed reporters how they did it, and other groups have since made far more complex designs, some as art or for advertising.","Crop circles cluster near roads and towns, and nearly half found in the UK in 2003 were within 15 km of the Avebury stone circles, which suits human makers more than visitors from space.","Claims of strange plant changes inside circles have not held up in controlled studies.","There is no scientific evidence that any crop circle was made by anything but people."],
+  test:"Watch a team make a crop circle in one night. Then check how many famous circles appeared near major roads.",
+  note:"Crop circles are now a recognised land-art form. Their makers are artists, not aliens."}
 );

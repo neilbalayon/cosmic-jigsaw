@@ -247,3 +247,12 @@ body.nosel,body.nosel *{-webkit-user-select:none!important;user-select:none!impo
 .gplay button{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .gplay button:hover{border-color:var(--teal);color:var(--teal)}
 .gplay .q{border-color:#ffcf6b88;color:#ffcf6b}
+/* Cases already read on this device */
+.grid .t.seen .frame::after{content:"✓ Read";position:absolute;right:12px;top:12px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#07070d;background:#e8e8f0;padding:5px 7px;border-radius:3px;box-shadow:0 2px 8px #0008}
+.grid .t.seen h3{opacity:.75}
+.readprog{margin-left:10px;color:var(--dim);font-size:13px}.readprog b{color:var(--teal)}
+.readreset{margin-left:6px;background:none;border:0;color:var(--dim);text-decoration:underline;cursor:pointer;font:inherit;padding:4px}
+@media(max-width:600px){.grid .t.seen .frame::after{right:8px;top:8px;font-size:8.5px;padding:4px 5px}}
+/* Night sky mode */
+.night .lbl,.night .rl,.night .sl3,.night .hudbl,.night .corners,.night .tip,.night .card,.night .paneltoggle,.night .side,.night .sidebtn{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+#nightsky[aria-pressed=true]{border-color:#ffcf6b;color:#ffcf6b}
