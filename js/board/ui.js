@@ -57,6 +57,7 @@ intro();
 {const b=document.getElementById('boot');window.__booted=()=>{if(b&&!b.classList.contains('done')){b.classList.add('done');setTimeout(()=>b.remove(),900)}};if(!window.THREE)window.__booted();setTimeout(window.__booted,6000)}
 
 let go=i=>show(i),goNode=j=>showNode(j),goTrail=k=>showTrail(k);
+window.__cardIntro=()=>{intro();card.scrollTop=0};
 grid.addEventListener('click',ev=>{const b=ev.target.closest('.t');if(!b)return;if(window.openCasePage)window.openCasePage(+b.dataset.i);else{go(+b.dataset.i);scrollTo({top:0,behavior:'smooth'})}});
 card.addEventListener('click',ev=>{if(ev.target.closest('.x')){resetFn();return}
  const sh=ev.target.closest('.share');if(sh){const u=location.href,done=()=>{sh.textContent='Link copied';setTimeout(()=>sh.textContent='Copy link',1800)};

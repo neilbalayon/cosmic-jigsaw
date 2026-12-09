@@ -53,6 +53,8 @@ function open(kind,idx,{push=true,from}={}){
  el.querySelector('.cp-back').focus({preventScroll:true})}
 
 function close({fromHistory=false}={}){if(el.hidden)return;el.hidden=true;lock(false);cur=null;document.title='The Cosmic Jigsaw';
+ /* Opened from the 3D map on a phone: going back must not reopen the half-screen card */
+ if(origin==='map'&&window.__cardIntro){const fix=()=>window.__cardIntro();addEventListener('hashchange',fix,{once:true});setTimeout(()=>{removeEventListener('hashchange',fix);fix()},300);fix()}
  if(!fromHistory){if(pushed&&history.state&&history.state.cp){pushed=false;history.back();}else{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
  pushed=false;if(lastTile&&lastTile.focus)lastTile.focus({preventScroll:true})}
 

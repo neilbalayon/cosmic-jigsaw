@@ -127,7 +127,7 @@ document.getElementById('zoom').addEventListener('click',e=>{const b=e.target.cl
 const narrow=()=>stage.clientWidth<600;const toCard=()=>{};
 /* On phones, a tap on the 3D map opens the full-screen case page so the details are easy to read */
 const phone=()=>matchMedia('(max-width:760px)').matches;
-const full=(k,i)=>{if(!phone())return;const f=k==='t'?window.openCasePage:window.openNodePage;if(f)setTimeout(()=>f(i,'map'),40)};
+const full=(k,i)=>{if(!phone())return;const f=k==='t'?window.openCasePage:window.openNodePage;if(f)setTimeout(()=>{f(i,'map');window.__cardIntro&&window.__cardIntro()},40)};
 document.getElementById('ringf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=+b.dataset.r;ringOn[r]=!ringOn[r];b.setAttribute('aria-pressed',ringOn[r]);if(sel>=0&&T[sel].v===r&&!ringOn[r])reset();else refresh()});
 const deg=T.map(t=>ncount(t.n));const sizeNodes=on=>objs.forEach((o,i)=>o.body.scale.setScalar(on?.7+Math.min(deg[i],10)*.1:1));
 document.getElementById('gSize').onchange=e=>sizeNodes(e.target.checked);sizeNodes(true);
