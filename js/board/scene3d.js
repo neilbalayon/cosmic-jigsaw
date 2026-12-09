@@ -47,7 +47,7 @@ Object.values(groups).forEach(ids=>ids.forEach((i,j)=>{const t=T[i],n=CATS.lengt
  const stem=new E.Line(new E.BufferGeometry().setFromPoints([new E.Vector3(r,0,0),new E.Vector3(r,.75,0)]),new E.LineBasicMaterial({color:col,transparent:true,opacity:.55}));pivot.add(stem);
  const foot=new E.Mesh(new E.RingGeometry(.12,.2,20).rotateX(Math.PI/2),new E.MeshBasicMaterial({color:new E.Color(V[t.v].c),transparent:true,opacity:.9,side:E.DoubleSide}));foot.position.set(r,.01,0);pivot.add(foot);
  const el=document.createElement('div');el.className='lbl';el.textContent=t.n;el.style.color=CATS[t.c].c;
- el.onclick=ev=>{ev.stopPropagation();go(i);toCard();full('t',i)};
+ el.onclick=ev=>{ev.stopPropagation();if(Date.now()-pinchT<500)return;go(i);toCard();full('t',i)};
  el.onmouseenter=()=>setHover(i,-1);el.onmouseleave=()=>setHover(-1,-1);stage.appendChild(el);
  objs[i]={pivot,body,m,hit,stem,el}}));
 world.updateMatrixWorld(true);
@@ -63,7 +63,7 @@ NM.forEach(x=>{const rl=x.nd.k==='rel';x.rel=rl;x.lk=rl?'R':x.fig?'F':'C';const 
  const wf=new E.Mesh(rl?new E.TorusGeometry(.42,.02,6,32):x.fig?new E.OctahedronGeometry(.42):new E.BoxGeometry(.52,.52,.52),new E.MeshBasicMaterial({color:col,wireframe:true,transparent:true,opacity:.5}));g.add(wf);
  g.add(glow(new E.Color(col),1.1,.45));
  const el=document.createElement('div');el.className='lbl nl'+(rl?' rel':'');el.textContent=x.nd.n;el.style.color=rl?'#f6e7b8':x.fig?'#ffd76a':'#7fd8ff';
- el.onclick=ev=>{ev.stopPropagation();goNode(x.j);full('n',x.j)};el.onmouseenter=()=>setHover(-1,x.j);el.onmouseleave=()=>setHover(-1,-1);stage.appendChild(el);
+ el.onclick=ev=>{ev.stopPropagation();if(Date.now()-pinchT<500)return;goNode(x.j);full('n',x.j)};el.onmouseenter=()=>setHover(-1,x.j);el.onmouseleave=()=>setHover(-1,-1);stage.appendChild(el);
  Object.assign(x,{g,m,el,p:g.position.clone(),vis:true})});
 
 /* strings */
@@ -138,19 +138,24 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){spin=false;spinBox.ch
 
 /* pointer */
 const ptrs=new Map();let pinch0=0,moved=0;const ray=new E.Raycaster(),ndc=new E.Vector2();
-stage.addEventListener('pointerdown',ev=>{if(ev.target.closest('.lbl,.zoom,.tip'))return;hideTip();ptrs.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});moved=0;stage.setPointerCapture(ev.pointerId);
+/* Fingers that land on a label still count toward a two-finger pinch on phones and tablets */
+let pinchT=0;
+stage.addEventListener('pointerdown',ev=>{if(ev.target.closest('.zoom,.tip'))return;const onLbl=!!ev.target.closest('.lbl');if(onLbl&&ev.pointerType==='mouse')return;hideTip();ptrs.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});moved=0;if(!onLbl)try{stage.setPointerCapture(ev.pointerId)}catch(e){}
  if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y)}});
 let hq=0;stage.addEventListener('pointermove',ev=>{if(!ptrs.size&&ev.pointerType==='mouse'&&!ev.target.closest('.lbl')&&!hq){hq=requestAnimationFrame(()=>{hq=0;const r=stage.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
   const h=ray.intersectObjects([...objs.filter(o=>o.pivot.visible).map(o=>o.hit),...NM.filter(x=>x.vis).map(x=>x.m)])[0];
   if(h){h.object.userData.i!=null?setHover(h.object.userData.i,-1):setHover(-1,h.object.userData.node)}else setHover(-1,-1)})}
  const o=ptrs.get(ev.pointerId);if(!o)return;const dx=ev.clientX-o.x,dy=ev.clientY-o.y;moved+=Math.abs(dx)+Math.abs(dy);
  if(ptrs.size===1){th-=dx*.006;ph=Math.min(Math.max(ph-dy*.006,.15),2.95)}o.x=ev.clientX;o.y=ev.clientY;
- if(ptrs.size===2){const[a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0)want.dist=Math.min(Math.max(want.dist*pinch0/d,4),70);pinch0=d}});
-const up=ev=>{if(ptrs.size===1&&moved<6){const r=stage.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
+ if(ptrs.size===2){const[a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0&&d>0)want.dist=Math.min(Math.max(want.dist*pinch0/d,4),70);pinch0=d;pinchT=Date.now()}});
+const up=ev=>{if(ptrs.size===1&&moved<6&&!ev.target.closest('.lbl')&&Date.now()-pinchT>400){const r=stage.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
   const hit=ray.intersectObjects([...objs.filter(o=>o.pivot.visible).map(o=>o.hit),...NM.filter(x=>x.vis).map(x=>x.m)])[0];
   if(hit){if(hit.object.userData.i!=null){go(hit.object.userData.i);full('t',hit.object.userData.i)}else{goNode(hit.object.userData.node);full('n',hit.object.userData.node)}toCard()}}
  ptrs.delete(ev.pointerId);pinch0=0};
 stage.addEventListener('pointerup',up);stage.addEventListener('pointerleave',()=>setHover(-1,-1));stage.addEventListener('pointercancel',ev=>{ptrs.delete(ev.pointerId);pinch0=0});
+/* Stop the phone zooming the whole page instead of the model (iPhone Safari gestures and multi-touch) */
+['gesturestart','gesturechange','gestureend'].forEach(t=>stage.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+stage.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 stage.addEventListener('wheel',ev=>{ev.preventDefault();want.dist=Math.min(Math.max(want.dist*(1+ev.deltaY*.001),4),70)},{passive:false});
 addEventListener('keydown',ev=>{if(ev.key==='Escape'&&(sel>=0||selN>=0||focus))resetFn()});
 
