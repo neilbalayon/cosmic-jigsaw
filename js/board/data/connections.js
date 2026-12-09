@@ -521,5 +521,9 @@ const LINKS=[
 ["MKUltra, the CIA's mind-control experiments", "Project Blue Beam", "lore", "Fears of government mind control, one real and one invented."],
 ["The light bulb cartel made bulbs burn out sooner", "Tesla's free energy and death ray", "lore", "Stories of companies holding back better technology."],
 ["Operation Northwoods", "Leaders' secret reason for war", "real", "A real case of a proposed pretext for war."],
-["Operation Northwoods", "Project Blue Beam", "confused", "Northwoods shows a staged-event plan was proposed and rejected. Blue Beam has no such record."]
+["Operation Northwoods", "Project Blue Beam", "confused", "Northwoods shows a staged-event plan was proposed and rejected. Blue Beam has no such record."],
+["Ophiuchus, the secret 13th zodiac sign", "Astrology and the zodiac", "same", "Both rely on the zodiac signs; Ophiuchus mixes astrology's signs with astronomy's constellations."],
+["Your Chinese zodiac year decides your fate", "Astrology and the zodiac", "same", "Two zodiac traditions that link birth timing to personality; neither holds up in tests."],
+["Your Chinese zodiac year decides your fate", "Full moon madness", "lore", "Beliefs that the timing of birth or the sky shapes behaviour."],
+["Your Chinese zodiac year decides your fate", "Dreams can predict the future", "lore", "Traditions of reading fate and fortune."]
 ];
