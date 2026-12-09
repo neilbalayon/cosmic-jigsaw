@@ -20,12 +20,16 @@ let cur=null,pushed=false,lastTile=null;
 const order=()=>[...document.querySelectorAll('#grid .t:not([hidden])')].map(b=>+b.dataset.i);
 const lock=on=>{document.documentElement.classList.toggle('cp-lock',on)};
 
-function renderCase(i){const t=T[i],c=CATS[t.c],v=V[t.v],n=LINKS.filter(l=>l[0]===t.n||l[1]===t.n).length;
+let lang='en';
+const pageUrl=name=>location.href.split('#')[0]+'#view/'+slug(name);
+function renderCase(i){const t=T[i],c=CATS[t.c],v=VOF(t),n=LINKS.filter(l=>l[0]===t.n||l[1]===t.n).length;
+ const L=lang==='tl'&&t.tl?t.tl:null,tla=L?' lang="tl"':'';
+ const acts=`<div class="cp-acts"><button class="cp-share" type="button">Share</button>${t.tl?`<button class="cp-lang" type="button" aria-pressed="${!!L}">${L?'Read in English':'Basahin sa Filipino'}</button>`:''}</div>`;
  body.innerHTML=`<header class="cp-head"><div class="cp-kicker"><span style="color:${c.c}">${c.n}</span><span>${t.w}</span></div>
- <h1>${t.n}</h1><div class="cp-tags"><span class="cp-pill" style="color:${v.c}">${v.n}</span><span class="cp-dim">${n} connection${n===1?'':'s'}</span></div></header>
+ <h1${tla}>${L?L.n:t.n}</h1>${L?`<p class="cp-orig">${t.n}</p>`:''}<div class="cp-tags"><span class="cp-pill" style="color:${v.c}">${v.n}</span><span class="cp-dim">${n} connection${n===1?'':'s'}</span></div>${acts}</header>
  ${media(t)}
  <div class="cp-cols"><div class="cp-main">
- <h2>The claim</h2><p class="cp-claim">${t.claim}</p>
+ <h2>${L?'Ang sinasabi':'The claim'}</h2><p class="cp-claim"${tla}>${L?L.claim:t.claim}</p>${L?'<p class="cp-dim cp-note-tl">The evidence below is in English.</p>':''}
  <h2>What the evidence shows</h2><ul class="cp-ev">${t.ev.map(e=>`<li>${e}</li>`).join('')}</ul>
  <div class="try"><b>Try it yourself.</b> ${t.test}</div>${t.note?`<div class="note"><b>The takeaway.</b> ${t.note}</div>`:''}
  ${t.src?`<h2>Sources</h2><ul class="srcs">${t.src.map(x=>`<li><a href="${x.u}"${x.u.startsWith('http')?' target="_blank" rel="noopener"':''}>${x.t}</a></li>`).join('')}</ul>`:''}
@@ -37,10 +41,10 @@ function renderCase(i){const t=T[i],c=CATS[t.c],v=V[t.v],n=LINKS.filter(l=>l[0]=
 
 function renderNode(j){const x=NODES[j],[kn,kc]=KIND[x.k]||['Entry','#a3a1b8'];
  const cases=x.to.filter(n=>TI[n]!=null);
- body.innerHTML=`<header class="cp-head"><div class="cp-kicker"><span style="color:${kc}">${kn}</span>${x.w?`<span>${x.w}</span>`:''}</div><h1>${x.n}</h1></header>
+ body.innerHTML=`<header class="cp-head"><div class="cp-kicker"><span style="color:${kc}">${kn}</span>${x.w?`<span>${x.w}</span>`:''}</div><h1>${x.n}</h1><div class="cp-acts"><button class="cp-share" type="button">Share</button></div></header>
  <div class="cp-cols"><div class="cp-main"><p class="cp-claim">${x.d||''}</p>
  <h2>${x.k==='chk'?'Cases they checked':x.k==='rel'?'Pieces that borrow from or echo it':'Cases they are linked to'}</h2>
- <ul class="cx">${cases.map(n=>`<li><button class="jump" data-t="${n}">${n}</button> <span class="cp-dim">${CATS[T[TI[n]].c].n} · ${V[T[TI[n]].v].n}</span></li>`).join('')}</ul></div></div>`;
+ <ul class="cx">${cases.map(n=>`<li><button class="jump" data-t="${n}">${n}</button> <span class="cp-dim">${CATS[T[TI[n]].c].n} · ${VOF(T[TI[n]]).n}</span></li>`).join('')}</ul></div></div>`;
  nav.hidden=true;pos.textContent='';mapBtn.hidden=false;document.title=x.n+' · The Cosmic Jigsaw'}
 
 let origin='cases';
@@ -66,6 +70,11 @@ window.openNodePage=(j,from)=>open('n',j,{from});
 
 el.addEventListener('click',ev=>{
  if(ev.target.closest('.cp-back')){close();return}
+ if(ev.target.closest('.cp-lang')){lang=lang==='tl'?'en':'tl';if(cur&&cur[0]==='t')renderCase(cur[1]);const b=el.querySelector('.cp-lang');if(b)b.focus({preventScroll:true});return}
+ const sh=ev.target.closest('.cp-share');if(sh&&cur){const name=cur[0]==='t'?T[cur[1]].n:NODES[cur[1]].n,u=pageUrl(name);
+  const done=()=>{sh.textContent='Link copied';setTimeout(()=>{sh.textContent='Share'},1800)};
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:name+' · The Cosmic Jigsaw',url:u}).catch(()=>{})}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,()=>prompt('Copy this link:',u))}else prompt('Copy this link:',u);return}
  if(ev.target.closest('.cp-prev')){step(-1);return}
  if(ev.target.closest('.cp-next')){step(1);return}
  if(ev.target.closest('.cp-map')){const c=cur;close();setTimeout(()=>{if(c[0]==='t')go(c[1]);else goNode(c[1]);scrollTo({top:0,behavior:'smooth'})},60);return}

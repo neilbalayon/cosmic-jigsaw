@@ -1,4 +1,4 @@
-/* Theme: Hidden objects and doom (14 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Hidden objects and doom (16 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Nibiru doomsday",src:[{"t": "Wikipedia: Nibiru cataclysm", "u": "https://en.wikipedia.org/wiki/Nibiru_cataclysm"}],m:[{"t": "svg", "k": "nibiru", "c": "Illustration of the claim. Not to scale."}],c:2,v:3,w:"Predicted for 2003, 2012, 2017 and more",
   claim:"A hidden planet is on a path to hit or sweep past Earth, and agencies are hiding it.",
@@ -90,5 +90,19 @@ T.push(
   claim:"Betelgeuse, the red star in Orion, is about to go supernova any day now, and the blast could harm life on Earth.",
   ev:["Betelgeuse is a red supergiant near the end of its life and will explode as a supernova, but astronomers expect that within roughly the next 100,000 years, not necessarily soon.","In late 2019 and early 2020 it dimmed dramatically, the 'Great Dimming'. Hubble and other telescopes showed the star had thrown off a large cloud of material that cooled into dust and blocked its light.","It is roughly 550 to 700 light-years away. A supernova would need to be much closer, within about 50 light-years, to seriously harm Earth.","When it does explode, it will shine about as bright as a half Moon for weeks and be visible in daytime, then fade. Orion will lose a shoulder.","Because light takes centuries to reach us, it may have already exploded, but we would have no way to know until the light arrives."],
   test:"Find Orion in the night sky and compare Betelgeuse's brightness with the star Rigel over a few months.",
-  note:"Its eventual explosion will be one of the greatest sky shows in human history, and completely safe to watch."}
+  note:"Its eventual explosion will be one of the greatest sky shows in human history, and completely safe to watch."},
+ {n:"The CERN collider will make a black hole that swallows Earth",c:2,v:3,w:"Feared since the LHC started in 2008",
+  m:[{"t":"svg","k":"lhc","c":"Illustration of the ring of the Large Hadron Collider under the countryside near Geneva, with cosmic rays striking Earth from space far more powerfully."}],
+  src:[{"t":"Wikipedia: Safety of high-energy particle collision experiments","u":"https://en.wikipedia.org/wiki/Safety_of_high-energy_particle_collision_experiments"},{"t":"arXiv: Review of the safety of LHC collisions (LHC Safety Assessment Group, 2008)","u":"https://arxiv.org/abs/0806.3414"}],
+  claim:"The Large Hadron Collider at CERN could create a tiny black hole or strange matter that grows and swallows the Earth.",
+  ev:["Before the LHC started in 2008, some people filed lawsuits to stop it, fearing it would create a black hole.","Cosmic rays from space hit Earth, the Moon and other bodies with far more energy than the LHC's collisions, and have done so for billions of years without creating any destructive black hole.","Safety reviews by independent physicists found no danger, and any tiny black hole, if one could form at all, would evaporate almost instantly.","The LHC has run for well over a decade, and discovered the Higgs boson in 2012.","No black holes have been detected in its collisions."],
+  test:"Look up how much energy the most powerful cosmic rays carry compared with LHC collisions.",
+  note:"Physicists took the question seriously enough to check it carefully. Nature has run the same experiment billions of times."},
+ {n:"Supermoons cause earthquakes",c:2,v:2,w:"Often claimed before big supermoons",
+  m:[{"t":"svg","k":"supermoon","c":"Illustration of a large full Moon over a coastline, with a seismograph line below showing tiny wiggles."}],
+  src:[{"t":"Nature: Earthquakes more likely when tides are high (2016)","u":"https://www.nature.com/articles/nature.2016.20551"},{"t":"Wikipedia: Supermoon","u":"https://en.wikipedia.org/wiki/Supermoon"}],
+  claim:"Supermoons and full moons trigger big earthquakes, so we can predict quakes from the Moon's phase.",
+  ev:["A supermoon is a full or new Moon near its closest point to Earth. It looks a little bigger and causes slightly higher tides.","The Moon and Sun do stretch the solid Earth a little, which adds a tiny stress to faults.","In 2016 Satoshi Ide and colleagues studied over 10,000 earthquakes and found that quakes starting during high tidal stress were slightly more likely to grow very large.","But most earthquakes, including most large ones, happen at all phases of the Moon, and the effect is far too small to predict quakes.","Scientists say tides might give a small nudge to a fault that is already about to break, not cause the quake."],
+  test:"Look up the dates of the ten largest earthquakes of the past century and check the Moon's phase on each day.",
+  note:"Placed on the 'misread' ring: a small, real tidal effect stretched into a forecasting tool it cannot be."}
 );

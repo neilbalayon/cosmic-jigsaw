@@ -16,12 +16,12 @@ function conns(name){const ls=LINKS.filter(l=>l[0]===name||l[1]===name),fg=NODES
  if(!h)h='<h4>Connections</h4><p style="color:var(--dim)">No strong links to other theories on this map.</p>';return h}
 function showNode(j){const x=NODES[j],fig=x.k==='fig';if(x.k==='rel')return showFaith(j);
  card.classList.add('open');card.innerHTML=`<button class="x" type="button" aria-label="Close case file">×</button><div class="meta"><span style="color:${fig?'#ffd76a':'#7fd8ff'};font-weight:600">${fig?'Person behind the idea':'Evidence checker'}</span><span>· ${x.w}</span></div><button class="share" type="button">Copy link</button><h3>${x.n}</h3><p>${x.d}</p>
- <h4>${fig?'Ideas they proposed or spread':'Theories this evidence tests'}</h4><ul class="cx">${x.to.map(n=>{const t=T[TI[n]];return`<li><button class="jump" data-t="${n}">${n}</button> <span class="pill" style="color:${V[t.v].c}">${V[t.v].n}</span></li>`}).join('')}</ul>
+ <h4>${fig?'Ideas they proposed or spread':'Theories this evidence tests'}</h4><ul class="cx">${x.to.map(n=>{const t=T[TI[n]];return`<li><button class="jump" data-t="${n}">${n}</button> <span class="pill" style="color:${VOF(t).c}">${VOF(t).n}</span></li>`}).join('')}</ul>
  <div class="try">${fig?'Follow the strings: tracing a claim back to the person who first made it often explains more than the claim itself.':'These are observations anyone can look up or repeat.'}</div>`;card.scrollTop=0}
 function showFaith(j){const x=NODES[j];
  card.classList.add('open');card.innerHTML=`<button class="x" type="button" aria-label="Close case file">×</button><div class="meta"><span style="color:#f6e7b8;font-weight:600">Faith and the cosmos</span><span>· ${x.w}</span></div><button class="share" type="button">Copy link</button><h3>${x.n}</h3><span class="pill" style="color:#f6e7b8">Not rated</span>
  <h4>How it pictures the universe</h4><p>${x.d}</p>${x.more?`<ul>${x.more.map(e=>`<li>${e}</li>`).join('')}</ul>`:''}
- <h4>Linked pieces on the map</h4><ul class="cx">${x.to.map(n=>{const t=T[TI[n]];return`<li><button class="jump" data-t="${n}">${n}</button> <span class="pill" style="color:${V[t.v].c}">${V[t.v].n}</span></li>`}).join('')}</ul>
+ <h4>Linked pieces on the map</h4><ul class="cx">${x.to.map(n=>{const t=T[TI[n]];return`<li><button class="jump" data-t="${n}">${n}</button> <span class="pill" style="color:${VOF(t).c}">${VOF(t).n}</span></li>`}).join('')}</ul>
  <div class="try">Faith traditions sit outside the rings on purpose. They are beliefs to understand, not claims to test. The strings show which theories, myths and legends borrow from or echo this tradition.</div>${x.src?`<h4>Sources</h4><ul class="srcs">${x.src.map(s=>`<li><a href="${s.u}" target="_blank" rel="noopener">${s.t}</a></li>`).join('')}</ul>`:''}`;card.scrollTop=0}
 function showTrail(k){const tr=TRAILS[k];
  card.classList.add('open');card.innerHTML=`<button class="x" type="button" aria-label="Close case file">×</button><div class="meta"><span style="color:var(--amber);font-weight:600">Investigation trail</span><span>· ${tr.steps.length} steps</span></div><button class="share" type="button">Copy link</button><h3>${tr.n}</h3><p style="color:var(--dim)">${tr.d}</p>
@@ -33,16 +33,16 @@ function thumb(t){if(!t.m)return'';const im=t.m.find(x=>x.t==='img');if(im)retur
 const ctl=document.getElementById('ctl'),shown=CATS.map(()=>true);
 ctl.innerHTML=CATS.map((c,i)=>`<button data-c="${i}" aria-pressed="true"><i style="background:${c.c}"></i>${c.n}</button>`).join('');
 const ringOn=V.map(()=>true);document.getElementById('ringf').innerHTML=V.map((v,k)=>`<button data-r="${k}" aria-pressed="true" style="color:${v.c}">${v.n}</button>`).join('');
-document.getElementById('legend').innerHTML=V.map(v=>`<div><b style="color:${v.c}">${v.n}</b>${v.d}</div>`).join('');
+document.getElementById('legend').innerHTML=[...V,REAL].map(v=>`<div><b style="color:${v.c}">${v.n}</b>${v.d}</div>`).join('');
 const grid=document.getElementById('grid');
-grid.innerHTML=T.map((t,i)=>`<button class="t" data-i="${i}"><span class="frame">${thumb(t)||'<div class="th"></div>'}</span><h3><span class="no">[${String(i+1).padStart(2,'0')}]</span> ${t.n}</h3><span class="tmeta"><span style="color:${CATS[t.c].c}">${CATS[t.c].n}</span> · <span style="color:${V[t.v].c}">${V[t.v].n}</span> · ${ncount(t.n)} links</span><p>${t.claim}</p></button>`).join('');
+grid.innerHTML=T.map((t,i)=>`<button class="t" data-i="${i}"><span class="frame">${thumb(t)||'<div class="th"></div>'}<span class="vbadge" style="--bc:${VOF(t).c}">${VOF(t).n}</span></span><h3><span class="no">[${String(i+1).padStart(2,'0')}]</span> ${t.n}</h3><span class="tmeta"><span style="color:${CATS[t.c].c}">${CATS[t.c].n}</span> · <span style="color:${VOF(t).c}">${VOF(t).n}</span> · ${ncount(t.n)} links</span><p>${t.claim}</p></button>`).join('');
 
 const card=document.getElementById('card'),stage=document.getElementById('stage');
 function media(t){if(!t.m)return'';return'<div class="media">'+t.m.map(x=>x.t==='svg'?`<figure class="ill">${ART[x.k]||''}<figcaption>${x.c}</figcaption></figure>`:x.t==='vid'
  ?`<figure><video controls preload="none" playsinline poster="${x.p}" src="${x.s}"></video><figcaption>${x.c}${nasa(x.s)}</figcaption></figure>`
  :`<figure><a href="${x.s}" target="_blank" rel="noopener"><img loading="lazy" src="${x.s}" alt="${x.c.split('. Credit')[0]}" onerror="this.closest('figure').remove()"></a><figcaption>${x.c}${nasa(x.s)}</figcaption></figure>`).join('')+'</div>'}
 function nasa(u){const m=/images-assets\.nasa\.gov\/(?:image|video)\/([^/]+)\//.exec(u||'');return m?` <a href="https://images.nasa.gov/details/${m[1]}" target="_blank" rel="noopener">Source</a>`:''}
-function show(i){const t=T[i],c=CATS[t.c],v=V[t.v];
+function show(i){const t=T[i],c=CATS[t.c],v=VOF(t);
  card.classList.add('open');card.innerHTML=`<button class="x" type="button" aria-label="Close case file">×</button><div class="meta"><span style="color:${c.c};font-weight:600">${c.n}</span><span>· ${t.w}</span></div><button class="share" type="button">Copy link</button>
  <h3>${t.n}</h3><span class="pill" style="color:${v.c}">${v.n}</span>${media(t)}
  <h4>The claim</h4><p>${t.claim}</p>
@@ -102,9 +102,9 @@ let relayout=()=>{};
 const tip=document.getElementById('tip');const hideTip=()=>tip.classList.add('gone');tip.querySelector('button').onclick=hideTip;
 /* list filter */
 let gv=-1;const gq=document.getElementById('gq'),gvEl=document.getElementById('gv'),gc=document.getElementById('gcount');
-gvEl.innerHTML=`<button data-v="-1" aria-pressed="true">All</button>`+V.map((v,k)=>`<button data-v="${k}" aria-pressed="false" style="color:${v.c}">${v.n}</button>`).join('');
-function filterGrid(){const q=gq.value.trim().toLowerCase();let n=0;grid.querySelectorAll('.t').forEach(b=>{const t=T[+b.dataset.i];const ok=(gv<0||t.v===gv)&&(!q||(t.n+' '+t.claim).toLowerCase().includes(q));b.hidden=!ok;if(ok)n++});gc.textContent=`${n} of ${T.length}`}
-gq.addEventListener('input',filterGrid);gvEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gv=+b.dataset.v;gvEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));filterGrid()});filterGrid();
+gvEl.innerHTML=`<button data-v="-1" aria-pressed="true">All</button>`+V.map((v,k)=>`<button data-v="${k}" aria-pressed="false" style="color:${v.c}">${v.n}</button>`).join('')+`<button data-v="r" aria-pressed="false" style="color:${REAL.c}">${REAL.n}</button>`;
+function filterGrid(){const q=gq.value.trim().toLowerCase();let n=0;grid.querySelectorAll('.t').forEach(b=>{const t=T[+b.dataset.i];const ok=(gv===-1||(gv==='r'?!!t.real:(!t.real&&t.v===gv)))&&(!q||(t.n+' '+t.claim).toLowerCase().includes(q));b.hidden=!ok;if(ok)n++});gc.textContent=`${n} of ${T.length}`}
+gq.addEventListener('input',filterGrid);gvEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gv=b.dataset.v==='r'?'r':+b.dataset.v;gvEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));filterGrid()});filterGrid();
 document.getElementById('lg2').innerHTML=Object.values(LT).map(x=>`<span><i style="background:${x.c}"></i>${x.n}</span>`).join('')+
  `<span><i style="background:#ffd76a"></i>Proposed or spread by</span><span><i style="background:#7fd8ff"></i>Checked by</span><span><i style="background:#f6e7b8"></i>In the cosmology of</span>`+
  `<label><input type="checkbox" id="lyL" checked> Theory strings</label><label><input type="checkbox" id="lyF" checked> People</label><label><input type="checkbox" id="lyC" checked> Checkers</label><label><input type="checkbox" id="lyR" checked> Faiths</label>`;

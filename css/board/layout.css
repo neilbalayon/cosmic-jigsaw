@@ -238,3 +238,12 @@ body{background:#07090f}
 /* Keep labels and HUD in the 3D view from being highlighted while dragging or clicking */
 .stagewrap,.stage,.stage *,.lbl,.hudbl,.hudread,.zoom,.tip,.paneltoggle,.corners{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body.nosel,body.nosel *{-webkit-user-select:none!important;user-select:none!important}
+/* Verdict badge on each tile, so confirmed conspiracies and debunked ones stand out at a glance */
+.grid .t .frame{position:relative}
+.grid .t .vbadge{position:absolute;left:12px;top:12px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#07070d;background:var(--bc);padding:5px 7px;border-radius:3px;box-shadow:0 2px 8px #0008;pointer-events:none}
+@media(max-width:600px){.grid .t .vbadge{left:8px;top:8px;font-size:8.5px;padding:4px 5px}}
+/* Surprise me and quiz buttons */
+.gplay{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.gplay button{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.gplay button:hover{border-color:var(--teal);color:var(--teal)}
+.gplay .q{border-color:#ffcf6b88;color:#ffcf6b}

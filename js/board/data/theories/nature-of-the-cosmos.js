@@ -1,4 +1,4 @@
-/* Theme: Nature of the cosmos (17 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Nature of the cosmos (18 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"JWST disproved the Big Bang",src:[{"t": "Wikipedia: Big Bang", "u": "https://en.wikipedia.org/wiki/Big_Bang"}, {"t": "Physics World: the Hubble tension debate", "u": "https://physicsworld.com/a/cosmic-conflict-continues-new-data-fuel-the-hubble-tension-debate/"}],m:[{"t": "img", "s": "https://images-assets.nasa.gov/image/webb_first_deep_field/webb_first_deep_field~medium.jpg", "c": "Webb's First Deep Field (galaxy cluster SMACS 0723), July 2022. Credit: NASA, ESA, CSA, STScI"}],c:4,v:2,w:"Spread widely since 2022",
   claim:"Webb found galaxies too early and too mature, so the Big Bang is wrong and scientists are hiding it.",
@@ -115,5 +115,12 @@ T.push(
   claim:"Left alone, nature settles into a perfect, stable balance where every species keeps the others in check, and only human interference upsets it.",
   ev:["The idea is very old: it goes back at least to the ancient Greeks, and Cicero presented it as proof of a wise creator.","It once guided both ecology research and how forests, fisheries and wildlife were managed.","From the late 20th century, ecologists largely dropped it, because field studies kept showing constant change: fires, storms, droughts, disease and booms and busts in animal numbers.","Ecologist Steward Pickett proposed calling it the 'flux of nature' instead. Many ecosystems depend on disturbance, such as forests that need fire to renew.","This does not mean human damage does not matter. Humans can push changes far faster and further than nature recovers from, which is why understanding real dynamics matters for conservation."],
   test:"Look up a long-term population record, such as the famous lynx and snowshoe hare cycles in Canada, and see whether the numbers ever sit still.",
-  note:"The feeling that everything fits together is easy to understand. Nature's real harmony is more like a constantly changing dance than a still scale."}
+  note:"The feeling that everything fits together is easy to understand. Nature's real harmony is more like a constantly changing dance than a still scale."},
+ {n:"Jupiter is a failed star that could ignite",c:4,v:3,w:"Popular since the Galileo probe in 2003",
+  m:[{"t":"svg","k":"jupiter","c":"Illustration comparing Jupiter with a small red dwarf star, which needs about 80 times Jupiter's mass to shine."}],
+  src:[{"t":"Wikipedia: Jupiter","u":"https://en.wikipedia.org/wiki/Jupiter"},{"t":"Wikipedia: Brown dwarf","u":"https://en.wikipedia.org/wiki/Brown_dwarf"},{"t":"Wikipedia: Galileo project","u":"https://en.wikipedia.org/wiki/Galileo_project"}],
+  claim:"Jupiter is a failed star. Crashing a nuclear-powered spacecraft into it, as NASA did with Galileo in 2003, could ignite it into a second sun.",
+  ev:["Jupiter is made mostly of hydrogen and helium like the Sun, which is why it is sometimes called a failed star.","To start hydrogen fusion, an object needs roughly 80 times Jupiter's mass. Even brown dwarfs, the true 'failed stars', need about 13 times its mass.","Galileo carried small plutonium power units, but they cannot cause a nuclear chain reaction, let alone ignite a planet.","NASA deliberately crashed Galileo into Jupiter in 2003 to avoid contaminating the moon Europa, which might have life. Nothing happened to Jupiter.","Jupiter does give off a little more heat than it receives, from slow shrinking, not fusion."],
+  test:"Compare the masses of Jupiter, the smallest known stars and brown dwarfs.",
+  note:"Jupiter is a gas giant planet, and a great one: its gravity shapes the whole solar system."}
 );

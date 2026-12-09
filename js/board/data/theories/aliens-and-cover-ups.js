@@ -1,4 +1,4 @@
-/* Theme: Aliens and cover-ups (24 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Aliens and cover-ups (25 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Ancient astronauts",src:[{"t": "Wikipedia: Ancient astronauts", "u": "https://en.wikipedia.org/wiki/Ancient_astronauts"}, {"t": "Wikipedia: Diary of Merer", "u": "https://en.wikipedia.org/wiki/Diary_of_Merer"}, {"t": "Wikipedia: Giza pyramid complex", "u": "https://en.wikipedia.org/wiki/Giza_pyramid_complex"}],m:[{"t": "svg", "k": "pyramid", "c": "Illustration of how the Giza pyramids were built, based on archaeological finds."}],c:3,v:3,w:"Popular since the 1960s",
   claim:"Aliens built the pyramids and other ancient monuments.",
@@ -168,5 +168,12 @@ T.push(
   claim:"The ship that sank in 1912 was not the Titanic but her damaged older sister, the Olympic, disguised and sunk on purpose for the insurance money.",
   ev:["The theory comes from Robin Gardiner's books, especially Titanic: The Ship That Never Sank?, which built on the Olympic's real 1911 collision with HMS Hawke.","The two ships had different shipyard numbers: Olympic was 400 and Titanic was 401. The number 401 has been photographed on a propeller of the wreck.","The Olympic kept sailing for over 20 years after 1912, as a liner and a troop ship, until it was scrapped in 1935.","The two ships had visible differences, such as window spacing on the forward decks, and photos of the departing ship match the Titanic.","The ship was insured for less than it cost, so sinking it would have lost money, and the plan would have needed thousands of people to keep a secret."],
   test:"Search for photos of the wreck's propeller showing '401', and compare early photos of the Olympic and the Titanic side by side.",
-  note:"The Titanic disaster cost more than 1,500 lives. The real lessons about lifeboats, speed and warnings are why it still matters."}
+  note:"The Titanic disaster cost more than 1,500 lives. The real lessons about lifeboats, speed and warnings are why it still matters."},
+ {n:"Something unnatural killed the Dyatlov hikers",c:3,v:3,w:"Ural Mountains, February 1959",
+  m:[{"t":"svg","k":"dyatlov","c":"Illustration of a torn tent on a snowy mountain slope at night, with a slab of snow cracking above it."}],
+  src:[{"t":"Wikipedia: Dyatlov Pass incident","u":"https://en.wikipedia.org/wiki/Dyatlov_Pass_incident"},{"t":"Communications Earth & Environment: Mechanisms of slab avalanche release and impact in the Dyatlov Pass incident (2021)","u":"https://www.nature.com/articles/s43247-020-00081-8"}],
+  claim:"Nine Soviet hikers who died at Dyatlov Pass in 1959 were killed by aliens, a yeti, or a secret weapons test, and the truth was covered up.",
+  ev:["Nine experienced hikers died in the northern Urals in early February 1959. They had cut their way out of their tent and fled into temperatures near -40 °C, poorly dressed.","Six died of hypothermia and three of serious injuries, including skull and chest fractures, which fuelled decades of theories.","In 2019 Russian prosecutors reopened the case and in 2020 concluded that an avalanche, possibly a small slab avalanche, drove the group from the tent.","A 2021 study by Johan Gaume and Alexander Puzrin used snow models, and car-crash data, to show how a small slab avalanche could have caused the injuries.","Some questions remain, but no evidence points to aliens, a yeti or weapons."],
+  test:"Read how the slab avalanche study explains the timing and the injuries, and what questions it leaves open.",
+  note:"This was a real tragedy for nine young people. Careful science has brought it closer to an answer."}
 );

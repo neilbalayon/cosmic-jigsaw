@@ -1,4 +1,4 @@
-/* Theme: Alien beings (31 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Alien beings (32 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Interdimensional beings",c:5,v:1,w:"From 1947; popular since the 1970s",
   m:[{"t":"svg","k":"idim","c":"Illustration: the claim of beings stepping in from another dimension, next to how physics uses the word: extra dimensions, if they exist, are tiny and hidden."}],
@@ -202,5 +202,12 @@ T.push(
   claim:"Fast radio bursts, powerful radio flashes lasting a few thousandths of a second from far beyond our galaxy, are signals from alien civilisations, perhaps beams powering their spacecraft.",
   ev:["The bursts are real and were first found in 2007 in old data from Australia's Parkes telescope. Thousands have been recorded since.","For a while, look-alike signals called perytons confused things. In 2015 astronomers showed perytons came from staff opening the observatory's microwave oven before it finished.","In 2020 a burst was caught from a magnetar, an extremely magnetic dead star, inside our own galaxy, which strongly suggests magnetars cause at least some, and maybe all, of them.","Some researchers did suggest alien light-sail beams as one possible source, but natural explanations now fit the evidence much better.","Some bursts repeat and others do not, so astronomers are still working out the details."],
   test:"Look up when perytons were detected. They clustered around lunchtime, which is how the microwave was caught.",
-  note:"FRBs show the healthy path of a space mystery: wild ideas welcome, then careful checking, including one that ended at the office kitchen."}
+  note:"FRBs show the healthy path of a space mystery: wild ideas welcome, then careful checking, including one that ended at the office kitchen."},
+ {n:"Dyson spheres: spotting alien megastructures",c:5,v:0,w:"Freeman Dyson, 1960; searches ongoing",
+  m:[{"t":"svg","k":"dyson","c":"Illustration of a star partly surrounded by a swarm of panels, glowing warm in infrared light."}],
+  src:[{"t":"Wikipedia: Dyson sphere","u":"https://en.wikipedia.org/wiki/Dyson_sphere"},{"t":"arXiv: Project Hephaistos II, Dyson sphere candidates (Suazo et al., 2024)","u":"https://arxiv.org/abs/2405.02927"},{"t":"arXiv: Background contamination of the Hephaistos candidates (Ren et al., 2024)","u":"https://arxiv.org/abs/2405.14921"}],
+  claim:"An advanced civilisation would surround its star with energy collectors, a Dyson sphere or swarm, and we could find one by the waste heat it gives off.",
+  ev:["The idea appeared in Olaf Stapledon's 1937 novel Star Maker and was turned into a search method by physicist Freeman Dyson in 1960.","Such a structure would block some starlight and glow in infrared as it shed heat, so astronomers look for stars with unusual infrared excess.","In 2024 Project Hephaistos searched about 5 million stars and reported seven candidate stars worth a closer look.","Other astronomers soon found that at least some candidates line up with dusty background galaxies, which can fake the same signal.","No Dyson sphere has been confirmed. The search continues as a real, if long-shot, part of looking for alien technology."],
+  test:"Look up how astronomers rule out natural causes such as dust discs and background galaxies before calling a star a candidate.",
+  note:"Placed on the 'open' ring: a real scientific search, with healthy scepticism built in."}
 );

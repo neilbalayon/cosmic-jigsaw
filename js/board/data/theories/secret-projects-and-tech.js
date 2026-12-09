@@ -1,4 +1,4 @@
-/* Theme: Secret projects and tech (12 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Secret projects and tech (15 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Secret space program",c:7,v:1,w:"Since the 2000s",
   m:[{"t":"svg","k":"fleet","c":"Illustration: a fleet of ships beyond the Moon that no telescope has recorded."}],
@@ -83,5 +83,26 @@ T.push(
   claim:"The internet 'died' around 2016: most of what we see online is now made by bots and AI, and governments or companies use them to control what people think.",
   ev:["The theory spread from a 2021 forum post and was covered by The Atlantic, which called it wrong but said it 'feels true'.","Part of it is real. Security companies estimate that close to half of all internet traffic now comes from bots, and AI-generated text, images and accounts have grown fast since 2022.","Fake accounts and organised influence campaigns are real and have been documented and removed by platforms and researchers.","But billions of real people still post, message and create online every day, and there is no evidence that a single group took control of the internet in 2016.","So the real problem is bots mixing with people, not people having disappeared."],
   test:"Look at the accounts replying to a viral post. Check how new they are, how often they post and whether their replies are generic.",
-  note:"Placed on the 'misread' ring: a real and growing problem of bots and AI content stretched into a story about a secret takeover."}
+  note:"Placed on the 'misread' ring: a real and growing problem of bots and AI content stretched into a story about a secret takeover."},
+ {n:"MKUltra, the CIA's mind-control experiments",c:7,v:0,real:1,w:"1953 to 1973; revealed in 1975 and 1977",
+  m:[{"t":"svg","k":"mkultra","c":"Illustration of a stack of declassified files with heavy black redaction bars and a stamp marking them released."}],
+  src:[{"t":"Wikipedia: MKUltra","u":"https://en.wikipedia.org/wiki/MKUltra"},{"t":"Wikipedia: Church Committee","u":"https://en.wikipedia.org/wiki/Church_Committee"},{"t":"Wikipedia: Frank Olson","u":"https://en.wikipedia.org/wiki/Frank_Olson"}],
+  claim:"The CIA secretly ran mind-control experiments on people, including giving them LSD without their knowledge.",
+  ev:["This is confirmed. MKUltra was a CIA programme that ran from 1953 into the early 1970s, studying drugs, hypnosis and other methods for interrogation and control.","Some experiments were carried out on people who did not know or agree, including giving LSD to unsuspecting subjects.","Biochemist Frank Olson died in 1953 after being secretly given LSD. His family was told the truth only in the 1970s.","Most records were destroyed in 1973 on the order of CIA director Richard Helms, but surviving documents came to light through the Church Committee in 1975 and Senate hearings in 1977.","The programme did not achieve reliable mind control."],
+  test:"Read what the 1977 Senate hearings found, and notice how investigators, journalists and released documents proved it.",
+  note:"Placed on the inner ring and marked 'Confirmed true': real conspiracies are exposed by documents, testimony and investigations, the same tools used to test the other cases on this map."},
+ {n:"The light bulb cartel made bulbs burn out sooner",c:7,v:0,real:1,w:"The Phoebus cartel, 1924 to 1939",
+  m:[{"t":"svg","k":"phoebus","c":"Illustration of an old-fashioned light bulb with a timer reading 1,000 hours, beside a long-lasting modern LED."}],
+  src:[{"t":"Wikipedia: Phoebus cartel","u":"https://en.wikipedia.org/wiki/Phoebus_cartel"},{"t":"IEEE Spectrum: The great lightbulb conspiracy","u":"https://spectrum.ieee.org/the-great-lightbulb-conspiracy"},{"t":"Wikipedia: Planned obsolescence","u":"https://en.wikipedia.org/wiki/Planned_obsolescence"}],
+  claim:"The world's big light bulb makers secretly agreed to make bulbs that burned out sooner, so people would buy more.",
+  ev:["This is confirmed. In 1924 major makers, including Osram, Philips and General Electric through partners, formed the Phoebus cartel.","They agreed to limit the life of standard bulbs to about 1,000 hours, down from 1,500 to 2,000, and fined members whose bulbs lasted too long.","They also divided up world markets and controlled prices.","The cartel ended around the start of World War II, and its records were later studied by historians and journalists.","It is a classic example of planned obsolescence, which is still debated for products such as phones and printers."],
+  test:"Read the IEEE Spectrum history and its quotes from the cartel's own documents.",
+  note:"Marked 'Confirmed true'. It shows that some conspiracies are real, and that business records are how we know."},
+ {n:"Operation Northwoods",c:7,v:0,real:1,w:"Proposed 1962; declassified 1997",
+  m:[{"t":"svg","k":"northwoods","c":"Illustration of a typed military memo dated 1962 with a large 'REJECTED' stamp across it."}],
+  src:[{"t":"Wikipedia: Operation Northwoods","u":"https://en.wikipedia.org/wiki/Operation_Northwoods"},{"t":"National Security Archive: Pentagon proposed pretexts for Cuba invasion in 1962","u":"https://nsarchive2.gwu.edu/news/20010430/"}],
+  claim:"The US military once planned fake terror attacks against its own people and blamed them on Cuba to justify a war.",
+  ev:["This is confirmed. In 1962 the US Joint Chiefs of Staff proposed Operation Northwoods, a set of 'pretexts' for invading Cuba.","Ideas included staging attacks, sinking a boat of Cuban refugees, and faking the shooting down of a civilian airliner, to be blamed on Cuba.","Secretary of Defense Robert McNamara and President John F. Kennedy rejected the plan, and it was never carried out.","The document was declassified in 1997 through a review of records about Kennedy's assassination.","It is often cited by people who believe later events were staged, but Northwoods itself shows only that such a plan was proposed and turned down."],
+  test:"Read the original memo at the National Security Archive. Notice what it proposed, and who said no.",
+  note:"Marked 'Confirmed true' as a proposal. It is a real warning about how governments can consider deception, and about the value of open records."}
 );

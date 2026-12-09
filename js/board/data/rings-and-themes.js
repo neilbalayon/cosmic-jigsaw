@@ -17,5 +17,8 @@ const V=[
  {n:"Misread science",r:8.6,c:"#ffb36b",d:"A genuine finding stretched into a claim it does not support."},
  {n:"Debunked",r:11.4,c:"#ff4f8b",d:"Contradicted by evidence, often evidence you can check yourself."}
 ];
+/* Conspiracies proven by documents sit on the inner ring but are labelled separately */
+const REAL={n:"Confirmed true",c:"#9be15d",d:"Proven by documents, hearings or investigations: a real conspiracy, not a theory."};
+const VOF=t=>t.real?REAL:V[t.v];
 /* The cases themselves live in data/theories/, one file per theme */
 const T=[];
