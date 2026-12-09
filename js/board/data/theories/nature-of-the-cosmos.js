@@ -1,4 +1,4 @@
-/* Theme: Nature of the cosmos (24 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Nature of the cosmos (26 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"JWST disproved the Big Bang",src:[{"t": "Wikipedia: Big Bang", "u": "https://en.wikipedia.org/wiki/Big_Bang"}, {"t": "Physics World: the Hubble tension debate", "u": "https://physicsworld.com/a/cosmic-conflict-continues-new-data-fuel-the-hubble-tension-debate/"}],m:[{"t": "img", "s": "https://images-assets.nasa.gov/image/webb_first_deep_field/webb_first_deep_field~medium.jpg", "c": "Webb's First Deep Field (galaxy cluster SMACS 0723), July 2022. Credit: NASA, ESA, CSA, STScI"}],c:4,v:2,w:"Spread widely since 2022",
   claim:"Webb found galaxies too early and too mature, so the Big Bang is wrong and scientists are hiding it.",
@@ -165,5 +165,19 @@ T.push(
   claim:"The strange glowing lights people film before or during earthquakes are UFOs, secret weapons or signs from heaven.",
   ev:["Earthquake lights are a real, though rare, phenomenon reported for centuries, and filmed in places like Peru in 2007 and Mexico in 2017.","They have been seen as glowing balls, flashes or sheets of light, sometimes seconds or even days before a quake.","Scientists are still studying the cause. Ideas include electric charges released when stressed rocks crack, and gases escaping from the ground.","Some videos turn out to be exploding electrical transformers or arcing power lines shaken by the quake.","No evidence links them to aliens or weapons."],
   test:"Look at videos of 'earthquake lights' and check whether power lines or transformers are nearby.",
-  note:"Placed on the 'misread' ring: a real geophysical mystery, reinterpreted as UFOs or omens."}
+  note:"Placed on the 'misread' ring: a real geophysical mystery, reinterpreted as UFOs or omens."},
+ {n:"The Earth is only about 6,000 years old",c:4,v:3,w:"From 1600s Bible chronologies",
+  m:[{"t":"svg","k":"oldearth","c":"Illustration of rock layers in a canyon, an ice core with yearly bands and a distant galaxy, three clocks that measure Earth's age."}],
+  src:[{"t":"Wikipedia: Age of Earth","u":"https://en.wikipedia.org/wiki/Age_of_Earth"},{"t":"Wikipedia: Young Earth creationism","u":"https://en.wikipedia.org/wiki/Young_Earth_creationism"},{"t":"Wikipedia: Radiometric dating","u":"https://en.wikipedia.org/wiki/Radiometric_dating"}],
+  claim:"The Earth and universe were created only about 6,000 to 10,000 years ago, so geology and astronomy that say otherwise are wrong.",
+  ev:["The figure comes from adding up ages in biblical genealogies. In 1650 Archbishop James Ussher dated creation to 4004 BC.","Radiometric dating of rocks and meteorites, using the steady decay of elements like uranium, gives Earth an age of about 4.54 billion years, matched by many independent methods.","Ice cores from Antarctica record about 800,000 years of climate, with upper layers that can be counted year by year, and tree-ring records run back over 12,000 years without a break.","Light from distant galaxies has taken billions of years to reach us.","Many religious people and traditions accept an old Earth, seeing no conflict between faith and these findings."],
+  test:"Look at an ice core photo and count yearly layers in a few centimetres, then see how long the full cores are.",
+  note:"This case is about the scientific claim of Earth's age, not about anyone's faith. Many believers and scientists share the old-Earth view."},
+ {n:"The Hum is a secret signal or weapon",c:4,v:2,w:"Reported since the 1970s",
+  m:[{"t":"svg","k":"hum","c":"Illustration of a quiet town at night with low-frequency sound waves rolling across it from a distant factory."}],
+  src:[{"t":"Wikipedia: The Hum","u":"https://en.wikipedia.org/wiki/The_Hum"},{"t":"Wikipedia: Tinnitus","u":"https://en.wikipedia.org/wiki/Tinnitus"}],
+  claim:"A low, droning hum heard in towns like Taos and Windsor is a secret military signal, mind-control broadcast or weapon.",
+  ev:["The Hum is a real report: a persistent low-frequency drone that many, but not all, people in an area say they hear.","Cases include the Taos Hum in New Mexico and the Windsor Hum in Ontario, Canada.","Investigations point to different causes in different places. The Windsor Hum was traced to an industrial area on Zug Island across the river in Michigan, and reports dropped after a steel plant there closed in 2020.","In other places, causes include factories, pipelines, power equipment and, for some listeners, tinnitus or other hearing effects.","No evidence links the Hum to secret weapons or mind control."],
+  test:"Use a phone app that measures low-frequency sound, and compare readings when the hum is heard and when it is not.",
+  note:"Placed on the 'misread' ring: real sounds and real distress, explained by ordinary sources rather than secret plots."}
 );

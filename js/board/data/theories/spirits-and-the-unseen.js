@@ -1,4 +1,4 @@
-/* Theme: Spirits and the unseen (35 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Spirits and the unseen (36 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Ghosts and spirits",c:6,v:2,w:"In every culture; ghost hunting TV since the 2000s",
   m:[{"t":"svg","k":"ghost","c":"Illustration: a 'presence' in a room, next to what researchers measured in some hauntings: a fan putting out sound too low to hear."}],
@@ -262,5 +262,12 @@ T.push(
   claim:"Animals sense earthquakes before they happen and could warn us hours or days in advance.",
   ev:["Stories of animals behaving strangely before earthquakes go back to ancient Greece.","Some animals clearly react a few seconds before strong shaking, because they sense the faster, weaker P waves that arrive first. Earthquake early-warning systems use the same physics.","A 2018 review of studies covering over 130 species found not enough evidence that animals warn of quakes hours, days or weeks ahead.","Some reported behaviour may be a response to small foreshocks before a big quake.","In 2016 and 2017 researchers fitted six cows, five sheep and two dogs on an Italian farm with motion sensors, and in 2020 reported that the animals' combined activity rose before some earthquakes, more strongly the closer the quake. Larger studies are needed to test this."],
   test:"Follow new animal-tagging studies, and check whether they predict quakes before they happen rather than explaining them afterwards.",
-  note:"Placed on the 'open' ring: seconds of warning are real, longer warnings are still being tested."}
+  note:"Placed on the 'open' ring: seconds of warning are real, longer warnings are still being tested."},
+ {n:"Demonic possession explains strange behaviour",c:6,v:2,w:"Beliefs found worldwide for thousands of years",
+  m:[{"t":"svg","k":"possession","c":"Illustration of a darkened room with a figure in a bed, and a doctor's EEG brain-wave readout glowing beside it."}],
+  src:[{"t":"Wikipedia: Spirit possession","u":"https://en.wikipedia.org/wiki/Spirit_possession"},{"t":"Wikipedia: Exorcism","u":"https://en.wikipedia.org/wiki/Exorcism"},{"t":"Wikipedia: Dissociative identity disorder","u":"https://en.wikipedia.org/wiki/Dissociative_identity_disorder"}],
+  claim:"When a person convulses, speaks in strange voices or seems to become someone else, they are possessed by a demon or spirit that must be driven out by exorcism.",
+  ev:["Beliefs in spirit possession are found in cultures around the world, and many religions have rites of exorcism.","Doctors who examine people believed to be possessed often find medical or mental health conditions, such as epilepsy, dissociative disorders, psychosis or severe stress.","Some traditions, including the Catholic Church, now ask for medical and psychiatric checks before any exorcism.","Possession experiences can also be shaped by culture and expectation, and sometimes occur in groups.","There have been deaths and injuries when exorcism replaced medical care."],
+  test:"Compare descriptions of possession with the symptoms of conditions such as epilepsy or dissociative disorders.",
+  note:"Placed on the 'misread' ring: the distress is real, and getting medical care is the safest first step, whatever a family believes."}
 );

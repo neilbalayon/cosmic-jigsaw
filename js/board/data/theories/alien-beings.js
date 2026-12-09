@@ -1,4 +1,4 @@
-/* Theme: Alien beings (34 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Alien beings (35 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Interdimensional beings",c:5,v:1,w:"From 1947; popular since the 1970s",
   m:[{"t":"svg","k":"idim","c":"Illustration: the claim of beings stepping in from another dimension, next to how physics uses the word: extra dimensions, if they exist, are tiny and hidden."}],
@@ -223,5 +223,12 @@ T.push(
   claim:"Life did not begin on Earth but arrived from space, carried on comets or meteorites, or was even sent on purpose by aliens.",
   ev:["Meteorites and samples from asteroids such as Ryugu and Bennu contain amino acids and other building blocks of life, showing these form naturally in space.","Some bacteria and tiny animals called tardigrades can survive vacuum and radiation for a time, which makes transport between planets imaginable.","Rocks do travel between planets: some meteorites found on Earth came from Mars.","In 1996 scientists suggested the Martian meteorite ALH84001 held fossil microbes, but most researchers now think the features formed without life.","There is still no direct evidence that living things reached Earth from elsewhere, and the 'sent on purpose by aliens' version has no evidence at all."],
   test:"Look up what was found in the Bennu sample returned by NASA's OSIRIS-REx in 2023.",
-  note:"Placed on the 'open' ring: the ingredients of life clearly came from space, but whether life itself did is still an open question."}
+  note:"Placed on the 'open' ring: the ingredients of life clearly came from space, but whether life itself did is still an open question."},
+ {n:"Life in the hidden oceans of Europa and Enceladus",c:5,v:0,w:"Oceans found from the 1990s; missions under way",
+  m:[{"t":"svg","k":"icemoons","c":"Illustration of an icy moon with a cutaway showing a dark ocean under the ice and plumes of water spraying into space."}],
+  src:[{"t":"Wikipedia: Europa (moon)","u":"https://en.wikipedia.org/wiki/Europa_(moon)"},{"t":"Wikipedia: Enceladus","u":"https://en.wikipedia.org/wiki/Enceladus"},{"t":"Wikipedia: Europa Clipper","u":"https://en.wikipedia.org/wiki/Europa_Clipper"}],
+  claim:"Under the ice of Jupiter's moon Europa and Saturn's moon Enceladus lie salty oceans that could hold life.",
+  ev:["The Galileo spacecraft found strong evidence in the 1990s that Europa has a salty ocean beneath its ice shell, holding perhaps twice as much water as Earth's oceans.","NASA's Cassini spacecraft flew through water plumes erupting from Enceladus and detected salts, organic molecules and signs of hydrothermal activity.","On Earth, hydrothermal vents on the sea floor support life without sunlight, which makes these moons exciting places to look.","NASA's Europa Clipper launched in October 2024 and is due to reach Jupiter in 2030. ESA's JUICE mission is also heading there.","No life has been found yet. These missions will check whether the oceans have the right ingredients, not detect life directly."],
+  test:"Follow Europa Clipper's journey: it uses a gravity boost from Earth in December 2026 on its way to Jupiter.",
+  note:"Placed on the 'open' ring: one of the most promising real searches for life beyond Earth."}
 );

@@ -21,12 +21,15 @@ const order=()=>[...document.querySelectorAll('#grid .t:not([hidden])')].map(b=>
 const lock=on=>{document.documentElement.classList.toggle('cp-lock',on)};
 
 let lang='en';
+/* Reading size for case pages, remembered on this device */
+const SIZES=[.9,1,1.15,1.3,1.45];let SIZE=1;try{const r=localStorage.getItem('cj-size');if(r!==null&&+r>=0&&+r<SIZES.length)SIZE=+r}catch(e){}
+function setSize(i){SIZE=Math.max(0,Math.min(SIZES.length-1,i));const b=el.querySelector('.cp-body');if(b)b.style.zoom=SIZES[SIZE];try{localStorage.setItem('cj-size',SIZE)}catch(e){}}
 const FIND='<div class="cp-find"><label for="cpq">Jump to another case</label><input id="cpq" type="search" list="cpql" placeholder="Type a name" autocomplete="off"><datalist id="cpql"></datalist></div>';
 const pageUrl=name=>location.href.split('#')[0]+'#view/'+slug(name);
 function renderCase(i){const t=T[i],c=CATS[t.c],v=VOF(t),n=LINKS.filter(l=>l[0]===t.n||l[1]===t.n).length;
  const L=lang==='tl'&&t.tl?t.tl:null,tla=L?' lang="tl"':'';
  window.__markRead&&window.__markRead(t.n);
- const acts=`<div class="cp-acts"><button class="cp-share" type="button">Share</button><button class="cp-print" type="button">Print / PDF</button>${t.tl?`<button class="cp-lang" type="button" aria-pressed="${!!L}">${L?'Read in English':'Basahin sa Filipino'}</button>`:''}</div>`+FIND;
+ const acts=`<div class="cp-acts"><button class="cp-share" type="button">Share</button><button class="cp-print" type="button">Print / PDF</button><button class="cp-gloss" type="button">Glossary</button><span class="cp-size" role="group" aria-label="Text size"><button class="cp-sz" data-d="-1" type="button" aria-label="Smaller text">A&minus;</button><button class="cp-sz" data-d="1" type="button" aria-label="Larger text">A+</button></span>${t.tl?`<button class="cp-lang" type="button" aria-pressed="${!!L}">${L?'Read in English':'Basahin sa Filipino'}</button>`:''}</div>`+FIND;
  body.innerHTML=`<header class="cp-head"><div class="cp-kicker"><span style="color:${c.c}">${c.n}</span><span>${t.w}</span></div>
  <h1${tla}>${L?L.n:t.n}</h1>${L?`<p class="cp-orig">${t.n}</p>`:''}<div class="cp-tags"><span class="cp-pill" style="color:${v.c}">${v.n}</span><span class="cp-dim">${n} connection${n===1?'':'s'}</span></div>${acts}</header>
  ${media(t)}
@@ -43,7 +46,7 @@ function renderCase(i){const t=T[i],c=CATS[t.c],v=VOF(t),n=LINKS.filter(l=>l[0]=
 
 function renderNode(j){const x=NODES[j],[kn,kc]=KIND[x.k]||['Entry','#a3a1b8'];
  const cases=x.to.filter(n=>TI[n]!=null);
- body.innerHTML=`<header class="cp-head"><div class="cp-kicker"><span style="color:${kc}">${kn}</span>${x.w?`<span>${x.w}</span>`:''}</div><h1>${x.n}</h1><div class="cp-acts"><button class="cp-share" type="button">Share</button><button class="cp-print" type="button">Print / PDF</button></div>${FIND}</header>
+ body.innerHTML=`<header class="cp-head"><div class="cp-kicker"><span style="color:${kc}">${kn}</span>${x.w?`<span>${x.w}</span>`:''}</div><h1>${x.n}</h1><div class="cp-acts"><button class="cp-share" type="button">Share</button><button class="cp-print" type="button">Print / PDF</button><button class="cp-gloss" type="button">Glossary</button><span class="cp-size" role="group" aria-label="Text size"><button class="cp-sz" data-d="-1" type="button" aria-label="Smaller text">A&minus;</button><button class="cp-sz" data-d="1" type="button" aria-label="Larger text">A+</button></span></div>${FIND}</header>
  <div class="cp-cols"><div class="cp-main"><p class="cp-claim">${x.d||''}</p>
  <h2>${x.k==='chk'?'Cases they checked':x.k==='rel'?'Pieces that borrow from or echo it':'Cases they are linked to'}</h2>
  <ul class="cx">${cases.map(n=>`<li><button class="jump" data-t="${n}">${n}</button> <span class="cp-dim">${CATS[T[TI[n]].c].n} · ${VOF(T[TI[n]]).n}</span></li>`).join('')}</ul></div></div>`;
@@ -53,7 +56,7 @@ let origin='cases';
 const BACK={cases:'&larr; <span class="cp-long">All </span>cases',map:'&larr; Back<span class="cp-long"> to the map</span>'};
 function open(kind,idx,{push=true,from}={}){
  if(el.hidden){lastTile=document.activeElement;el.hidden=false;lock(true);origin=from==='map'?'map':'cases';el.querySelector('.cp-back').innerHTML=BACK[origin]}
- cur=[kind,idx];kind==='t'?renderCase(idx):renderNode(idx);if(origin==='map')mapBtn.hidden=true;el.scrollTop=0;
+ cur=[kind,idx];kind==='t'?renderCase(idx):renderNode(idx);setSize(SIZE);if(origin==='map')mapBtn.hidden=true;el.scrollTop=0;
  const h='#view/'+slug(kind==='t'?T[idx].n:NODES[idx].n);
  try{if(push){history.pushState({cp:1},'',h);pushed=true}else history.replaceState(history.state,'',h)}catch(e){}
  el.querySelector('.cp-back').focus({preventScroll:true})}
@@ -74,6 +77,8 @@ window.__cpJump=(k,i)=>open(k,i,{push:false});
 el.addEventListener('click',ev=>{
  if(ev.target.closest('.cp-back')){close();return}
  if(ev.target.closest('.cp-print')){window.print();return}
+ if(ev.target.closest('.cp-gloss')){window.openGlossary&&window.openGlossary();return}
+ const sz=ev.target.closest('.cp-sz');if(sz){setSize(SIZE+(+sz.dataset.d));return}
  if(ev.target.closest('.cp-lang')){lang=lang==='tl'?'en':'tl';if(cur&&cur[0]==='t')renderCase(cur[1]);const b=el.querySelector('.cp-lang');if(b)b.focus({preventScroll:true});return}
  const sh=ev.target.closest('.cp-share');if(sh&&cur){const name=cur[0]==='t'?T[cur[1]].n:NODES[cur[1]].n,u=pageUrl(name);
   const done=()=>{sh.textContent='Link copied';setTimeout(()=>{sh.textContent='Share'},1800)};
@@ -87,6 +92,8 @@ el.addEventListener('click',ev=>{
  if(b.dataset.t!=null&&TI[b.dataset.t]!=null)open('t',TI[b.dataset.t],{push:false});
  else if(b.dataset.n!=null&&NI[b.dataset.n]!=null)open('n',NI[b.dataset.n],{push:false})});
 addEventListener('keydown',ev=>{if(el.hidden)return;
+ /* A glossary or quiz open on top handles its own keys */
+ if([...document.querySelectorAll('.qz')].some(q=>!q.hidden))return;
  if(ev.key==='Escape'){ev.stopPropagation();close()}
  else if(ev.key==='ArrowLeft'&&!ev.target.closest('input,textarea'))step(-1);
  else if(ev.key==='ArrowRight'&&!ev.target.closest('input,textarea'))step(1)},true);

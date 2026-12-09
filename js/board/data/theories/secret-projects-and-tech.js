@@ -1,4 +1,4 @@
-/* Theme: Secret projects and tech (21 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Secret projects and tech (22 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Secret space program",c:7,v:1,w:"Since the 2000s",
   m:[{"t":"svg","k":"fleet","c":"Illustration: a fleet of ships beyond the Moon that no telescope has recorded."}],
@@ -146,5 +146,12 @@ T.push(
   claim:"Celebrities and world leaders have been secretly cloned or replaced by body doubles, and you can tell from changes in their faces and voices.",
   ev:["Dolly the sheep, born in 1996, was the first mammal cloned from an adult cell. It took 277 attempts.","No human has been confirmed as cloned. A 2002 claim by the group Clonaid was never backed by any evidence.","A clone would be born as a baby and grow up decades later, not appear as an adult copy.","The rumour that singer Avril Lavigne died in 2003 and was replaced began as a joke on a Brazilian blog. She has laughed it off in interviews.","People's looks change with age, weight, lighting, make-up and camera lenses, which explains most 'proof' photos."],
   test:"Find 'before and after' photos used as proof, and check the years, lighting and lenses.",
-  note:"Like 'Paul is dead', these stories show how easily changes in a familiar face can spark a conspiracy."}
+  note:"Like 'Paul is dead', these stories show how easily changes in a familiar face can spark a conspiracy."},
+ {n:"Havana syndrome was caused by a secret energy weapon",c:7,v:1,w:"Reported since 2016",
+  m:[{"t":"svg","k":"havana","c":"Illustration of an embassy building at night with question marks for sound waves, and a stack of investigation reports."}],
+  src:[{"t":"Wikipedia: Havana syndrome","u":"https://en.wikipedia.org/wiki/Havana_syndrome"}],
+  claim:"Diplomats and spies who fell ill in Havana and elsewhere were attacked with a secret microwave or sound weapon, likely by a foreign government.",
+  ev:["From 2016, US and Canadian officials in Cuba and later in about a dozen other places reported a sudden loud sound followed by headaches, dizziness and memory problems.","Many investigations have studied the cases, including the National Academies in 2020, US intelligence agencies in 2023 and the National Institutes of Health in 2024.","Suggested causes include directed energy, psychological and social factors, and chemicals. In 2023 the US intelligence agencies said it was very unlikely a foreign adversary was responsible.","The 2024 NIH studies found no brain injuries in patients compared with healthy volunteers, though symptoms were real.","No cause has been established, and some officials and journalists still argue for the weapon explanation."],
+  test:"Read what each investigation concluded and how certain it was, and notice where they disagree.",
+  note:"Placed on the 'untestable' ring for now: people's symptoms are real, but the evidence has not settled the cause, and may never."}
 );

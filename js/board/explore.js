@@ -87,3 +87,59 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  b.addEventListener('click',()=>set(!w.classList.contains('night')));
  addEventListener('keydown',e=>{if((e.key==='n'||e.key==='N')&&!e.target.closest('input,textarea,select')&&document.getElementById('casepage').hidden&&!e.ctrlKey&&!e.metaKey)set(!w.classList.contains('night'))});
 })();
+
+/* Glossary of the words used across the site */
+(function(){const G=[
+['Open science','A real question that scientists are actively testing right now. The answer is not known yet.'],
+['Untestable','A claim no one has found a way to check, for or against. It may be meaningful, but evidence cannot settle it.'],
+['Misread science','A real finding or event that has been stretched into a claim it does not support.'],
+['Debunked','A claim contradicted by evidence that anyone can check.'],
+['Confirmed true','A conspiracy proven by documents, hearings or investigations.'],
+['Evidence','Observations or records that can be checked by other people, not just believed.'],
+['Peer review','Other experts checking a study before it is published, to catch errors.'],
+['Double-blind test','A test where neither the people tested nor the testers know who got the real thing, so expectations cannot sway the result.'],
+['Placebo and nocebo effect','Feeling better (placebo) or worse (nocebo) just because you expect to.'],
+['Barnum effect','Believing a vague description that fits almost anyone was written just for you. Why horoscopes and readings feel accurate.'],
+['Cold reading','Guessing things about a person from their looks and reactions, then presenting the hits as psychic knowledge.'],
+['Confirmation bias','Noticing and remembering what fits what we already believe, and ignoring what does not.'],
+['Pareidolia','Seeing faces or shapes in random things, like a face on Mars or animals in clouds.'],
+['Ideomotor effect','Tiny movements we make without noticing, which move Ouija pointers and dowsing rods.'],
+['Sleep paralysis','Waking up unable to move for a short time, often with a sense of a presence or weight on the chest.'],
+['False memory','Remembering something differently from how it happened, or that never happened at all.'],
+['Radiometric dating','Measuring age from the steady decay of elements in rocks and fossils.'],
+['P waves','The first, faster and weaker waves from an earthquake, which arrive seconds before the strong shaking.'],
+['Light-year','The distance light travels in a year, about 9.46 trillion kilometres.'],
+['Folklore','Traditional stories, beliefs and customs passed down in a community.'],
+['Forgery','A document or object made to look older or more important than it really is.'],
+['Retraction','When a journal withdraws a published study because it is wrong or dishonest.'],
+['Primary source','A first-hand record from the time, such as an eyewitness account or an original document.'],
+['Correlation and causation','Two things happening together does not mean one causes the other.']];
+ const el=document.createElement('div');el.className='qz xp';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Glossary');
+ el.innerHTML=`<div class="qz-box xp-box"><div class="qz-top"><span class="qz-pos">Glossary</span><button class="qz-x" type="button" aria-label="Close">&times;</button></div><h2 class="xp-h">Words to know</h2><p class="xp-sub">The terms this site uses to weigh each claim.</p><dl class="gl">${G.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>`;
+ document.body.appendChild(el);let last=null,wasLocked=false;
+ const close=()=>{el.hidden=true;if(!wasLocked)document.documentElement.classList.remove('cp-lock');if(last&&last.focus)last.focus({preventScroll:true})};
+ window.openGlossary=()=>{last=document.activeElement;wasLocked=document.documentElement.classList.contains('cp-lock');el.hidden=false;document.documentElement.classList.add('cp-lock');el.querySelector('.qz-box').scrollTop=0;el.querySelector('.qz-x').focus({preventScroll:true})};
+ el.addEventListener('click',e=>{if(e.target===el||e.target.closest('.qz-x'))close()});
+ addEventListener('keydown',e=>{if(!el.hidden&&e.key==='Escape'){e.stopPropagation();close()}},true);
+ const g=document.getElementById('glossgo');if(g)g.addEventListener('click',window.openGlossary);
+})();
+
+/* Trail autoplay: the map flies from step to step on its own */
+(function(){const STEP=7000;let k=-1,i=0,timer=null,paused=false;
+ const bar=document.createElement('div');bar.className='tourbar';bar.hidden=true;bar.setAttribute('role','status');
+ bar.innerHTML='<span class="tb-t"></span><button type="button" class="tb-p" aria-label="Pause tour">Pause</button><button type="button" class="tb-n" aria-label="Next step">Next</button><button type="button" class="tb-s" aria-label="Stop tour">Stop</button><i class="tb-bar"></i>';
+ document.body.appendChild(bar);const lab=bar.querySelector('.tb-t'),pb=bar.querySelector('.tb-p'),prog=bar.querySelector('.tb-bar');
+ function show(){const tr=TRAILS[k],s=tr.steps[i];
+  if(TI[s]!=null)go(TI[s]);else if(NI[s]!=null)goNode(NI[s]);
+  lab.innerHTML=`<b>${tr.n}</b> · step ${i+1} of ${tr.steps.length}: ${s}`;
+  prog.style.transition='none';prog.style.width='0';requestAnimationFrame(()=>{prog.style.transition=`width ${STEP}ms linear`;prog.style.width=paused?'0':'100%'})}
+ function tick(){clearTimeout(timer);if(paused)return;timer=setTimeout(()=>{if(i<TRAILS[k].steps.length-1){i++;show();tick()}else stop(true)},STEP)}
+ function start(n){k=n;i=0;paused=false;pb.textContent='Pause';bar.hidden=false;document.body.classList.add('touring');show();tick();
+  const st=document.getElementById('stage');if(st&&st.getBoundingClientRect().top<-50)scrollTo({top:0,behavior:'smooth'})}
+ function stop(done){clearTimeout(timer);bar.hidden=true;document.body.classList.remove('touring');if(done&&k>=0)showTrail(k);k=-1}
+ document.addEventListener('click',e=>{const b=e.target.closest('.tourplay');if(b){start(+b.dataset.k)}});
+ pb.addEventListener('click',()=>{paused=!paused;pb.textContent=paused?'Resume':'Pause';pb.setAttribute('aria-label',paused?'Resume tour':'Pause tour');if(paused){clearTimeout(timer);prog.style.transition='none';prog.style.width='0'}else{show();tick()}});
+ bar.querySelector('.tb-n').addEventListener('click',()=>{if(i<TRAILS[k].steps.length-1){i++;show();tick()}else stop(true)});
+ bar.querySelector('.tb-s').addEventListener('click',()=>stop(false));
+ addEventListener('keydown',e=>{if(!bar.hidden&&e.key==='Escape'&&document.getElementById('casepage').hidden)stop(false)});
+})();
