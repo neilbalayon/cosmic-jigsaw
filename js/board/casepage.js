@@ -70,8 +70,9 @@ el.addEventListener('click',ev=>{
  if(ev.target.closest('.cp-next')){step(1);return}
  if(ev.target.closest('.cp-map')){const c=cur;close();setTimeout(()=>{if(c[0]==='t')go(c[1]);else goNode(c[1]);scrollTo({top:0,behavior:'smooth'})},60);return}
  const b=ev.target.closest('.jump');if(!b)return;
- if(b.dataset.t!=null&&TI[b.dataset.t]!=null)open('t',TI[b.dataset.t]);
- else if(b.dataset.n!=null&&NI[b.dataset.n]!=null)open('n',NI[b.dataset.n])});
+ /* Moving to a connected case replaces the current one, so a single Back closes the page completely */
+ if(b.dataset.t!=null&&TI[b.dataset.t]!=null)open('t',TI[b.dataset.t],{push:false});
+ else if(b.dataset.n!=null&&NI[b.dataset.n]!=null)open('n',NI[b.dataset.n],{push:false})});
 addEventListener('keydown',ev=>{if(el.hidden)return;
  if(ev.key==='Escape'){ev.stopPropagation();close()}
  else if(ev.key==='ArrowLeft'&&!ev.target.closest('input,textarea'))step(-1);
