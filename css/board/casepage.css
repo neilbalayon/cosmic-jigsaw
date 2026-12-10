@@ -310,3 +310,7 @@ html.cp-lock .hp-fab{display:none}
 .ac-send{align-self:flex-start;background:#b8a8ff;color:#140f2e;border:0;border-radius:10px;padding:11px 18px;font:600 15px Inter,sans-serif;cursor:pointer}.ac-send:disabled{opacity:.6}
 @media(max-width:560px){.ac-nav .ac-lbl{display:none}.ac-nav{padding:0 8px;margin-right:4px}.ac-stats{grid-template-columns:repeat(2,1fr)}}
 .ac-a.ac-admin{text-decoration:none;border-color:#2fd6c366;color:#2fd6c3}.ac-a[hidden]{display:none}
+.ac-inbox{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px 0 10px;margin-right:8px;border-radius:999px;border:1px solid #2fd6c388;background:#2fd6c30d;color:#2fd6c3;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;flex:none}
+.ac-inbox[hidden]{display:none}nav .ac-inbox,nav .ac-inbox:visited{color:#2fd6c3;opacity:1;border-color:#2fd6c388}.ac-inbox:hover{background:#2fd6c322}.ac-inbox svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.ac-count{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff6b8a;color:#fff;font:700 10px/18px Inter,sans-serif;text-align:center;letter-spacing:0}.ac-count[hidden]{display:none}
+@media(max-width:560px){.ac-inbox .ac-lbl{display:none}.ac-inbox{padding:0 8px;margin-right:4px}}

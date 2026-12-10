@@ -86,7 +86,15 @@ sg.body.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,
 window.openSuggest=openSuggest;
 /* the existing "Suggest a case" link opens the form instead of email */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="mailto:ncbalayon@gmail.com?subject=Case%20suggestion"]');if(!a||!ready||a.closest('.acsign'))return;e.preventDefault();openSuggest()},true);
-/* ---------- nav button ---------- */
+/* ---------- owner-only Inbox button in the top bar, with the number of new suggestions ---------- */
+const inbox=document.createElement('a');inbox.className='ac-inbox';inbox.href='admin.html';inbox.hidden=true;inbox.setAttribute('aria-label','Suggestions inbox');
+inbox.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg><span class="ac-lbl">Inbox</span><b class="ac-count" hidden></b>';
+if(nav)nav.insertBefore(inbox,btn);
+async function checkAdmin(){if(!user){inbox.hidden=true;return}
+ const {data:ok}=await sb.rpc('is_admin').catch(()=>({data:false}));inbox.hidden=!ok;if(!ok)return;
+ const {count}=await sb.from('suggestions').select('id',{count:'exact',head:true}).eq('status','new');
+ const c=inbox.querySelector('.ac-count');c.hidden=!count;c.textContent=count>99?'99+':count||'';inbox.setAttribute('aria-label','Suggestions inbox'+(count?', '+count+' new':''))}
+
 function paint(){btn.classList.toggle('in',!!user);const l=btn.querySelector('.ac-lbl');
  if(user){l.textContent=name().split(' ')[0];btn.setAttribute('aria-label','Your account: '+name());const av=avatar();let im=btn.querySelector('img');if(av){if(!im){im=document.createElement('img');im.alt='';im.referrerPolicy='no-referrer';btn.prepend(im)}im.src=av}}
  else{l.textContent='Sign in';btn.setAttribute('aria-label','Sign in');const im=btn.querySelector('img');if(im)im.remove()}}
@@ -94,8 +102,8 @@ btn.addEventListener('click',()=>{if(!ready)return;[si,me,sg].forEach(o=>{if(!o.
 /* ---------- load Supabase only when it is set up ---------- */
 const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.async=true;
 s.onload=async()=>{sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});ready=true;
- const {data}=await sb.auth.getSession();user=data.session&&data.session.user;paint();if(user)pull();
- sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session&&session.user;paint();if(user&&!was){pull();si.close()}
+ const {data}=await sb.auth.getSession();user=data.session&&data.session.user;paint();if(user){pull();checkAdmin()}
+ sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session&&session.user;paint();if(!user)inbox.hidden=true;if(user&&!was){pull();si.close();checkAdmin()}
   if(ev==='SIGNED_IN'){try{const h=sessionStorage.getItem('cj-after-signin');sessionStorage.removeItem('cj-after-signin');if(h&&!location.hash)location.hash=h}catch(x){}}})};
 s.onerror=()=>{btn.hidden=true};document.head.appendChild(s);
 })();
