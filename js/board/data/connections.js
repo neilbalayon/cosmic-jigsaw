@@ -715,5 +715,9 @@ const LINKS=[
 ["Red rain in Kerala contained alien cells", "Tunguska was an alien ship", "lore", "Meteor events given alien explanations."],
 ["Mobile phones cause brain cancer", "5G causes illness", "same", "Fears about radio waves from phones and masts."],
 ["Mobile phones cause brain cancer", "Microwave ovens make food radioactive", "same", "Non-ionising radiation mistaken for the dangerous kind."],
-["Microwave ovens make food radioactive", "Vaccines contain microchips to track people", "lore", "Everyday technology feared as secretly harmful."]
+["Microwave ovens make food radioactive", "Vaccines contain microchips to track people", "lore", "Everyday technology feared as secretly harmful."],
+["We live inside a giant cosmic void", "Dark matter is made up", "lore", "Open puzzles in the standard model of cosmology."],
+["We live inside a giant cosmic void", "JWST disproved the Big Bang", "confused", "A real puzzle about expansion is not evidence the Big Bang never happened."],
+["We live inside a giant cosmic void", "Electric Universe", "confused", "A tested scientific proposal, unlike an alternative cosmology rejected by the evidence."],
+["We live inside a giant cosmic void", "The universe is perfectly balanced for life", "lore", "Questions about our special place in the cosmos."]
 ];
