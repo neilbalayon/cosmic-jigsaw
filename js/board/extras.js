@@ -47,7 +47,8 @@ const MORE_PH={"ceb": {"Type a name": "I-type ang ngalan", "First case": "Unang 
 const DICT=Object.assign({tl:TL},MORE_UI),PHS=Object.assign({tl:PH},MORE_PH);
 /* Language menu. To add a language: add it to LANGS and give it a word list in MORE_UI */
 const LANGS=[{k:'en',s:'EN',n:'English',h:'en'},{k:'tl',s:'FIL',n:'Filipino',h:'tl'},{k:'ceb',s:'CEB',n:'Cebuano (Bisaya)',h:'ceb'},{k:'es',s:'ES',n:'Español',h:'es'},{k:'pl',s:'PL',n:'Polski',h:'pl'},{k:'ja',s:'JA',n:'日本語',h:'ja'}];
-const orig=new Map();let ui='en';try{const v=localStorage.getItem('cj-ui');if(LANGS.some(l=>l.k===v))ui=v}catch(e){}
+/* English is the default: every new visit starts in English. A chosen language lasts only while this tab is open */
+const orig=new Map();let ui='en';try{localStorage.removeItem('cj-ui');const v=sessionStorage.getItem('cj-ui');if(LANGS.some(l=>l.k===v))ui=v}catch(e){}
 const SKIP='script,style,textarea,.cp-claim,.cp-ev,.cp-note,.cp-body p,.cp-body li,.qz-claim,.cod p,.gl dd,.xp-sub,svg,.ul-menu';
 function apply(root){const D=DICT[ui],P=PHS[ui];if(!D)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const list=[];
  while(n=w.nextNode())list.push(n);
@@ -70,7 +71,7 @@ if(ub){ub.innerHTML=`<button type="button" class="ul-btn" aria-haspopup="true" a
  document.addEventListener('click',e=>{if(!menu.hidden&&!ub.contains(e.target))show(false)})}
 function paintPicker(){if(!ub||!btn)return;const l=LANGS.find(x=>x.k===ui)||LANGS[0];ub.querySelector('.ul-cur').textContent=l.s;btn.title='Change language: '+l.n;
  menu.querySelectorAll('.ul-opt').forEach(o=>o.setAttribute('aria-checked',o.dataset.l===ui))}
-function setUI(v){const from=ui;if(from!=='en'){mo.disconnect();restore(from)}ui=v;try{localStorage.setItem('cj-ui',v)}catch(e){}
+function setUI(v){const from=ui;if(from!=='en'){mo.disconnect();restore(from)}ui=v;try{sessionStorage.setItem('cj-ui',v)}catch(e){}
  window.__setCaseLang&&window.__setCaseLang(v);document.documentElement.lang=(LANGS.find(l=>l.k===v)||LANGS[0]).h;
  if(v!=='en'){apply(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:false})}
  paintPicker()}

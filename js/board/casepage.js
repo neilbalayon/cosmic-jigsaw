@@ -20,7 +20,7 @@ let cur=null,pushed=false,lastTile=null;
 const order=()=>[...document.querySelectorAll('#grid .t:not([hidden])')].map(b=>+b.dataset.i);
 const lock=on=>{document.documentElement.classList.toggle('cp-lock',on)};
 
-let lang=(()=>{try{return localStorage.getItem('cj-ui')==='tl'?'tl':'en'}catch(e){return 'en'}})();
+let lang=(()=>{try{return sessionStorage.getItem('cj-ui')==='tl'?'tl':'en'}catch(e){return 'en'}})();
 /* Reading size for case pages, remembered on this device */
 const SIZES=[.9,1,1.15,1.3,1.45];let SIZE=1;try{const r=localStorage.getItem('cj-size');if(r!==null&&+r>=0&&+r<SIZES.length)SIZE=+r}catch(e){}
 function setSize(i){SIZE=Math.max(0,Math.min(SIZES.length-1,i));const b=el.querySelector('.cp-body');if(b)b.style.zoom=SIZES[SIZE];try{localStorage.setItem('cj-size',SIZE)}catch(e){}}
