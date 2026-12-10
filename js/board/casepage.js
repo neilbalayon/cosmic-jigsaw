@@ -57,7 +57,7 @@ function renderNode(j){const x=NODES[j],[kn,kc]=KIND[x.k]||['Entry','#a3a1b8'];
 let origin='cases';
 const BACK={cases:'&larr; <span class="cp-long">All </span>cases',map:'&larr; Back<span class="cp-long"> to the map</span>'};
 function open(kind,idx,{push=true,from}={}){
- if(el.hidden){lastTile=document.activeElement;el.hidden=false;lock(true);origin=from==='map'?'map':'cases';el.querySelector('.cp-back').innerHTML=BACK[origin]}
+ if(el.hidden){lastTile=document.activeElement;el.hidden=false;lock(true);origin=from==='map'||(window.__view&&window.__view()!=='cases')?'map':'cases';el.querySelector('.cp-back').innerHTML=BACK[origin]}
  cur=[kind,idx];kind==='t'?renderCase(idx):renderNode(idx);setSize(SIZE);if(origin==='map')mapBtn.hidden=true;el.scrollTop=0;
  const h='#view/'+slug(kind==='t'?T[idx].n:NODES[idx].n);
  try{if(push){history.pushState({cp:1},'',h);pushed=true}else history.replaceState(history.state,'',h)}catch(e){}
@@ -93,7 +93,11 @@ el.addEventListener('click',ev=>{
   else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,()=>prompt('Copy this link:',u))}else prompt('Copy this link:',u);return}
  if(ev.target.closest('.cp-prev')){step(-1);return}
  if(ev.target.closest('.cp-next')){step(1);return}
- if(ev.target.closest('.cp-map')){const c=cur;close();setTimeout(()=>{if(c[0]==='t')go(c[1]);else goNode(c[1]);scrollTo({top:0,behavior:'smooth'})},60);return}
+ if(ev.target.closest('.cp-map')){const c=cur,wasPushed=pushed;close();
+  /* after closing, switch to the map page (wait for the history step back to finish first) */
+  const toMap=()=>{if(window.__setView){if(location.hash==='#cases'||location.hash==='#about'){try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}window.__setView('map',{scroll:false})}};
+  if(wasPushed){let done=false;const f=()=>{if(done)return;done=true;toMap()};addEventListener('hashchange',f,{once:true});setTimeout(f,350)}else toMap();
+  setTimeout(()=>{if(c[0]==='t')go(c[1]);else goNode(c[1]);scrollTo({top:0,behavior:'smooth'})},wasPushed?400:60);return}
  const b=ev.target.closest('.jump');if(!b)return;
  /* Moving to a connected case replaces the current one, so a single Back closes the page completely */
  if(b.dataset.t!=null&&TI[b.dataset.t]!=null)open('t',TI[b.dataset.t],{push:false});

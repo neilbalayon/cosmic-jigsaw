@@ -1,5 +1,5 @@
 /* The 3D target map: rings, slices, pins, people, checkers, strings, labels and camera */
-if(!window.THREE){document.getElementById('loading').textContent='3D view could not load. The list below still has every theory.';}
+if(!window.THREE){document.getElementById('loading').innerHTML='3D view could not load. <a href="#cases" style="color:#2fd6c3">Browse all cases</a> instead.';}
 else{
 const E=THREE,ren=new E.WebGLRenderer({antialias:true,alpha:true});
 ren.setPixelRatio(Math.min(devicePixelRatio,2));stage.prepend(ren.domElement);document.getElementById('loading').remove();
