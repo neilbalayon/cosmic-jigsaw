@@ -755,5 +755,11 @@ const LINKS=[
 ["Mercury retrograde ruins your plans", "Astrology and the zodiac", "feeds", "Mercury retrograde is an astrological belief."],
 ["Mercury retrograde ruins your plans", "Full moon madness", "same", "Blaming moods and mishaps on the sky."],
 ["Detox teas flush toxins from your body", "Vaccines cause autism", "lore", "Health claims spread through social media."],
-["Detox teas flush toxins from your body", "Fluoride calcifies the third eye to keep us asleep", "lore", "Fears about 'toxins' in everyday life."]
+["Detox teas flush toxins from your body", "Fluoride calcifies the third eye to keep us asleep", "lore", "Fears about 'toxins' in everyday life."],
+["The World Serpent lies coiled between South America and Antarctica", "Yggdrasil, the world tree", "lore", "Both come from Norse cosmology as recorded in the Prose Edda."],
+["The World Serpent lies coiled between South America and Antarctica", "Bakunawa and the seven moons", "same", "Giant serpents of world myth: the Norse Jörmungandr and the Visayan Bakunawa."],
+["The World Serpent lies coiled between South America and Antarctica", "Face on Mars", "same", "Pareidolia: seeing a familiar shape in natural landforms."],
+["The World Serpent lies coiled between South America and Antarctica", "Lands beyond the Antarctic ice wall", "lore", "Viral claims about what lies around Antarctica."],
+["The World Serpent lies coiled between South America and Antarctica", "Dragons were real animals", "same", "Giant serpents and dragons treated as real creatures."],
+["The World Serpent lies coiled between South America and Antarctica", "The kraken is real", "lore", "Norse sea monsters."]
 ];
