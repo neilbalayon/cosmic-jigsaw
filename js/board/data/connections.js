@@ -761,5 +761,11 @@ const LINKS=[
 ["The World Serpent lies coiled between South America and Antarctica", "Face on Mars", "same", "Pareidolia: seeing a familiar shape in natural landforms."],
 ["The World Serpent lies coiled between South America and Antarctica", "Lands beyond the Antarctic ice wall", "lore", "Viral claims about what lies around Antarctica."],
 ["The World Serpent lies coiled between South America and Antarctica", "Dragons were real animals", "same", "Giant serpents and dragons treated as real creatures."],
-["The World Serpent lies coiled between South America and Antarctica", "The kraken is real", "lore", "Norse sea monsters."]
+["The World Serpent lies coiled between South America and Antarctica", "The kraken is real", "lore", "Norse sea monsters."],
+["Enchanted trees are guarded by spirits", "Engkanto and diwata lure people into their world", "same", "Spirits that live in old trees such as the balete."],
+["Enchanted trees are guarded by spirits", "Tikbalang and kapre", "same", "The kapre is said to sit in big trees, smoking."],
+["Enchanted trees are guarded by spirits", "Yggdrasil, the world tree", "lore", "Trees at the heart of sacred stories."],
+["Enchanted trees are guarded by spirits", "Nuno sa punso: don't disturb the mound", "same", "Beliefs that protect a natural place by warning people off."],
+["Enchanted trees are guarded by spirits", "The White Lady of Balete Drive", "lore", "Balete trees and the spirits linked to them."],
+["Enchanted trees are guarded by spirits", "Cursed objects: Tutankhamun and the Hope Diamond", "same", "Misfortune said to follow those who disturb something sacred."]
 ];
