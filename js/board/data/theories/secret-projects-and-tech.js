@@ -1,4 +1,4 @@
-/* Theme: Secret projects and tech (22 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Secret projects and tech (25 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Secret space program",c:7,v:1,w:"Since the 2000s",
   m:[{"t":"svg","k":"fleet","c":"Illustration: a fleet of ships beyond the Moon that no telescope has recorded."}],
@@ -153,5 +153,27 @@ T.push(
   claim:"Diplomats and spies who fell ill in Havana and elsewhere were attacked with a secret microwave or sound weapon, likely by a foreign government.",
   ev:["From 2016, US and Canadian officials in Cuba and later in about a dozen other places reported a sudden loud sound followed by headaches, dizziness and memory problems.","Many investigations have studied the cases, including the National Academies in 2020, US intelligence agencies in 2023 and the National Institutes of Health in 2024.","Suggested causes include directed energy, psychological and social factors, and chemicals. In 2023 the US intelligence agencies said it was very unlikely a foreign adversary was responsible.","The 2024 NIH studies found no brain injuries in patients compared with healthy volunteers, though symptoms were real.","No cause has been established, and some officials and journalists still argue for the weapon explanation."],
   test:"Read what each investigation concluded and how certain it was, and notice where they disagree.",
-  note:"Placed on the 'untestable' ring for now: people's symptoms are real, but the evidence has not settled the cause, and may never."}
+  note:"Placed on the 'untestable' ring for now: people's symptoms are real, but the evidence has not settled the cause, and may never."},
+ {n:"Freemasons and the Jesuits secretly run the world",c:7,v:3,w:"Claims since the 1700s",
+  m:[{"t":"svg","k":"secretsoc","c":"Illustration of a square and compass symbol and an old lodge door, with a chessboard floor."}],
+  src:[{"t":"Wikipedia: Masonic conspiracy theories","u":"https://en.wikipedia.org/wiki/Masonic_conspiracy_theories"},{"t":"Wikipedia: Jesuit conspiracy theories","u":"https://en.wikipedia.org/wiki/Jesuit_conspiracy_theories"},{"t":"Wikipedia: Freemasonry","u":"https://en.wikipedia.org/wiki/Freemasonry"}],
+  claim:"Secret societies such as the Freemasons or the Jesuits secretly control governments, banks and history, from revolutions to wars.",
+  ev:["Freemasonry is a real fraternal organisation that began in its modern form in 1717, with rituals and symbols kept private from outsiders.","The Jesuits are a real Catholic religious order founded in 1540, known for schools and missions worldwide, including the Ateneo in the Philippines.","Both have been blamed for revolutions and plots since the 1700s, often by rival groups, and sometimes with tragic results, such as the suppression of the Jesuits in 1773.","Many Philippine revolutionaries, including Rizal and Bonifacio, were Freemasons, a real historical link that is openly documented.","Membership in a group is not evidence of secret world control, and no such control has ever been shown."],
+  test:"Look up which famous people were Freemasons, and ask whether they acted together or often disagreed.",
+  note:"Secret rituals are not the same as secret rule. Both groups have long, documented and very public histories."},
+ {n:"The Bible Code predicts the future",c:7,v:3,w:"Paper published 1994; popular book 1997",
+  m:[{"t":"svg","k":"biblecode","c":"Illustration of a grid of letters with a few highlighted in a diagonal line, next to the same trick done on a novel."}],
+  src:[{"t":"Wikipedia: Bible code","u":"https://en.wikipedia.org/wiki/Bible_code"}],
+  claim:"Hidden messages found by skipping letters at equal intervals in the Hebrew Bible predicted modern events, such as assassinations and wars.",
+  ev:["In 1994 a paper in the journal Statistical Science claimed that names of famous rabbis appeared near their dates in the Book of Genesis more often than chance.","The idea became popular through Michael Drosnin's 1997 book The Bible Code.","In 1999 mathematicians including Brendan McKay published a reply in the same journal, showing the result depended on choices made in designing the experiment.","McKay found similar 'predictions' of assassinations in the English text of Moby-Dick.","In any long text, letter-skipping can find almost any short word or name, especially when names have several spellings."],
+  test:"Use a free letter-skipping program on a long book of your choice and see what 'messages' appear.",
+  note:"A good example of how statistics can mislead when there are many ways to search."},
+ {n:"Rizal was Jack the Ripper, or Hitler's father",c:7,v:3,w:"Philippine urban legends",
+  tl:{"n":"Si Rizal si Jack the Ripper, o ang ama ni Hitler","claim":"Si Jose Rizal daw ang tunay na Jack the Ripper dahil nasa London siya noong mga patayan noong 1888, at siya rin daw ang ama ni Adolf Hitler matapos bumisita sa Austria."},
+  m:[{"t":"svg","k":"rizal","c":"Illustration of a calendar for 1888 and a map of Europe, with London circled and a line counting back nine months."}],
+  src:[{"t":"Manila Bulletin: Prof. Ambeth Ocampo on Rizal and fake news (2020)","u":"https://mb.com.ph/2020/9/17/prof-ambeth-ocampo-on-rizal-and-fake-news"},{"t":"SunStar: Much hullabaloo over Rizal","u":"https://www.sunstar.com.ph/cebu/cuizon-much-hullabaloo-over-rizal"},{"t":"Wikipedia: José Rizal","u":"https://en.wikipedia.org/wiki/Jos%C3%A9_Rizal"}],
+  claim:"José Rizal was secretly Jack the Ripper, because he was in London during the 1888 murders, and also the father of Adolf Hitler after a visit to Austria.",
+  ev:["Rizal did live in London from 1888 into early 1889, studying old records in the British Museum, the same period as the Whitechapel murders.","The Ripper claim rests on coincidences: the initials J.R., his medical training, and that he left London around the time the murders stopped.","Witnesses described the killer as about 5 foot 5 to 5 foot 8, while Rizal was about 4 foot 11.","For the Hitler legend, historian Ambeth Ocampo points out that counting back nine months from Hitler's birth in April 1889 places Rizal in London, not Austria.","Hitler's parents, Alois and Klara Hitler, are well documented."],
+  test:"Make a timeline of Rizal's travels from 1887 to 1889 and check where he was on each date.",
+  note:"Fun to debate, but both are jokes that grew into rumours. Rizal's real life is remarkable enough."}
 );

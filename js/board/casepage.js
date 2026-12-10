@@ -20,7 +20,7 @@ let cur=null,pushed=false,lastTile=null;
 const order=()=>[...document.querySelectorAll('#grid .t:not([hidden])')].map(b=>+b.dataset.i);
 const lock=on=>{document.documentElement.classList.toggle('cp-lock',on)};
 
-let lang='en';
+let lang=(()=>{try{return localStorage.getItem('cj-ui')==='tl'?'tl':'en'}catch(e){return 'en'}})();
 /* Reading size for case pages, remembered on this device */
 const SIZES=[.9,1,1.15,1.3,1.45];let SIZE=1;try{const r=localStorage.getItem('cj-size');if(r!==null&&+r>=0&&+r<SIZES.length)SIZE=+r}catch(e){}
 function setSize(i){SIZE=Math.max(0,Math.min(SIZES.length-1,i));const b=el.querySelector('.cp-body');if(b)b.style.zoom=SIZES[SIZE];try{localStorage.setItem('cj-size',SIZE)}catch(e){}}
@@ -29,9 +29,9 @@ const pageUrl=name=>location.href.split('#')[0]+'#view/'+slug(name);
 function renderCase(i){const t=T[i],c=CATS[t.c],v=VOF(t),n=LINKS.filter(l=>l[0]===t.n||l[1]===t.n).length;
  const L=lang==='tl'&&t.tl?t.tl:null,tla=L?' lang="tl"':'';
  window.__markRead&&window.__markRead(t.n);
- const acts=`<div class="cp-acts"><button class="cp-share" type="button">Share</button><button class="cp-print" type="button">Print / PDF</button><button class="cp-gloss" type="button">Glossary</button><span class="cp-size" role="group" aria-label="Text size"><button class="cp-sz" data-d="-1" type="button" aria-label="Smaller text">A&minus;</button><button class="cp-sz" data-d="1" type="button" aria-label="Larger text">A+</button></span>${t.tl?`<button class="cp-lang" type="button" aria-pressed="${!!L}">${L?'Read in English':'Basahin sa Filipino'}</button>`:''}</div>`+FIND;
+ const acts=`<div class="cp-acts"><button class="cp-share" type="button">Share</button><button class="cp-print" type="button">Print / PDF</button><button class="cp-gloss" type="button">Glossary</button><button class="cp-cmp" type="button">Compare</button><span class="cp-size" role="group" aria-label="Text size"><button class="cp-sz" data-d="-1" type="button" aria-label="Smaller text">A&minus;</button><button class="cp-sz" data-d="1" type="button" aria-label="Larger text">A+</button></span>${t.tl?`<button class="cp-lang" type="button" aria-pressed="${!!L}">${L?'Read in English':'Basahin sa Filipino'}</button>`:''}</div>`+FIND;
  body.innerHTML=`<header class="cp-head"><div class="cp-kicker"><span style="color:${c.c}">${c.n}</span><span>${t.w}</span></div>
- <h1${tla}>${L?L.n:t.n}</h1>${L?`<p class="cp-orig">${t.n}</p>`:''}<div class="cp-tags"><span class="cp-pill" style="color:${v.c}">${v.n}</span><span class="cp-dim">${n} connection${n===1?'':'s'}</span></div>${acts}</header>
+ <h1${tla}>${L?L.n:t.n}</h1>${L?`<p class="cp-orig">${t.n}</p>`:''}<div class="cp-tags"><span class="cp-pill" style="color:${v.c}">${v.n}</span><span class="cp-dim">${n} connection${n===1?'':'s'}</span></div>${window.__meter?window.__meter(t):''}${acts}</header>
  ${media(t)}
  <div class="cp-cols"><div class="cp-main">
  <h2>${L?'Ang sinasabi':'The claim'}</h2><p class="cp-claim"${tla}>${L?L.claim:t.claim}</p>${L?'<p class="cp-dim cp-note-tl">The evidence below is in English.</p>':''}
@@ -73,11 +73,13 @@ function step(d){if(!cur||cur[0]!=='t')return;const o=order(),k=o.indexOf(cur[1]
 window.openCasePage=(i,from)=>open('t',i,{from});
 window.openNodePage=(j,from)=>open('n',j,{from});
 window.__cpJump=(k,i)=>open(k,i,{push:false});
+window.__setCaseLang=v=>{lang=v==='tl'?'tl':'en'};
 
 el.addEventListener('click',ev=>{
  if(ev.target.closest('.cp-back')){close();return}
  if(ev.target.closest('.cp-print')){window.print();return}
  if(ev.target.closest('.cp-gloss')){window.openGlossary&&window.openGlossary();return}
+ if(ev.target.closest('.cp-cmp')&&cur&&cur[0]==='t'){window.openCompare&&window.openCompare(cur[1]);return}
  const sz=ev.target.closest('.cp-sz');if(sz){setSize(SIZE+(+sz.dataset.d));return}
  if(ev.target.closest('.cp-lang')){lang=lang==='tl'?'en':'tl';if(cur&&cur[0]==='t')renderCase(cur[1]);const b=el.querySelector('.cp-lang');if(b)b.focus({preventScroll:true});return}
  const sh=ev.target.closest('.cp-share');if(sh&&cur){const name=cur[0]==='t'?T[cur[1]].n:NODES[cur[1]].n,u=pageUrl(name);

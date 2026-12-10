@@ -1,4 +1,4 @@
-/* Theme: Spirits and the unseen (36 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Spirits and the unseen (39 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Ghosts and spirits",c:6,v:2,w:"In every culture; ghost hunting TV since the 2000s",
   m:[{"t":"svg","k":"ghost","c":"Illustration: a 'presence' in a room, next to what researchers measured in some hauntings: a fan putting out sound too low to hear."}],
@@ -269,5 +269,26 @@ T.push(
   claim:"When a person convulses, speaks in strange voices or seems to become someone else, they are possessed by a demon or spirit that must be driven out by exorcism.",
   ev:["Beliefs in spirit possession are found in cultures around the world, and many religions have rites of exorcism.","Doctors who examine people believed to be possessed often find medical or mental health conditions, such as epilepsy, dissociative disorders, psychosis or severe stress.","Some traditions, including the Catholic Church, now ask for medical and psychiatric checks before any exorcism.","Possession experiences can also be shaped by culture and expectation, and sometimes occur in groups.","There have been deaths and injuries when exorcism replaced medical care."],
   test:"Compare descriptions of possession with the symptoms of conditions such as epilepsy or dissociative disorders.",
-  note:"Placed on the 'misread' ring: the distress is real, and getting medical care is the safest first step, whatever a family believes."}
+  note:"Placed on the 'misread' ring: the distress is real, and getting medical care is the safest first step, whatever a family believes."},
+ {n:"The Shroud of Turin is the burial cloth of Jesus",c:6,v:3,w:"First recorded in the 1350s; carbon-dated in 1988",
+  m:[{"t":"svg","k":"shroud","c":"Illustration of a long linen cloth with a faint image, beside three laboratory flasks representing the 1988 dating tests."}],
+  src:[{"t":"Wikipedia: Shroud of Turin","u":"https://en.wikipedia.org/wiki/Shroud_of_Turin"},{"t":"Wikipedia: Radiocarbon dating of the Shroud of Turin","u":"https://en.wikipedia.org/wiki/Radiocarbon_dating_of_the_Shroud_of_Turin"}],
+  claim:"The Shroud of Turin, a linen cloth bearing the faint image of a man, is the burial cloth of Jesus, with an image no one could have made.",
+  ev:["The shroud is first clearly recorded in Lirey, France, in the 1350s. In 1389 a local bishop wrote to the Pope that an artist had confessed to making it.","In 1988 three independent laboratories, in Oxford, Arizona and Zurich, radiocarbon dated samples to between about 1260 and 1390.","Some researchers argue the sample came from a later repair or was contaminated. Further studies have not overturned the medieval date.","How the image was made is still debated, and no method has fully reproduced every feature.","The Catholic Church has not declared it authentic, and many believers treat it as a powerful icon for prayer rather than proof."],
+  test:"Read how the 1988 sample was taken and divided between labs, and what each critic says about it.",
+  note:"This case is about the scientific dating of an object, not about anyone's faith, which does not depend on it."},
+ {n:"Vampires and werewolves were real",c:6,v:2,w:"European folklore, strongest in the 1700s",
+  m:[{"t":"svg","k":"vampire","c":"Illustration of a full moon over an old European graveyard at night, with a wolf silhouette on a hill."}],
+  src:[{"t":"Wikipedia: Vampire","u":"https://en.wikipedia.org/wiki/Vampire"},{"t":"Wikipedia: Werewolf","u":"https://en.wikipedia.org/wiki/Werewolf"},{"t":"Wikipedia: Rabies","u":"https://en.wikipedia.org/wiki/Rabies"}],
+  claim:"Vampires that rose from their graves and people who turned into wolves were real, as shown by dug-up bodies and attacks recorded in old Europe.",
+  ev:["Vampire panics swept parts of Eastern Europe in the 1700s, when villagers dug up bodies they blamed for deaths.","Normal decay can make a body look 'fresh': skin shrinks so nails and hair seem longer, and gases push blood to the mouth, which people took as signs of feeding.","Contagious diseases like tuberculosis killed family members one after another, which looked like a vampire draining the household.","Rabies, which can cause agitation and biting, and wolf attacks may have fed werewolf legends. Some werewolf trials involved people with mental illness.","Medical ideas such as porphyria are sometimes suggested but are now considered weak explanations."],
+  test:"Read about how decomposition works and compare it with old descriptions of 'vampire' corpses.",
+  note:"Placed on the 'misread' ring: real deaths, diseases and decay, explained with monsters before medicine could."},
+ {n:"Twins share a psychic bond",c:6,v:3,w:"Popular belief; tested since the 1960s",
+  m:[{"t":"svg","k":"twins","c":"Illustration of two silhouettes in separate rooms each holding a card, with a dotted line between them and a question mark."}],
+  src:[{"t":"Wikipedia: Telepathy","u":"https://en.wikipedia.org/wiki/Telepathy"},{"t":"Wikipedia: Twin","u":"https://en.wikipedia.org/wiki/Twin"}],
+  claim:"Twins, especially identical twins, can sense each other's feelings, pain or thoughts from far away.",
+  ev:["Many twins report knowing what the other is thinking or feeling, and these stories are often vivid and sincere.","Controlled tests, in which twins in separate rooms try to send cards, images or feelings, have not found results better than chance.","Twins share genes, upbringing and many habits, so they often react to the same situations in the same way, which can feel like mind-reading.","People tend to remember the striking coincidences and forget the many times nothing happened.","Twin studies are still a hugely valuable tool in science, for understanding how genes and environment shape us."],
+  test:"Try a simple card test between twins in separate rooms, and record every attempt, not just the hits.",
+  note:"The deep bond many twins feel is real. It just isn't telepathic."}
 );

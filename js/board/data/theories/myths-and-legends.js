@@ -1,4 +1,4 @@
-/* Theme: Myths and legends (54 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Myths and legends (56 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Bakunawa and the seven moons",tl:{"n": "Ang Bakunawa at ang pitong buwan", "claim": "Nagkakaroon ng eklipse kapag umaahon ang Bakunawa, isang dambuhalang ahas-dagat, upang lamunin ang buwan. Noong unang panahon ay pito ang buwan, at anim na ang nakain ng Bakunawa."},c:9,v:3,w:"Pre-colonial Philippines",
   m:[{"t":"svg","k":"bakunawa","c":"Illustration: the sea serpent Bakunawa rising to swallow the Moon, as told in Visayan myth."}],
@@ -414,5 +414,19 @@ T.push(
   claim:"The sirena, a beautiful half-fish woman, and the siyokoy, a scaly, finned sea creature, live in Philippine seas and rivers, luring fishermen and drowning them.",
   ev:["The sirena is the Philippine mermaid, usually beautiful and with a captivating voice. The siyokoy is a scaly, web-handed sea creature, often described as male and frightening.","Their stories are told along coasts across the islands and are popular in films and TV, such as the Dyesebel series.","Dugongs, gentle sea mammals that live in Philippine waters such as Palawan, have long been linked to mermaid legends worldwide.","Folklore warns fishermen against the sea at night, a sensible warning given real dangers like currents and storms.","No body or remains of a sirena or siyokoy has ever been found."],
   test:"Look at photos of dugongs surfacing and imagine seeing one from a boat at dusk.",
-  note:"Protecting dugongs, now endangered, is the real-world way to honour the sirena stories."}
+  note:"Protecting dugongs, now endangered, is the real-world way to honour the sirena stories."},
+ {n:"The Bloop was a giant sea monster",c:9,v:3,w:"Recorded in 1997; explained by 2012",
+  m:[{"t":"svg","k":"bloop","c":"Illustration of a sound wave spreading across the South Pacific from an Antarctic iceberg cracking apart."}],
+  src:[{"t":"Wikipedia: Bloop","u":"https://en.wikipedia.org/wiki/Bloop"},{"t":"Wikipedia: Cryoseism","u":"https://en.wikipedia.org/wiki/Cryoseism"}],
+  claim:"The Bloop, a huge underwater sound recorded in 1997, came from an unknown sea creature far bigger than a blue whale, maybe Lovecraft's Cthulhu.",
+  ev:["The Bloop was a very loud, ultra-low-frequency sound picked up by NOAA underwater microphones in 1997, coming from the remote South Pacific.","Its loudness led some to suggest a giant animal, and fans linked it to the location of the fictional Cthulhu.","By 2012 NOAA concluded the sound matched icequakes: ice breaking off glaciers and icebergs cracking near Antarctica.","Recordings of known icequakes have the same rising pattern of sound.","No living animal is known that could make a sound that loud."],
+  test:"Listen to the Bloop recording next to a recording of an Antarctic icequake.",
+  note:"The ocean is noisy and largely unexplored, but this mystery had a frozen answer."},
+ {n:"Dragons were real animals",c:9,v:2,w:"Legends worldwide; fossil ideas from the 1990s",
+  m:[{"t":"svg","k":"dragon","c":"Illustration of a dinosaur skull fossil in rock, with the faint outline of a dragon drawn around it."}],
+  src:[{"t":"Wikipedia: Dragon","u":"https://en.wikipedia.org/wiki/Dragon"},{"t":"Wikipedia: Geomythology","u":"https://en.wikipedia.org/wiki/Geomythology"}],
+  claim:"Dragons were real creatures, remembered in legends across the world, from China's lung to Europe's fire-breathing dragon.",
+  ev:["Dragon legends appear in many cultures, but their forms differ widely: lucky water spirits in China, fearsome beasts in medieval Europe.","Ancient people found large fossils. In China, dinosaur bones were long called 'dragon bones' and even used in traditional medicine.","Historian Adrienne Mayor has argued that fossils may have inspired some legends, a field called geomythology, though specific links are debated.","Real animals such as crocodiles, big snakes and Komodo dragons may also have shaped the image.","No dragon fossils exist, and no animal could breathe fire."],
+  test:"Look at a Protoceratops or other dinosaur skull and imagine finding it in the ground with no idea what a dinosaur was.",
+  note:"Placed on the 'misread' ring: real fossils and animals, reimagined as dragons."}
 );
