@@ -4,5 +4,5 @@
 window.CJ_CONFIG={
  supabaseUrl:'https://ickiolnohyhcwrovjfzi.supabase.co',
  supabaseAnonKey:'sb_publishable_dAAOG4YMjK7X5EPbKO8zxA_Uaz2_n4V', // public key, safe to publish
- providers:['github'] // add 'google', 'discord', 'facebook' as each one is switched on in Supabase
+ providers:['google','github'] // add 'discord', 'facebook' as each one is switched on in Supabase
 };
