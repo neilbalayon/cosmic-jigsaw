@@ -41,15 +41,18 @@ const TL={'About':'Tungkol','All cases':'Lahat ng kaso','Cases':'Mga kaso','Surp
 'Search':'Maghanap','Investigation trails':'Mga landas ng pagsisiyasat','Follow a trail…':'Sumunod sa isang landas…','Reset view':'Ibalik ang tanaw','Hide panels':'Itago ang mga panel','Connection finder':'Tagahanap ng koneksyon','Find the connection':'Hanapin ang koneksyon','How to read the map':'Paano basahin ang mapa','Controls':'Mga kontrol','Filters':'Mga salaan','Themes':'Mga tema','Rings':'Mga singsing','Legend and layers':'Alamat at mga layer','Theories':'Mga teorya','People':'Mga tao','Checkers':'Mga tagasuri','Connections':'Mga koneksyon',
 'Browse all theories ↓':'Tingnan lahat ng teorya ↓','Get started →':'Magsimula →','Glossary of terms':'Glosaryo','Pause':'Ihinto','Resume':'Ituloy','Stop':'Itigil','▶ Play as a tour':'▶ I-play bilang paglilibot','Play as a tour':'I-play bilang paglilibot','Reset':'I-reset','Compare two cases':'Paghambingin ang dalawang kaso','Words to know':'Mga salitang dapat malaman','When each idea began':'Kailan nagsimula ang bawat ideya','The map in numbers':'Ang mapa sa mga bilang','By verdict':'Ayon sa hatol','By theme':'Ayon sa tema','Most connected cases':'Mga kasong may pinakamaraming koneksyon','cases':'kaso','All':'Lahat ng','Show on the':'Ipakita sa','map':'mapa','Map':'Mapa','Back':'Bumalik'};
 const PH={'Type a name':'Mag-type ng pangalan','First case':'Unang kaso','Second case':'Ikalawang kaso','Search a theory, person or checker':'Maghanap ng teorya, tao o tagasuri'};
-const orig=new WeakMap();let ui='en';try{ui=localStorage.getItem('cj-ui')==='tl'?'tl':'en'}catch(e){}
+const orig=new Map();let ui='en';try{ui=localStorage.getItem('cj-ui')==='tl'?'tl':'en'}catch(e){}
 const SKIP='script,style,textarea,.cp-claim,.cp-ev,.cp-note,.cp-body p,.cp-body li,.qz-claim,.cod p,.gl dd,.xp-sub,svg';
 function apply(root){if(ui!=='tl')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const list=[];
  while(n=w.nextNode())list.push(n);
  for(const t of list){const p=t.parentElement;if(!p||p.closest(SKIP))continue;const k=t.nodeValue.trim();if(!k||!TL[k])continue;if(!orig.has(t))orig.set(t,t.nodeValue);t.nodeValue=t.nodeValue.replace(k,TL[k])}
  root.querySelectorAll&&root.querySelectorAll('input[placeholder]').forEach(i=>{const k=i.getAttribute('placeholder');if(PH[k]){i.dataset.ph=k;i.setAttribute('placeholder',PH[k])}})}
+/* Switching back to English puts the original words back, without reloading the page */
+function restore(){orig.forEach((o,t)=>{if(t.isConnected&&TL[o.trim()]&&t.nodeValue.trim()===TL[o.trim()])t.nodeValue=o});orig.clear();
+ document.querySelectorAll('input[data-ph]').forEach(i=>{i.setAttribute('placeholder',i.dataset.ph);delete i.dataset.ph})}
 let busy=false;const mo=new MutationObserver(ms=>{if(busy||ui!=='tl')return;busy=true;ms.forEach(m=>m.addedNodes.forEach(x=>{if(x.nodeType===1)apply(x);else if(x.nodeType===3&&x.parentElement)apply(x.parentElement)}));busy=false});
 function setUI(v){ui=v;try{localStorage.setItem('cj-ui',v)}catch(e){}window.__setCaseLang&&window.__setCaseLang(v);document.documentElement.lang=v==='tl'?'tl':'en';
- if(v==='tl'){apply(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:false})}else{location.reload();return}
+ if(v==='tl'){apply(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:false})}else{mo.disconnect();restore()}
  const b=document.getElementById('uilang');if(b){b.textContent=v==='tl'?'English':'Filipino';b.setAttribute('aria-pressed',v==='tl')}}
 const ub=document.getElementById('uilang');if(ub){ub.textContent=ui==='tl'?'English':'Filipino';ub.addEventListener('click',()=>setUI(ui==='tl'?'en':'tl'))}
 if(ui==='tl')setUI('tl');

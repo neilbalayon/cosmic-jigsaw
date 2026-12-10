@@ -75,7 +75,9 @@ window.openCasePage=(i,from)=>open('t',i,{from});
 window.openNodePage=(j,from)=>open('n',j,{from});
 window.__cpJump=(k,i)=>open(k,i,{push:false});
 window.__cpCur=()=>cur;
-window.__setCaseLang=v=>{lang=v==='tl'?'tl':'en'};
+window.__setCaseLang=v=>{lang=v==='tl'?'tl':'en';
+ /* redraw an open case so its title and claim switch language right away */
+ if(!el.hidden&&cur&&cur[0]==='t'&&T[cur[1]].tl){const y=el.scrollTop;renderCase(cur[1]);setSize(SIZE);if(origin==='map')mapBtn.hidden=true;el.scrollTop=y}};
 
 el.addEventListener('click',ev=>{
  if(ev.target.closest('.cp-back')){close();return}
