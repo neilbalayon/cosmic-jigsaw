@@ -1,4 +1,4 @@
-/* Theme: Secret projects and tech (25 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Secret projects and tech (27 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Secret space program",c:7,v:1,w:"Since the 2000s",
   m:[{"t":"svg","k":"fleet","c":"Illustration: a fleet of ships beyond the Moon that no telescope has recorded."}],
@@ -175,5 +175,19 @@ T.push(
   claim:"José Rizal was secretly Jack the Ripper, because he was in London during the 1888 murders, and also the father of Adolf Hitler after a visit to Austria.",
   ev:["Rizal did live in London from 1888 into early 1889, studying old records in the British Museum, the same period as the Whitechapel murders.","The Ripper claim rests on coincidences: the initials J.R., his medical training, and that he left London around the time the murders stopped.","Witnesses described the killer as about 5 foot 5 to 5 foot 8, while Rizal was about 4 foot 11.","For the Hitler legend, historian Ambeth Ocampo points out that counting back nine months from Hitler's birth in April 1889 places Rizal in London, not Austria.","Hitler's parents, Alois and Klara Hitler, are well documented."],
   test:"Make a timeline of Rizal's travels from 1887 to 1889 and check where he was on each date.",
-  note:"Fun to debate, but both are jokes that grew into rumours. Rizal's real life is remarkable enough."}
+  note:"Fun to debate, but both are jokes that grew into rumours. Rizal's real life is remarkable enough."},
+ {n:"Mobile phones cause brain cancer",c:7,v:3,w:"Worried about since the 1990s",
+  m:[{"t":"svg","k":"phonecancer","c":"Illustration of a phone held to a head, beside a chart showing brain cancer rates staying flat while phone use soared."}],
+  src:[{"t":"Wikipedia: Wireless device radiation and health","u":"https://en.wikipedia.org/wiki/Wireless_device_radiation_and_health"},{"t":"WHO: Radiation, 5G mobile networks and health","u":"https://www.who.int/news-room/q-a-detail/radiation-5g-mobile-networks-and-health"}],
+  claim:"The radio waves from mobile phones held to the head cause brain tumours.",
+  ev:["Phones use radio waves, a non-ionising kind of energy that does not break DNA the way X-rays or ultraviolet light can.","In 2011 the WHO's cancer agency, IARC, placed radio-frequency fields in group 2B, 'possibly carcinogenic', meaning the evidence was limited and more research was needed. Pickled vegetables and aloe vera extract are in the same group.","Mobile phone use grew from almost nothing to billions of users, but brain cancer rates in many countries have stayed roughly flat.","A large WHO-commissioned review published in 2024 found no link between mobile phone use and brain cancer.","Exposure limits are set by international guidelines, and research on long-term heavy use continues."],
+  test:"Compare national brain cancer statistics from 1990 to today with the rise in mobile phone ownership.",
+  note:"Hands-free use and keeping the phone away from the head reduce exposure if you prefer, but the evidence is reassuring."},
+ {n:"Microwave ovens make food radioactive",c:7,v:3,w:"Common belief since the 1970s",
+  m:[{"t":"svg","k":"microwave","c":"Illustration of a microwave oven heating a bowl of rice, with water molecules spinning and a crossed-out radiation symbol."}],
+  src:[{"t":"Wikipedia: Microwave oven","u":"https://en.wikipedia.org/wiki/Microwave_oven"}],
+  claim:"Microwave ovens make food radioactive, destroy its nutrients and cause cancer.",
+  ev:["Microwave ovens use microwaves, a non-ionising form of radio energy, to make water molecules in food move faster, which heats it.","They cannot make food radioactive. That would need nuclear radiation, which microwave ovens do not produce.","When the oven turns off, the microwaves stop. The metal mesh in the door keeps them inside while it runs.","Cooking any way changes nutrients. Because microwaving is quick and uses little water, it often keeps vitamins as well as or better than boiling.","Real safety tips: use microwave-safe containers, avoid metal, and stir food so it heats evenly."],
+  test:"Look up the difference between ionising and non-ionising radiation on the electromagnetic spectrum.",
+  note:"The word 'radiation' sounds scary, but it covers everything from radio and light to X-rays."}
 );

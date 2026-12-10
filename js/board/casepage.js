@@ -29,7 +29,7 @@ const pageUrl=name=>location.href.split('#')[0]+'#view/'+slug(name);
 function renderCase(i){const t=T[i],c=CATS[t.c],v=VOF(t),n=LINKS.filter(l=>l[0]===t.n||l[1]===t.n).length;
  const L=lang==='tl'&&t.tl?t.tl:null,tla=L?' lang="tl"':'';
  window.__markRead&&window.__markRead(t.n);
- const acts=`<div class="cp-acts"><button class="cp-share" type="button">Share</button><button class="cp-print" type="button">Print / PDF</button><button class="cp-gloss" type="button">Glossary</button><button class="cp-cmp" type="button">Compare</button><span class="cp-size" role="group" aria-label="Text size"><button class="cp-sz" data-d="-1" type="button" aria-label="Smaller text">A&minus;</button><button class="cp-sz" data-d="1" type="button" aria-label="Larger text">A+</button></span>${t.tl?`<button class="cp-lang" type="button" aria-pressed="${!!L}">${L?'Read in English':'Basahin sa Filipino'}</button>`:''}</div>`+FIND;
+ const acts=`<div class="cp-acts"><button class="cp-share" type="button">Share</button><button class="cp-card" type="button">Share image</button><button class="cp-print" type="button">Print / PDF</button><button class="cp-gloss" type="button">Glossary</button><button class="cp-cmp" type="button">Compare</button><span class="cp-size" role="group" aria-label="Text size"><button class="cp-sz" data-d="-1" type="button" aria-label="Smaller text">A&minus;</button><button class="cp-sz" data-d="1" type="button" aria-label="Larger text">A+</button></span>${t.tl?`<button class="cp-lang" type="button" aria-pressed="${!!L}">${L?'Read in English':'Basahin sa Filipino'}</button>`:''}</div>`+FIND;
  body.innerHTML=`<header class="cp-head"><div class="cp-kicker"><span style="color:${c.c}">${c.n}</span><span>${t.w}</span></div>
  <h1${tla}>${L?L.n:t.n}</h1>${L?`<p class="cp-orig">${t.n}</p>`:''}<div class="cp-tags"><span class="cp-pill" style="color:${v.c}">${v.n}</span><span class="cp-dim">${n} connection${n===1?'':'s'}</span></div>${window.__meter?window.__meter(t):''}${acts}</header>
  ${media(t)}
@@ -38,6 +38,7 @@ function renderCase(i){const t=T[i],c=CATS[t.c],v=VOF(t),n=LINKS.filter(l=>l[0]=
  <h2>What the evidence shows</h2><ul class="cp-ev">${t.ev.map(e=>`<li>${e}</li>`).join('')}</ul>
  <div class="try"><b>Try it yourself.</b> ${t.test}</div>${t.note?`<div class="note"><b>The takeaway.</b> ${t.note}</div>`:''}
  ${t.src?`<h2>Sources</h2><ul class="srcs">${t.src.map(x=>`<li><a href="${x.u}"${x.u.startsWith('http')?' target="_blank" rel="noopener"':''}>${x.t}</a></li>`).join('')}</ul>`:''}
+ ${window.__readNext?window.__readNext(t):''}
  </div><aside class="cp-side">${conns(t.n)}</aside></div>`;
  mapBtn.hidden=false;
  const o=order(),k=o.indexOf(i);nav.hidden=k<0;
@@ -73,6 +74,7 @@ function step(d){if(!cur||cur[0]!=='t')return;const o=order(),k=o.indexOf(cur[1]
 window.openCasePage=(i,from)=>open('t',i,{from});
 window.openNodePage=(j,from)=>open('n',j,{from});
 window.__cpJump=(k,i)=>open(k,i,{push:false});
+window.__cpCur=()=>cur;
 window.__setCaseLang=v=>{lang=v==='tl'?'tl':'en'};
 
 el.addEventListener('click',ev=>{

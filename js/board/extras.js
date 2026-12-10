@@ -33,7 +33,7 @@ addEventListener('keydown',e=>{if(!el.hidden&&e.key==='Escape'){e.stopPropagatio
 const cb=document.getElementById('cmpgo');if(cb)cb.addEventListener('click',()=>window.openCompare());
 
 /* ---------- Filipino interface: swaps buttons and labels, not the case evidence ---------- */
-const TL={'About':'Tungkol','All cases':'Lahat ng kaso','Cases':'Mga kaso','Surprise me':'Sorpresahin ako','Take the quiz':'Sumagot sa quiz','Timeline':'Takdang panahon','Stats':'Mga bilang','Glossary':'Glosaryo','Suggest a case':'Magmungkahi ng kaso','Compare':'Paghambingin',
+const TL={'About':'Tungkol','All cases':'Lahat ng kaso','Cases':'Mga kaso','Surprise me':'Sorpresahin ako','Take the quiz':'Sumagot sa quiz','Timeline':'Takdang panahon','Stats':'Mga bilang','Glossary':'Glosaryo','Suggest a case':'Magmungkahi ng kaso','Compare':'Paghambingin','Theme maps':'Mapa ng tema','Badges':'Mga tsapa','Read next':'Susunod na basahin','Share image':'Ibahagi bilang larawan',
 'Share':'Ibahagi','Print / PDF':'I-print / PDF','Link copied':'Nakopya ang link','What the evidence shows':'Ano ang ipinapakita ng ebidensya','Sources':'Mga pinagkunan','Try it yourself':'Subukan mo','The claim':'Ang sinasabi','Key evidence':'Pangunahing ebidensya',
 '← Prev':'← Nakaraan','Prev':'Nakaraan','Next →':'Susunod →','Next':'Susunod','Map':'Mapa','Back':'Bumalik','Jump to another case':'Pumunta sa ibang kaso','Read the case →':'Basahin ang kaso →','Read the full case →':'Basahin ang buong kaso →',
 'Debunked':'Pinabulaanan','Untestable':'Hindi masusubok','Misread science':'Maling basa sa agham','Open science':'Bukas pa sa agham','Confirmed true':'Napatunayang totoo',

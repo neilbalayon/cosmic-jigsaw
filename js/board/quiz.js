@@ -26,7 +26,7 @@ function answer(r){if(answered)return;answered=true;const t=T[qs[k]],ok=r===t.v,
  body.querySelector('.qz-res').innerHTML=`<p class="qz-verdict ${ok?'ok':'no'}">${ok?'Correct.':'Not quite.'} It sits on <b style="color:${v.c}">${v.n}</b>.</p><p>${t.ev[0]}</p>
  <div class="qz-row"><button type="button" class="qz-open">Read the full case</button><button type="button" class="qz-next">${last?'See my score':'Next question'} &rarr;</button></div>`;
  body.querySelector('.qz-next').focus({preventScroll:true})}
-function finish(){const n=qs.length,msg=score>=9?'Expert investigator!':score>=7?'Sharp eye for evidence.':score>=4?'Good start. The full cases explain the tricky ones.':'Every case file shows how the evidence was weighed. Try a few, then play again.';
+function finish(){try{const b=+localStorage.getItem('cj-quizbest')||0;if(score>b)localStorage.setItem('cj-quizbest',score)}catch(e){}window.__badgeCheck&&window.__badgeCheck();const n=qs.length,msg=score>=9?'Expert investigator!':score>=7?'Sharp eye for evidence.':score>=4?'Good start. The full cases explain the tricky ones.':'Every case file shows how the evidence was weighed. Try a few, then play again.';
  pos.textContent='Quiz complete';
  body.innerHTML=`<h2 class="qz-score">${score} / ${n}</h2><p class="qz-claim">${msg}</p><div class="qz-row"><button type="button" class="qz-again">Play again</button><button type="button" class="qz-done">Back to the map</button></div>`;
  body.querySelector('.qz-again').focus({preventScroll:true})}
