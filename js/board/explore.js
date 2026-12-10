@@ -113,7 +113,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 ['Forgery','A document or object made to look older or more important than it really is.'],
 ['Retraction','When a journal withdraws a published study because it is wrong or dishonest.'],
 ['Primary source','A first-hand record from the time, such as an eyewitness account or an original document.'],
-['Correlation and causation','Two things happening together does not mean one causes the other.']];
+['Correlation and causation','Two things happening together does not mean one causes the other.']];window.__GLOSS=G;
  const el=document.createElement('div');el.className='qz xp';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Glossary');
  el.innerHTML=`<div class="qz-box xp-box"><div class="qz-top"><span class="qz-pos">Glossary</span><button class="qz-x" type="button" aria-label="Close">&times;</button></div><h2 class="xp-h">Words to know</h2><p class="xp-sub">The terms this site uses to weigh each claim.</p><dl class="gl">${G.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>`;
  document.body.appendChild(el);let last=null,wasLocked=false;
