@@ -1,0 +1,57 @@
+/* Suggestions inbox for the site owner. Data access is protected by the rules in supabase/admin.sql:
+   only accounts listed in the admins table can read or change other people's suggestions. */
+(function(){
+const C=window.CJ_CONFIG||{},app=document.getElementById('app'),meBox=document.getElementById('me');
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const STATUSES=[['new','New'],['reading','Reading'],['planned','Planned'],['added','Added'],['declined','Declined']];
+const KINDS={'new case':'New case','correction':'Correction','feature':'Feature','other':'Other'};
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';if(s<86400*7)return Math.floor(s/86400)+' d ago';return new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})};
+if(!C.supabaseUrl||!C.supabaseAnonKey||!window.supabase){app.innerHTML='<p class="state">Accounts are not set up yet. See ACCOUNTS-SETUP.md.</p>';return}
+const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});
+let user=null,rows=[],view={status:'new',kind:'',q:'',sort:'new'},open=null;
+const PROV={google:'Google',github:'GitHub',discord:'Discord',facebook:'Facebook'};
+function signedOut(){meBox.innerHTML='';app.innerHTML=`<section class="gate"><h1>Suggestions inbox</h1><p>Sign in with the account you use as the site owner.</p><div class="provs">${(C.providers||[]).map(p=>`<button type="button" data-p="${p}">Continue with ${PROV[p]||p}</button>`).join('')}</div></section>`;
+ app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(location.protocol==='file:'){alert('Open this page on the live site to sign in.');return}sb.auth.signInWithOAuth({provider:b.dataset.p,options:{redirectTo:location.origin+location.pathname}})})}
+function header(){const m=user.user_metadata||{};meBox.innerHTML=`${m.avatar_url?`<img src="${esc(m.avatar_url)}" alt="" referrerpolicy="no-referrer">`:''}<span>${esc(m.full_name||m.name||user.email)}</span><button type="button" id="out">Sign out</button>`;
+ document.getElementById('out').onclick=()=>sb.auth.signOut()}
+async function start(){header();const {data:ok,error}=await sb.rpc('is_admin');
+ if(error||!ok){app.innerHTML=`<section class="gate"><h1>Owner only</h1><p>This page is only for the site owner. If that is you, run <code>supabase/admin.sql</code> in Supabase while signed in with this account's email (<b>${esc(user.email||'unknown')}</b>), then refresh.</p><p><a href="./">← Back to the site</a></p></section>`;return}
+ await load()}
+async function load(){const {data,error}=await sb.from('suggestions').select('*').order('created_at',{ascending:false}).limit(1000);
+ if(error){app.innerHTML=`<p class="state">Could not load suggestions: ${esc(error.message)}</p>`;return}rows=data||[];draw()}
+function filtered(){const q=view.q.toLowerCase();let r=rows.filter(s=>(view.status==='all'||s.status===view.status)&&(!view.kind||s.kind===view.kind)&&(!q||[s.title,s.body,s.display_name,s.email,s.case_name,s.reply].join(' ').toLowerCase().includes(q)));
+ if(view.sort==='old')r=r.slice().reverse();return r}
+function draw(){const count=st=>rows.filter(s=>st==='all'||s.status===st).length,list=filtered();
+ app.innerHTML=`<div class="head"><h1>Suggestions</h1><button type="button" class="ghost" id="refresh">↻ Refresh</button></div>
+ <nav class="tabs" role="tablist">${[...STATUSES,['all','All']].map(([k,l])=>`<button type="button" role="tab" aria-selected="${view.status===k}" data-s="${k}" class="tab st-${k}">${l}<span>${count(k)}</span></button>`).join('')}</nav>
+ <div class="tools"><input id="q" type="search" placeholder="Search title, text, name or case" value="${esc(view.q)}"><select id="kind"><option value="">All types</option>${Object.entries(KINDS).map(([k,l])=>`<option value="${k}"${view.kind===k?' selected':''}>${l}</option>`).join('')}</select><select id="sort"><option value="new">Newest first</option><option value="old"${view.sort==='old'?' selected':''}>Oldest first</option></select></div>
+ <div class="list">${list.length?list.map(card).join(''):`<p class="empty">${rows.length?'Nothing here. Try another tab or search.':'No suggestions yet. They will appear here when visitors send them.'}</p>`}</div>`;
+ app.querySelector('#refresh').onclick=load;
+ app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{view.status=b.dataset.s;open=null;draw()});
+ const q=app.querySelector('#q');q.oninput=()=>{view.q=q.value;const p=q.selectionStart;draw();const n=app.querySelector('#q');n.focus();n.setSelectionRange(p,p)};
+ app.querySelector('#kind').onchange=e=>{view.kind=e.target.value;draw()};app.querySelector('#sort').onchange=e=>{view.sort=e.target.value;draw()};
+ app.querySelectorAll('.card').forEach(wire)}
+function card(s){const o=open===s.id;
+ return `<article class="card${o?' open':''}" data-id="${s.id}"><button type="button" class="sum" aria-expanded="${o}"><span class="pill st-${esc(s.status)}">${esc(s.status)}</span><span class="kind">${esc(KINDS[s.kind]||s.kind)}</span><b class="title">${esc(s.title)}</b><span class="meta">${esc(s.display_name||'Someone')} · ${ago(s.created_at)}</span>${o?'':`<span class="peek">${esc(s.body)}</span>`}</button>
+ ${o?`<div class="detail"><p class="body">${esc(s.body)}</p>
+ <dl class="facts"><dt>From</dt><dd>${esc(s.display_name||'Unknown')}${s.email?` · <a href="mailto:${esc(s.email)}?subject=${encodeURIComponent('Re: '+s.title)}">${esc(s.email)}</a>`:''}</dd><dt>Sent</dt><dd>${new Date(s.created_at).toLocaleString()}</dd>${s.case_name?`<dt>Case</dt><dd><a href="./#view/${slug(s.case_name)}" target="_blank" rel="noopener">${esc(s.case_name)} ↗</a></dd>`:''}${s.updated_at?`<dt>Answered</dt><dd>${new Date(s.updated_at).toLocaleString()}</dd>`:''}</dl>
+ <div class="label">Status</div><div class="seg" role="radiogroup">${STATUSES.map(([k,l])=>`<button type="button" role="radio" aria-checked="${s.status===k}" data-v="${k}" class="st-${k}">${l}</button>`).join('')}</div>
+ <label class="label" for="r${s.id}">Reply to the sender <span>(shown in their account)</span></label><textarea id="r${s.id}" rows="4" placeholder="Thanks! I've added this case.">${esc(s.reply||'')}</textarea>
+ <div class="acts"><button type="button" class="save">Save</button><span class="saved" aria-live="polite"></span><button type="button" class="del">Delete</button></div></div>`:''}</article>`}
+function wire(el){const id=+el.dataset.id,s=rows.find(r=>r.id===id);
+ el.querySelector('.sum').onclick=()=>{open=open===id?null:id;draw();const n=app.querySelector(`.card[data-id="${id}"]`);if(n&&open)n.scrollIntoView({block:'nearest'})};
+ if(open!==id)return;let status=s.status;
+ el.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{status=b.dataset.v;el.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',x===b));el.querySelector('.saved').textContent='Not saved yet'});
+ el.querySelector('textarea').oninput=()=>{el.querySelector('.saved').textContent='Not saved yet'};
+ el.querySelector('.save').onclick=async()=>{const b=el.querySelector('.save'),reply=el.querySelector('textarea').value.trim()||null;b.disabled=true;
+  const {error}=await sb.from('suggestions').update({status,reply,updated_at:new Date().toISOString()}).eq('id',id);b.disabled=false;
+  if(error){el.querySelector('.saved').textContent='Could not save: '+error.message;return}
+  Object.assign(s,{status,reply,updated_at:new Date().toISOString()});el.querySelector('.saved').textContent='Saved ✓';setTimeout(draw,700)};
+ const d=el.querySelector('.del');d.onclick=async()=>{if(!d.dataset.sure){d.dataset.sure=1;d.textContent='Press again to delete';return}
+  const {error}=await sb.from('suggestions').delete().eq('id',id);if(error){el.querySelector('.saved').textContent='Could not delete: '+error.message;return}rows=rows.filter(r=>r.id!==id);open=null;draw()}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open!=null&&!e.target.closest('textarea')){open=null;draw()}});
+window.addEventListener('focus',()=>{if(user&&open==null&&rows.length)load()});
+sb.auth.onAuthStateChange((ev,ses)=>{const was=user;user=ses&&ses.user;if(user&&!was)start();if(!user)signedOut()});
+sb.auth.getSession().then(({data})=>{user=data.session&&data.session.user;user?start():signedOut()});
+})();

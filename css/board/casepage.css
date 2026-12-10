@@ -309,3 +309,4 @@ html.cp-lock .hp-fab{display:none}
 .ac-form input:focus,.ac-form select:focus,.ac-form textarea:focus{outline:none;border-color:#b8a8ff}
 .ac-send{align-self:flex-start;background:#b8a8ff;color:#140f2e;border:0;border-radius:10px;padding:11px 18px;font:600 15px Inter,sans-serif;cursor:pointer}.ac-send:disabled{opacity:.6}
 @media(max-width:560px){.ac-nav .ac-lbl{display:none}.ac-nav{padding:0 8px;margin-right:4px}.ac-stats{grid-template-columns:repeat(2,1fr)}}
+.ac-a.ac-admin{text-decoration:none;border-color:#2fd6c366;color:#2fd6c3}.ac-a[hidden]{display:none}
