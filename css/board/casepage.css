@@ -248,3 +248,5 @@ html.cp-lock .hp-fab{display:none}
 .hp-nav:hover,.hp-nav.on{background:#2fd6c322}
 @media(max-width:560px){.hp-nav{display:none}.hp-fab{display:flex;left:12px;bottom:12px;height:44px;padding:0 12px}.hp-fab span{display:none}.hp{left:8px;right:8px;top:auto;width:auto;bottom:64px;height:calc(100dvh - 140px)}}
 @media print{.hp-fab,.hp{display:none}}
+
+.bd-toast[hidden]{display:none}
