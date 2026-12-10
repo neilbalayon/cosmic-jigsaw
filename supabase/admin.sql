@@ -36,3 +36,6 @@ grant update on public.suggestions to authenticated;
 
 -- Check: this should list your account
 select u.email from public.admins a join auth.users u on u.id = a.user_id;
+
+-- 4. Read / unread marker for the inbox (safe to run again)
+alter table public.suggestions add column if not exists is_read boolean not null default false;

@@ -93,8 +93,8 @@ if(nav)nav.insertBefore(inbox,btn);
 async function checkAdmin(){if(!user){inbox.hidden=true;return}
  /* Supabase query builders only support await/then, not .catch, so use try/catch */
  let ok=false;try{const r=await sb.rpc('is_admin');ok=!!(r&&r.data)}catch(e){}inbox.hidden=!ok;if(!ok)return;
- let count=0;try{const r=await sb.from('suggestions').select('id',{count:'exact',head:true}).eq('status','new');count=r.count||0}catch(e){}
- const c=inbox.querySelector('.ac-count');c.hidden=!count;c.textContent=count>99?'99+':count||'';inbox.setAttribute('aria-label','Suggestions inbox'+(count?', '+count+' new':''))}
+ let count=0;try{let r=await sb.from('suggestions').select('id',{count:'exact',head:true}).eq('is_read',false);if(r.error)r=await sb.from('suggestions').select('id',{count:'exact',head:true}).eq('status','new');count=r.count||0}catch(e){}
+ const c=inbox.querySelector('.ac-count');c.hidden=!count;c.textContent=count>99?'99+':count||'';inbox.setAttribute('aria-label','Suggestions inbox'+(count?', '+count+' unread':''))}
 
 function paint(){btn.classList.toggle('in',!!user);const l=btn.querySelector('.ac-lbl');
  if(user){l.textContent=name().split(' ')[0];btn.setAttribute('aria-label','Your account: '+name());const av=avatar();let im=btn.querySelector('img');if(av){if(!im){im=document.createElement('img');im.alt='';im.referrerPolicy='no-referrer';btn.prepend(im)}im.src=av}}

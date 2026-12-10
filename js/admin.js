@@ -9,7 +9,7 @@ const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&
 const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';if(s<86400*7)return Math.floor(s/86400)+' d ago';return new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})};
 if(!C.supabaseUrl||!C.supabaseAnonKey||!window.supabase){app.innerHTML='<p class="state">Accounts are not set up yet. See ACCOUNTS-SETUP.md.</p>';return}
 const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});
-let user=null,rows=[],view={status:'new',kind:'',q:'',sort:'new'},open=null;
+let user=null,rows=[],view={status:'new',kind:'',q:'',sort:'new',unread:false},open=null,noReadCol=false;
 const PROV={google:'Google',github:'GitHub',discord:'Discord',facebook:'Facebook'};
 function signedOut(){meBox.innerHTML='';app.innerHTML=`<section class="gate"><h1>Suggestions inbox</h1><p>Sign in with the account you use as the site owner.</p><div class="provs">${(C.providers||[]).map(p=>`<button type="button" data-p="${p}">Continue with ${PROV[p]||p}</button>`).join('')}</div></section>`;
  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(location.protocol==='file:'){alert('Open this page on the live site to sign in.');return}sb.auth.signInWithOAuth({provider:b.dataset.p,options:{redirectTo:location.origin+location.pathname}})})}
@@ -19,27 +19,34 @@ async function start(){header();const {data:ok,error}=await sb.rpc('is_admin');
  if(error||!ok){app.innerHTML=`<section class="gate"><h1>Owner only</h1><p>This page is only for the site owner. If that is you, run <code>supabase/admin.sql</code> in Supabase while signed in with this account's email (<b>${esc(user.email||'unknown')}</b>), then refresh.</p><p><a href="./">← Back to the site</a></p></section>`;return}
  await load()}
 async function load(){const {data,error}=await sb.from('suggestions').select('*').order('created_at',{ascending:false}).limit(1000);
- if(error){app.innerHTML=`<p class="state">Could not load suggestions: ${esc(error.message)}</p>`;return}rows=data||[];draw()}
-function filtered(){const q=view.q.toLowerCase();let r=rows.filter(s=>(view.status==='all'||s.status===view.status)&&(!view.kind||s.kind===view.kind)&&(!q||[s.title,s.body,s.display_name,s.email,s.case_name,s.reply].join(' ').toLowerCase().includes(q)));
+ if(error){app.innerHTML=`<p class="state">Could not load suggestions: ${esc(error.message)}</p>`;return}rows=data||[];noReadCol=rows.length>0&&!('is_read' in rows[0]);draw()}
+async function setRead(ids,val){if(!ids.length)return;if(noReadCol){draw();return}
+ const prev=ids.map(id=>[id,rows.find(r=>r.id===id).is_read]);rows.forEach(r=>{if(ids.includes(r.id))r.is_read=val});draw();
+ const {error}=await sb.from('suggestions').update({is_read:val}).in('id',ids);
+ if(error){prev.forEach(([id,v])=>{const r=rows.find(x=>x.id===id);if(r)r.is_read=v});if(/is_read/.test(error.message))noReadCol=true;draw();if(!noReadCol)alert('Could not update: '+error.message)}}
+function filtered(){const q=view.q.toLowerCase();let r=rows.filter(s=>(!view.unread||!s.is_read)&&(view.status==='all'||s.status===view.status)&&(!view.kind||s.kind===view.kind)&&(!q||[s.title,s.body,s.display_name,s.email,s.case_name,s.reply].join(' ').toLowerCase().includes(q)));
  if(view.sort==='old')r=r.slice().reverse();return r}
 function draw(){const count=st=>rows.filter(s=>st==='all'||s.status===st).length,list=filtered();
- app.innerHTML=`<div class="head"><h1>Suggestions</h1><button type="button" class="ghost" id="refresh">↻ Refresh</button></div>
+ const unread=rows.filter(s=>!s.is_read).length;
+ app.innerHTML=`<div class="head"><h1>Suggestions${unread?` <span class="unread-n">${unread} unread</span>`:''}</h1><div class="head-acts"><button type="button" class="ghost" id="allread"${list.some(s=>!s.is_read)?'':' disabled'}>✓ Mark all as read</button><button type="button" class="ghost" id="refresh">↻ Refresh</button></div></div>${noReadCol?'<p class="warn">To use read and unread, run <code>supabase/read.sql</code> once in the Supabase SQL Editor.</p>':''}
  <nav class="tabs" role="tablist">${[...STATUSES,['all','All']].map(([k,l])=>`<button type="button" role="tab" aria-selected="${view.status===k}" data-s="${k}" class="tab st-${k}">${l}<span>${count(k)}</span></button>`).join('')}</nav>
- <div class="tools"><input id="q" type="search" placeholder="Search title, text, name or case" value="${esc(view.q)}"><select id="kind"><option value="">All types</option>${Object.entries(KINDS).map(([k,l])=>`<option value="${k}"${view.kind===k?' selected':''}>${l}</option>`).join('')}</select><select id="sort"><option value="new">Newest first</option><option value="old"${view.sort==='old'?' selected':''}>Oldest first</option></select></div>
+ <div class="tools"><input id="q" type="search" placeholder="Search title, text, name or case" value="${esc(view.q)}"><select id="kind"><option value="">All types</option>${Object.entries(KINDS).map(([k,l])=>`<option value="${k}"${view.kind===k?' selected':''}>${l}</option>`).join('')}</select><select id="sort"><option value="new">Newest first</option><option value="old"${view.sort==='old'?' selected':''}>Oldest first</option></select><label class="only"><input type="checkbox" id="unread"${view.unread?' checked':''}> Unread only</label></div>
  <div class="list">${list.length?list.map(card).join(''):`<p class="empty">${rows.length?'Nothing here. Try another tab or search.':'No suggestions yet. They will appear here when visitors send them.'}</p>`}</div>`;
- app.querySelector('#refresh').onclick=load;
+ app.querySelector('#refresh').onclick=load;app.querySelector('#unread').onchange=e=>{view.unread=e.target.checked;draw()};
+ app.querySelector('#allread').onclick=()=>setRead(list.filter(s=>!s.is_read).map(s=>s.id),true);
  app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{view.status=b.dataset.s;open=null;draw()});
  const q=app.querySelector('#q');q.oninput=()=>{view.q=q.value;const p=q.selectionStart;draw();const n=app.querySelector('#q');n.focus();n.setSelectionRange(p,p)};
  app.querySelector('#kind').onchange=e=>{view.kind=e.target.value;draw()};app.querySelector('#sort').onchange=e=>{view.sort=e.target.value;draw()};
  app.querySelectorAll('.card').forEach(wire)}
 function card(s){const o=open===s.id;
- return `<article class="card${o?' open':''}" data-id="${s.id}"><button type="button" class="sum" aria-expanded="${o}"><span class="pill st-${esc(s.status)}">${esc(s.status)}</span><span class="kind">${esc(KINDS[s.kind]||s.kind)}</span><b class="title">${esc(s.title)}</b><span class="meta">${esc(s.display_name||'Someone')} · ${ago(s.created_at)}</span>${o?'':`<span class="peek">${esc(s.body)}</span>`}</button>
+ return `<article class="card${o?' open':''}${s.is_read?'':' unread'}" data-id="${s.id}"><button type="button" class="rd" title="${s.is_read?'Mark as unread':'Mark as read'}" aria-label="${s.is_read?'Mark as unread':'Mark as read'}">${s.is_read?'<svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v11H3z"/><path d="M3 9l9 6 9-6"/></svg>':'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'}<span>${s.is_read?'Mark unread':'Mark read'}</span></button><button type="button" class="sum" aria-expanded="${o}">${s.is_read?'':'<i class="dot" aria-label="Unread"></i>'}<span class="pill st-${esc(s.status)}">${esc(s.status)}</span><span class="kind">${esc(KINDS[s.kind]||s.kind)}</span><b class="title">${esc(s.title)}</b><span class="meta">${esc(s.display_name||'Someone')} · ${ago(s.created_at)}</span>${o?'':`<span class="peek">${esc(s.body)}</span>`}</button>
  ${o?`<div class="detail"><p class="body">${esc(s.body)}</p>
  <dl class="facts"><dt>From</dt><dd>${esc(s.display_name||'Unknown')}${s.email?` · <a href="mailto:${esc(s.email)}?subject=${encodeURIComponent('Re: '+s.title)}">${esc(s.email)}</a>`:''}</dd><dt>Sent</dt><dd>${new Date(s.created_at).toLocaleString()}</dd>${s.case_name?`<dt>Case</dt><dd><a href="./#view/${slug(s.case_name)}" target="_blank" rel="noopener">${esc(s.case_name)} ↗</a></dd>`:''}${s.updated_at?`<dt>Answered</dt><dd>${new Date(s.updated_at).toLocaleString()}</dd>`:''}</dl>
  <div class="label">Status</div><div class="seg" role="radiogroup">${STATUSES.map(([k,l])=>`<button type="button" role="radio" aria-checked="${s.status===k}" data-v="${k}" class="st-${k}">${l}</button>`).join('')}</div>
  <label class="label" for="r${s.id}">Reply to the sender <span>(shown in their account)</span></label><textarea id="r${s.id}" rows="4" placeholder="Thanks! I've added this case.">${esc(s.reply||'')}</textarea>
  <div class="acts"><button type="button" class="save">Save</button><span class="saved" aria-live="polite"></span><button type="button" class="del">Delete</button></div></div>`:''}</article>`}
 function wire(el){const id=+el.dataset.id,s=rows.find(r=>r.id===id);
+ el.querySelector('.rd').onclick=e=>{e.stopPropagation();setRead([id],!s.is_read)};
  el.querySelector('.sum').onclick=()=>{open=open===id?null:id;draw();const n=app.querySelector(`.card[data-id="${id}"]`);if(n&&open)n.scrollIntoView({block:'nearest'})};
  if(open!==id)return;let status=s.status;
  el.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{status=b.dataset.v;el.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',x===b));el.querySelector('.saved').textContent='Not saved yet'});
