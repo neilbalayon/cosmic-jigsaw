@@ -1,4 +1,4 @@
-/* Theme: Secret projects and tech (27 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Secret projects and tech (28 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Secret space program",c:7,v:1,w:"Since the 2000s",
   m:[{"t":"svg","k":"fleet","c":"Illustration: a fleet of ships beyond the Moon that no telescope has recorded."}],
@@ -189,5 +189,12 @@ T.push(
   claim:"Microwave ovens make food radioactive, destroy its nutrients and cause cancer.",
   ev:["Microwave ovens use microwaves, a non-ionising form of radio energy, to make water molecules in food move faster, which heats it.","They cannot make food radioactive. That would need nuclear radiation, which microwave ovens do not produce.","When the oven turns off, the microwaves stop. The metal mesh in the door keeps them inside while it runs.","Cooking any way changes nutrients. Because microwaving is quick and uses little water, it often keeps vitamins as well as or better than boiling.","Real safety tips: use microwave-safe containers, avoid metal, and stir food so it heats evenly."],
   test:"Look up the difference between ionising and non-ionising radiation on the electromagnetic spectrum.",
-  note:"The word 'radiation' sounds scary, but it covers everything from radio and light to X-rays."}
+  note:"The word 'radiation' sounds scary, but it covers everything from radio and light to X-rays."},
+ {n:"Detox teas flush toxins from your body",c:7,v:3,w:"Social media marketing since the 2010s",
+  m:[{"t":"svg","k":"detox","c":"Illustration of a cup of tea next to a diagram of the liver and kidneys, labelled as the body's real cleaning system."}],
+  src:[{"t":"Wikipedia: Detoxification (alternative medicine)","u":"https://en.wikipedia.org/wiki/Detoxification_(alternative_medicine)"},{"t":"FTC: Teami settlement (2020)","u":"https://www.ftc.gov/news-events/news/press-releases/2020/03/tea-marketer-misled-consumers-didnt-adequately-disclose-payments-well-known-influencers-ftc-alleges"}],
+  claim:"Special detox teas flush toxins out of your body, cleanse your organs and help you lose weight fast.",
+  ev:["Your liver and kidneys already remove waste and harmful substances all day, every day. No tea is needed to help healthy organs do this.","Detox products rarely say which 'toxins' they remove, and studies have not found that they remove any.","Many detox teas contain laxatives such as senna, or diuretics. Weight lost this way is mostly water and returns quickly.","Using laxatives often can cause dehydration, cramps and salt imbalances, and can interfere with medicines.","In 2020 the US Federal Trade Commission took action against a detox tea company over misleading health claims and paid influencer posts."],
+  test:"Read the ingredient list of a detox tea and look up what each ingredient does.",
+  note:"Drinking water, eating well and sleeping enough support the body's real detox system."}
 );

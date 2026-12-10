@@ -1,4 +1,4 @@
-/* Theme: Myths and legends (60 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Myths and legends (61 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Bakunawa and the seven moons",tl:{"n": "Ang Bakunawa at ang pitong buwan", "claim": "Nagkakaroon ng eklipse kapag umaahon ang Bakunawa, isang dambuhalang ahas-dagat, upang lamunin ang buwan. Noong unang panahon ay pito ang buwan, at anim na ang nakain ng Bakunawa."},c:9,v:3,w:"Pre-colonial Philippines",
   m:[{"t":"svg","k":"bakunawa","c":"Illustration: the sea serpent Bakunawa rising to swallow the Moon, as told in Visayan myth."}],
@@ -460,5 +460,12 @@ T.push(
   claim:"Siquijor is full of witches and sorcerers who cast curses, and visitors are in danger from kulam and barang.",
   ev:["Siquijor has long been associated with pre-Spanish traditions of mysticism, folk healing and herbal medicine, and Spanish sailors are said to have called it the Island of Fire after the glow of fireflies in its trees.","Its healers, or mananambal, prepare herbal mixtures and love potions, especially around Holy Week, when a well-known healing festival is held.","The island's tourism now promotes healing and wellness tours, which involve herbs, smoke and meditation, and are reported to be harmless.","Many locals reject the 'witch island' label as a stereotype that once scared visitors away and hurt the economy.","Siquijor is today known for safe, friendly villages, waterfalls, beaches and a famous old balete tree."],
   test:"Read what Siquijor people say about their traditions, and compare it with how films and rumours portray the island.",
-  note:"Placed on the 'misread' ring: real folk healing traditions, turned into a scary reputation by outsiders."}
+  note:"Placed on the 'misread' ring: real folk healing traditions, turned into a scary reputation by outsiders."},
+ {n:"The Wendigo is a real creature of the northern forests",c:9,v:1,w:"Algonquian traditions; widely retold online",
+  m:[{"t":"svg","k":"wendigo","c":"Illustration of a snowy northern forest at dusk with bare trees and a lone campfire, evoking a winter story."}],
+  src:[{"t":"Wikipedia: Wendigo","u":"https://en.wikipedia.org/wiki/Wendigo"}],
+  claim:"The Wendigo is a real, cannibal monster that roams the forests of Canada and the northern United States.",
+  ev:["The Wendigo (also spelled windigo) comes from the traditions of Algonquian-speaking peoples such as the Ojibwe, Cree and Innu.","In these traditions it is linked to harsh winters, famine, cannibalism and greed: a warning against selfishness when a community is starving.","Historical accounts describe 'wendigo psychosis', where people believed they were turning into a wendigo. Researchers still debate whether this was a real condition or a label applied by outsiders.","Modern films, games and websites have turned it into a horned, deer-skulled monster, an image that comes from popular culture rather than Indigenous stories.","There is no physical evidence of a creature, and its meaning lies in the stories themselves."],
+  test:"Compare Indigenous accounts of the Wendigo with the version in modern horror films.",
+  note:"Respect the story's origins: it carries a lesson about greed and survival."}
 );

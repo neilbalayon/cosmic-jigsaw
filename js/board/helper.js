@@ -7,7 +7,7 @@ const SYN={ufo:'alien',ufos:'alien',aliens:'alien',et:'alien',extraterrestrial:'
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,'');
 const toks=s=>norm(s).split(/[^a-z0-9]+/).filter(w=>w&&!STOP.has(w)).map(w=>SYN[w]||w.replace(/(ies)$/,'y').replace(/([^s])s$/,'$1'));
 /* index every case and person once */
-const DOCS=T.map((t,i)=>({k:'t',i,f:[[toks(t.n),6],[toks(t.tl?t.tl.n:''),4],[toks(t.w),2],[toks(t.claim),2],[toks(t.ev.join(' ')),1],[toks(CATS[t.c].n),1.5]]}))
+const DOCS=T.map((t,i)=>({k:'t',i,f:[[toks(t.n),6],[toks(t.tl?t.tl.n:''),4],[toks(t.w),2],[toks(t.claim),2],[toks(t.ev.join(' ')),1],[toks(CATS[t.c].n),1.5],[toks((t.src||[]).map(x=>x.t.replace(/^Wikipedia:\s*/,'')).join(' ')),3]]}))
  .concat(NODES.map((x,j)=>({k:'n',i:j,f:[[toks(x.n),6],[toks(x.d||''),1.5],[toks(x.w||''),1]]})));
 function search(q,kind){const qt=[...new Set(toks(q))];if(!qt.length)return[];
  return DOCS.filter(d=>!kind||d.k===kind).map(d=>{let s=0,hit=0;qt.forEach(w=>{let best=0;d.f.forEach(([ws,wt])=>{if(ws.includes(w))best=Math.max(best,wt);else if(w.length>3&&ws.some(x=>x.startsWith(w)||(x.length>3&&w.startsWith(x))))best=Math.max(best,wt*.6)});if(best){hit++;s+=best}});
@@ -20,7 +20,20 @@ function nodeCard(j){const x=NODES[j];return `<div class="hp-card"><div class="h
 const chips=a=>`<div class="hp-chips">${a.map(x=>`<button type="button" class="hp-chip">${esc(x)}</button>`).join('')}</div>`;
 const btn=(id,label)=>`<button type="button" class="hp-act" data-click="${id}">${label}</button>`;
 const HELLO=`Hi! I'm the Cosmic Jigsaw helper. Ask me about any theory, myth or legend on the map and I'll tell you what the evidence shows. I can also explain the rings, define terms and open features for you.`+chips(['Is the Earth flat?','What does Debunked mean?','Show Philippine legends','Surprise me','Take the quiz']);
+let last=null;
+/* follow-up questions about the case we just talked about */
+function followUp(n){if(last==null)return null;const t=T[last],w=n.split(' ').length;if(w>8)return null;
+ const ev=t.ev.map(x=>`<li>${esc(x)}</li>`).join('');
+ if(/^(why|how so|how come|how do (we|you) know|explain|bakit|really\??$)/.test(n))return `Here's the full evidence for <b>${esc(t.n)}</b>:<ul class="hp-ul">${ev}</ul>`+chips(['Sources?','How can I check it?','Related cases']);
+ if(/(tell me more|more about (it|this|that)|go on|continue|^more\??$|show me more|ano pa)/.test(n))return `More on <b>${esc(t.n)}</b>:<ul class="hp-ul">${t.ev.slice(1).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${t.note?`<p>${esc(t.note)}</p>`:''}`+chips(['Sources?','Related cases']);
+ if(/(source|reference|where.*(from|learn|read)|proof|citation)/.test(n))return `Sources for <b>${esc(t.n)}</b>:<ul class="hp-ul">${(t.src||[]).map(x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`).join('')}</ul>`;
+ if(/(check|test|try|verify|myself|sarili)/.test(n))return t.test?`<b>Try it yourself:</b> ${esc(t.test)}`:`There's no simple home test for this one, but the sources explain how experts checked it.`;
+ if(/(related|similar|like (this|that|it)|connected|other cases)/.test(n)){const nb=LINKS.filter(l=>l[0]===t.n||l[1]===t.n).slice(0,3);if(!nb.length)return `<b>${esc(t.n)}</b> has no direct connections yet.`;
+  return `Cases connected to <b>${esc(t.n)}</b>:`+nb.map(l=>{const o=l[0]===t.n?l[1]:l[0],i=T.findIndex(x=>x.n===o);return i<0?'':`<p class="hp-more">${esc(l[3])}</p>`+caseCard(i)}).join('')}
+ if(/^(is (it|that|this)|so (is )?it|totoo ba (ito|yan|iyan))\b/.test(n)){const v=VOF(t);return `On the map, <b>${esc(t.n)}</b> is marked <b style="color:${v.c}">${esc(v.n)}</b>. ${esc(v.d||'')}`}
+ return null}
 function answer(q){const n=norm(q).trim();if(!n)return HELLO;
+ const f=followUp(n);if(f)return f;
  if(/^(hi|hello|hey|help|kumusta|musta|start|menu)\b/.test(n)||/what can you do/.test(n))return HELLO;
  if(/\b(thanks|thank you|salamat|ty)\b/.test(n))return `You're welcome! Ask me anything else about the map.`;
  /* features */
@@ -55,11 +68,12 @@ function answer(q){const n=norm(q).trim();if(!n)return HELLO;
  const r=search(q,'t'),p=search(q,'n');
  if(!r.length&&!p.length)return `I couldn't find that on the map yet. Try other words, or suggest it as a new case.`+`<a class="hp-act" href="mailto:ncbalayon@gmail.com?subject=Case%20suggestion%20for%20The%20Cosmic%20Jigsaw&amp;body=${encodeURIComponent(q)}">Suggest this as a case</a>`+chips(['Surprise me','What can you do?']);
  if(!r.length)return nodeCard(p[0].i);
- if(!r[0].full&&!(p.length&&p[0].full)){return `I'm not sure I found exactly that. The closest case on the map is:`+caseCard(r[0].i,true)+(r.length>1?r.slice(1,3).map(x=>caseCard(x.i)).join(''):'')}
+ if(!r[0].full&&!(p.length&&p[0].full)){last=r[0].i;return `I'm not sure I found exactly that. The closest case on the map is:`+caseCard(r[0].i,true)+(r.length>1?r.slice(1,3).map(x=>caseCard(x.i)).join(''):'')}
  if(!r[0].full&&p.length&&p[0].full)return nodeCard(p[0].i);
  const top=T[r[0].i],v=VOF(top);
  const lead=top.real?`This one is <b>confirmed true</b>.`:top.v===3?`The evidence is <b>against</b> this one.`:top.v===2?`This is <b>misread science</b>: the facts are real, but the claim stretches them.`:top.v===1?`This one is <b>untestable</b>: evidence can't settle it either way.`:`This is an <b>open question</b> that scientists are still testing.`;
- return lead+caseCard(r[0].i,true)+(r.length>1?`<p class="hp-more">Related cases:</p>`+r.slice(1,3).map(x=>caseCard(x.i)).join(''):'')}
+ last=r[0].i;
+ return lead+caseCard(r[0].i,true)+chips(['Why?','Tell me more','Sources?','Related cases'])+(r.length>1?`<p class="hp-more">Related cases:</p>`+r.slice(1,3).map(x=>caseCard(x.i)).join(''):'')}
 /* ---------- the panel ---------- */
 const fab=document.createElement('button');fab.type='button';fab.className='hp-fab';fab.setAttribute('aria-label','Ask the helper');fab.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 9.5h.01M12 9.5h.01M15 9.5h.01" stroke-width="2.4" stroke-linecap="round"/></svg><span>Ask</span>`;
 const panel=document.createElement('div');panel.className='hp';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Ask the Cosmic Jigsaw');

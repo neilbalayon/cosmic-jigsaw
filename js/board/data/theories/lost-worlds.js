@@ -1,4 +1,4 @@
-/* Theme: Lost worlds and ancient mysteries (49 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Lost worlds and ancient mysteries (52 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Atlantis and Lemuria",c:8,v:3,w:"Plato, about 360 BC; Lemuria from 1864",
   m:[{"t":"svg","k":"atlantis","c":"Illustration of a sunken city of legend, with the mapped ocean floor beneath it."}],
@@ -365,5 +365,26 @@ T.push(
   claim:"The Hopi Ant People, who sheltered the Hopi underground during past world disasters, were grey aliens, the same as the Anunnaki.",
   ev:["Hopi tradition tells of destroyed worlds and of ants, the Ant People, who helped the Hopi survive underground. Hopi myths vary between mesas and villages.","Ancient astronaut writers have linked the Ant People to grey aliens, and even to the Roswell crash.","Critics such as Jason Colavito point out that the primary sources describe actual ants, not godlike beings with spaceships.","The claim that a Hopi word 'Anu-naki' means 'ant friends' and matches the Sumerian Anunnaki is offered without support from Hopi language sources and is widely doubted.","Stories of helpful animals in the underworld are common in many cultures, including the Mankunawabu ant spirit of the Huni Kuin."],
   test:"Read Hopi stories as recorded by Hopi people, and compare them with the versions in ancient astronaut books.",
-  note:"Indigenous traditions have their own meanings. Reading them as alien reports often erases those meanings."}
+  note:"Indigenous traditions have their own meanings. Reading them as alien reports often erases those meanings."},
+ {n:"The Dancing Plague of 1518 was a curse",c:8,v:2,w:"Strasbourg, July 1518",
+  m:[{"t":"svg","k":"dancing","c":"Illustration of a medieval town square with figures dancing in a circle under a hot summer sun."}],
+  src:[{"t":"Wikipedia: Dancing plague of 1518","u":"https://en.wikipedia.org/wiki/Dancing_plague_of_1518"}],
+  claim:"In 1518 a curse, or punishment from a saint, forced hundreds of people in Strasbourg to dance until they collapsed or died.",
+  ev:["The event is real. In July 1518 a woman, often named as Frau Troffea, began dancing in a street in Strasbourg, and others soon joined her.","Accounts say dozens and possibly hundreds danced over weeks. The number of deaths is uncertain and may have been exaggerated.","At the time, people blamed a curse of Saint Vitus. The city even hired musicians and built a stage, thinking more dancing would cure it.","Historian John Waller argues it was mass psychogenic illness, triggered by famine, disease and fear in a population that believed in such curses.","Another idea, poisoning by ergot fungus in bread, is less likely, since ergot tends to cause convulsions rather than coordinated dancing."],
+  test:"Read about other dancing outbreaks in medieval Europe, and compare the conditions in each town.",
+  note:"Placed on the 'misread' ring: a real event, with a human explanation rather than a supernatural one."},
+ {n:"The Kensington Runestone proves Vikings reached Minnesota",c:8,v:3,w:"Found 1898",
+  m:[{"t":"svg","k":"runestone","c":"Illustration of a stone slab carved with runes on a Minnesota farm, beside a map showing the real Viking site in Newfoundland."}],
+  src:[{"t":"Wikipedia: Kensington Runestone","u":"https://en.wikipedia.org/wiki/Kensington_Runestone"},{"t":"Wikipedia: L'Anse aux Meadows","u":"https://en.wikipedia.org/wiki/L%27Anse_aux_Meadows"}],
+  claim:"A stone found on a Minnesota farm, carved with runes dated 1362, proves Norse explorers travelled deep into North America.",
+  ev:["The stone was found in 1898 by farmer Olof Öhman near Kensington, Minnesota. Its runes describe a group of Norse travellers in 1362.","Most runologists and historians consider it a 19th-century hoax. Its language and some rune forms match Swedish of the 1800s rather than the 1300s.","The area had many Scandinavian immigrants, and interest in runes and Vikings was strong at the time.","Vikings really did reach North America: a Norse site at L'Anse aux Meadows in Newfoundland is confirmed, and tree rings show wood was cut there in 1021.","No Norse remains have been found in Minnesota."],
+  test:"Compare the stone's language with medieval runestones in Scandinavia.",
+  note:"The real Viking landing in Newfoundland is even better evidence, and it is confirmed."},
+ {n:"Richard III murdered the Princes in the Tower",c:8,v:1,w:"1483; debated ever since",
+  m:[{"t":"svg","k":"princes","c":"Illustration of the Tower of London at night with a single lit window, and a question mark over two small crowns."}],
+  src:[{"t":"Wikipedia: Princes in the Tower","u":"https://en.wikipedia.org/wiki/Princes_in_the_Tower"},{"t":"Wikipedia: Exhumation and reburial of Richard III","u":"https://en.wikipedia.org/wiki/Exhumation_and_reburial_of_Richard_III_of_England"}],
+  claim:"King Richard III had his two young nephews, Edward V and Richard of Shrewsbury, secretly murdered in the Tower of London in 1483 to take the throne.",
+  ev:["The two boys were placed in the Tower in 1483 and were not seen in public afterwards. Their uncle became King Richard III.","Tudor-era writers, and later Shakespeare, blamed Richard. The Tudors had reason to paint him badly, since Henry VII took the throne from him.","In 1674 workers found the bones of two children in the Tower. They were buried in Westminster Abbey but have never been DNA tested.","Richard III's own skeleton was found under a car park in Leicester in 2012 and identified with DNA, but that does not answer what happened to the boys.","Other suspects include Henry VII and the Duke of Buckingham, and some researchers argue one or both princes survived. Historians remain divided."],
+  test:"Read accounts written soon after 1483, and notice who wrote them and when.",
+  note:"Placed on the 'untestable' ring for now: unless new documents or DNA tests appear, the evidence may never settle it."}
 );

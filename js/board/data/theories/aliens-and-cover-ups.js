@@ -1,4 +1,4 @@
-/* Theme: Aliens and cover-ups (28 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
+/* Theme: Aliens and cover-ups (29 cases). Fields: n name, c theme index, v ring index (0 open science, 1 untestable, 2 misread, 3 debunked), w when, m media, src sources, claim, ev evidence, test, note */
 T.push(
  {n:"Ancient astronauts",src:[{"t": "Wikipedia: Ancient astronauts", "u": "https://en.wikipedia.org/wiki/Ancient_astronauts"}, {"t": "Wikipedia: Diary of Merer", "u": "https://en.wikipedia.org/wiki/Diary_of_Merer"}, {"t": "Wikipedia: Giza pyramid complex", "u": "https://en.wikipedia.org/wiki/Giza_pyramid_complex"}],m:[{"t": "svg", "k": "pyramid", "c": "Illustration of how the Giza pyramids were built, based on archaeological finds."}],c:3,v:3,w:"Popular since the 1960s",
   claim:"Aliens built the pyramids and other ancient monuments.",
@@ -196,5 +196,12 @@ T.push(
   claim:"Crop circles, the complex patterns that appear overnight in fields, are messages from aliens or marks left by their spacecraft.",
   ev:["In 1991, Doug Bower and Dave Chorley revealed that they had made over 200 crop circles in England since 1976, using planks, rope and a cap with a wire sight.","They showed reporters how they did it, and other groups have since made far more complex designs, some as art or for advertising.","Crop circles cluster near roads and towns, and nearly half found in the UK in 2003 were within 15 km of the Avebury stone circles, which suits human makers more than visitors from space.","Claims of strange plant changes inside circles have not held up in controlled studies.","There is no scientific evidence that any crop circle was made by anything but people."],
   test:"Watch a team make a crop circle in one night. Then check how many famous circles appeared near major roads.",
-  note:"Crop circles are now a recognised land-art form. Their makers are artists, not aliens."}
+  note:"Crop circles are now a recognised land-art form. Their makers are artists, not aliens."},
+ {n:"The Hessdalen lights are alien craft",c:3,v:2,w:"Norway; frequent since 1981",
+  m:[{"t":"svg","k":"hessdalen","c":"Illustration of a snowy Norwegian valley at night with a few glowing orbs floating above the hills and a small measurement station on a slope."}],
+  src:[{"t":"Wikipedia: Hessdalen lights","u":"https://en.wikipedia.org/wiki/Hessdalen_light"},{"t":"Project Hessdalen","u":"https://www.hessdalen.org/"}],
+  claim:"The strange lights seen over the Hessdalen valley in Norway are alien spacecraft visiting Earth.",
+  ev:["The lights are real. Residents of the small Hessdalen valley in central Norway have reported them since at least the 1930s.","Between late 1981 and mid-1984 they were seen up to 15 to 20 times a week. Today there are about 10 to 20 sightings a year.","Project Hessdalen began field studies in 1983, and since 1998 an automatic station has filmed and measured the lights.","Scientists have proposed natural causes, such as glowing ionised gas or dust from the valley's rocks, or the valley acting like a natural battery. None is confirmed yet.","Measurements show light, radar and magnetic signals, but nothing that points to a craft or to intelligence."],
+  test:"Look at the station's photos and data, and compare them with known natural light phenomena.",
+  note:"Placed on the 'misread' ring: a genuinely unexplained natural puzzle, with no sign of aliens."}
 );
