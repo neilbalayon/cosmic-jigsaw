@@ -59,7 +59,7 @@ async function drawMe(){const d=readLocal();
  <div class="ac-acts"><a class="ac-a ac-admin" href="admin.html" hidden>Suggestions inbox</a><button type="button" class="ac-a" data-a="suggest">Send a suggestion</button><button type="button" class="ac-a" data-a="badges">My badges</button><button type="button" class="ac-a" data-a="list">My list</button><button type="button" class="ac-a" data-a="out">Sign out</button></div>
  <h3 class="wn-d">Your suggestions</h3><div class="ac-sugs"><p class="ac-fine">Loading…</p></div>
  <details class="ac-danger"><summary>Delete my data</summary><p class="ac-fine">This removes your saved progress and suggestions from the site's database and signs you out. Your progress on this device stays.</p><button type="button" class="ac-a ac-del" data-a="del">Delete my data</button></details>`;
- sb.rpc('is_admin').then(({data:ok})=>{const l=me.body.querySelector('.ac-admin');if(l&&ok)l.hidden=false}).catch(()=>{});
+ Promise.resolve(sb.rpc('is_admin')).then(({data:ok})=>{const l=me.body.querySelector('.ac-admin');if(l&&ok)l.hidden=false},()=>{});
  const {data}=await sb.from('suggestions').select('kind,title,status,reply,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(20);
  const box=me.body.querySelector('.ac-sugs');if(!box)return;
  box.innerHTML=data&&data.length?`<ul class="ml-list">${data.map(s=>`<li class="ac-sug"><span class="ac-st st-${esc(s.status)}">${esc(s.status)}</span><b>${esc(s.title)}</b><span class="ac-k">${esc(s.kind)} · ${new Date(s.created_at).toLocaleDateString()}</span>${s.reply?`<p class="ac-reply">Reply: ${esc(s.reply)}</p>`:''}</li>`).join('')}</ul>`:'<p class="ac-fine">You have not sent any suggestions yet.</p>'}
@@ -91,8 +91,9 @@ const inbox=document.createElement('a');inbox.className='ac-inbox';inbox.href='a
 inbox.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg><span class="ac-lbl">Inbox</span><b class="ac-count" hidden></b>';
 if(nav)nav.insertBefore(inbox,btn);
 async function checkAdmin(){if(!user){inbox.hidden=true;return}
- const {data:ok}=await sb.rpc('is_admin').catch(()=>({data:false}));inbox.hidden=!ok;if(!ok)return;
- const {count}=await sb.from('suggestions').select('id',{count:'exact',head:true}).eq('status','new');
+ /* Supabase query builders only support await/then, not .catch, so use try/catch */
+ let ok=false;try{const r=await sb.rpc('is_admin');ok=!!(r&&r.data)}catch(e){}inbox.hidden=!ok;if(!ok)return;
+ let count=0;try{const r=await sb.from('suggestions').select('id',{count:'exact',head:true}).eq('status','new');count=r.count||0}catch(e){}
  const c=inbox.querySelector('.ac-count');c.hidden=!count;c.textContent=count>99?'99+':count||'';inbox.setAttribute('aria-label','Suggestions inbox'+(count?', '+count+' new':''))}
 
 function paint(){btn.classList.toggle('in',!!user);const l=btn.querySelector('.ac-lbl');
